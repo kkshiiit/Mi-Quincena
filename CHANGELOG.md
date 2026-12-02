@@ -1,5 +1,10 @@
 # Cambios
 
+## 3.11.2
+- **Auditoría completa:** pruebas de cálculo, 3000 escenarios, interfaz, contraste (80 combinaciones), accesibilidad y desbordes en todas las pantallas: sin errores. Sin código ni estilos sin uso.
+- **Accesibilidad:** el selector de mes oculto ahora tiene nombre para lectores de pantalla.
+- **Desarrollo:** `npm run build` usa por defecto las herramientas de `~/tools`, y los comandos del README entran en pantallas de celular.
+
 ## 3.11.1
 - **Seguridad de la app:** la política de seguridad ya no permite scripts inline (el arranque pasó a `js/00-boot.js`), y la ventana de Android ya no tiene acceso a archivos del teléfono.
 - **Seguridad del repositorio:** acciones de GitHub fijadas por SHA de commit, herramientas de compilación verificadas con SHA-256 (`scripts/fetch-tools.sh`), Dependabot para mantenerlas al día, `SECURITY.md` con reporte privado.

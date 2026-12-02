@@ -105,11 +105,12 @@ docs/          Guía, arquitectura, seguridad, firma
 ```
 
 ```bash
-npm test                 # cálculos, escenarios, versión y puente Android
-npm run test:ui          # prueba de interfaz (playwright)
-npm run test:contrast    # contraste WCAG en 80 combinaciones
-npm run serve            # la app en http://localhost:8765
-bash scripts/fetch-tools.sh && APKTOOL_JAR=~/tools/apktool.jar SIGNER_JAR=~/tools/signer.jar npm run build
+npm test               # cálculos y puente
+npm run test:ui        # interfaz
+npm run test:contrast  # contraste
+npm run serve          # localhost:8765
+bash scripts/fetch-tools.sh   # herramientas para el APK
+npm run build               # arma el APK
 ```
 
 Cada cambio corre todas las pruebas en GitHub, y cada versión nueva en `main` publica sola el APK en [Releases](https://github.com/kkshiiit/Mi-Quincena/releases).
