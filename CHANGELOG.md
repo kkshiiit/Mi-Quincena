@@ -1,5 +1,10 @@
 # Cambios
 
+## 3.11.1
+- **Seguridad de la app:** la política de seguridad ya no permite scripts inline (el arranque pasó a `js/00-boot.js`), y la ventana de Android ya no tiene acceso a archivos del teléfono.
+- **Seguridad del repositorio:** acciones de GitHub fijadas por SHA de commit, herramientas de compilación verificadas con SHA-256 (`scripts/fetch-tools.sh`), Dependabot para mantenerlas al día, `SECURITY.md` con reporte privado.
+- **Repositorio ordenado:** README nuevo con cartel, galería de capturas, descarga directa, actualizaciones con Obtainium, apoyo con Cafecito y redes del autor. `docs/SEGURIDAD.md` reúne privacidad y auditorías. `docs/GUIA.md` se genera desde la guía de la app. `CONTRIBUTING.md`.
+
 ## 3.11.0
 - **AMOLED:** las tarjetas pasan de casi negro (#0b0b0b) a gris muy oscuro (#121212) con borde visible; el fondo sigue en negro puro para ahorrar batería.
 - **Menos tarjetas (atención selectiva):** Jornadas, Horas y Extras pasan a la tarjeta principal de Quincena y de Por obra; “Donde más fuiste” y el resumen de Tus datos dejan de ser tarjetas dentro de tarjetas. “Últimos registros” entra en la primera pantalla.
@@ -53,7 +58,7 @@
 - `tests/visual/`: captura 120 pantallas y compara antes/después.
 
 ## 3.9.1
-Auditoría de código ([docs/AUDITORIA.md](docs/AUDITORIA.md)):
+Auditoría de código ([docs/SEGURIDAD.md](docs/SEGURIDAD.md)):
 - El PIN se guarda con PBKDF2 (210.000 iteraciones); los PIN anteriores se migran solos.
 - Política de seguridad de contenido (CSP): la app no puede cargar nada de afuera.
 - Un error al redibujar ya no deja la pantalla distinta de lo guardado.

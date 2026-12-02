@@ -9,7 +9,7 @@ function guideView() {
   sec(
     'inicio',
     'Primeros pasos',
-    '<ol><li><b>Cargá tu tarifa</b>: Ajustes → Tarifas. Sin tarifa se cuentan horas pero no plata.</li><li><b>Registrá cada día</b> con el botón <b>+</b> de abajo: asistencia, lugar, entrada y salida.</li><li><b>Cargá cada cobro</b> en Pagos cuando te pagan.</li><li>En <b>Quincena</b> ves cuánto generaste, cuánto cobraste y cuánto te deben.</li><li>Activá un <b>recordatorio</b> y exportá una <b>copia</b> cada tanto.</li></ol>',
+    '<ol><li><b>Cargá tu tarifa</b>: Ajustes → Pagos → Tarifas. Sin tarifa se cuentan horas pero no plata.</li><li><b>Registrá cada día</b> con el botón <b>+</b> de abajo: asistencia, lugar, entrada y salida.</li><li><b>Cargá cada cobro</b> en Pagos cuando te pagan.</li><li>En <b>Quincena</b> ves cuánto generaste, cuánto cobraste y cuánto te deben.</li><li>Activá un <b>recordatorio</b> y exportá una <b>copia</b> cada tanto.</li></ol>',
   );
   sec(
     'dias',
@@ -76,7 +76,7 @@ function guideView() {
   sec(
     'recordatorios',
     'Recordatorios',
-    '<p>Ajustes → Recordatorios. Elegí la hora (o una sugerida) y los días, o usá los atajos “Lun a vie”, “Todos”… Arriba ves cuándo llega el próximo aviso.</p><p>Si no llega: revisá que la app tenga permiso de notificaciones y que el ahorro de batería no la restrinja.</p>',
+    '<p>Ajustes → Avisos → Recordatorio para cargar el día. Elegí la hora (o una sugerida) y los días, o usá los atajos “Lun a vie”, “Todos”… Arriba ves cuándo llega el próximo aviso.</p><p>Si no llega: revisá que la app tenga permiso de notificaciones y que el ahorro de batería no la restrinja.</p>',
   );
   sec(
     'datos',
@@ -98,7 +98,7 @@ function guideView() {
   sec(
     'apariencia',
     'Apariencia',
-    '<p>Ajustes → Apariencia: tema Sistema, Claro, Oscuro o AMOLED (negro puro), 8 colores de acento, reducir transparencia y quitar animaciones (más liviano).</p>',
+    '<p>Ajustes → Pantalla: tema Sistema, Claro, Oscuro o AMOLED (negro puro), 8 colores de acento, reducir transparencia y quitar animaciones (más liviano).</p>',
   );
   sec(
     'faq',

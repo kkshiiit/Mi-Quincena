@@ -1,176 +1,172 @@
-# Guía de uso de Mi Quincena
+# Guía de uso
 
-Esta guía también está dentro de la app, en **Ajustes → Guía de uso**.
+> Este archivo se genera desde la guía que trae la app (`node scripts/guia-md.js`). No lo edites a mano.
+
+1. [Primeros pasos](#1-primeros-pasos)
+2. [Registrar un día](#2-registrar-un-dia)
+3. [Pago doble o especial](#3-pago-doble-o-especial)
+4. [Tarifas y aumentos](#4-tarifas-y-aumentos)
+5. [Cómo se calcula todo](#5-como-se-calcula-todo)
+6. [Quincenas y períodos](#6-quincenas-y-periodos)
+7. [Pagos: cobros, ajustes y cierre](#7-pagos-cobros-ajustes-y-cierre)
+8. [Opciones de Ajustes](#8-opciones-de-ajustes)
+9. [Recordatorios](#9-recordatorios)
+10. [Tus datos y copias](#10-tus-datos-y-copias)
+11. [Compartir tu quincena](#11-compartir-tu-quincena)
+12. [Buscar](#12-buscar)
+13. [Apariencia](#13-apariencia)
+14. [Preguntas frecuentes](#14-preguntas-frecuentes)
 
 ## 1. Primeros pasos
 
-1. **Configurá tu tarifa** en Ajustes → Tarifas. Sin tarifa la app cuenta horas, pero no puede calcular plata.
-2. **Registrá cada día** con el botón **+** de la barra de abajo.
-3. **Cargá cada cobro** en Pagos → Registrar cobro cuando te pagan.
-4. Mirá en **Quincena** cuánto generaste, cuánto cobraste y cuánto te deben.
+1. **Cargá tu tarifa**: Ajustes → Pagos → Tarifas. Sin tarifa se cuentan horas pero no plata.
+2. **Registrá cada día** con el botón **+** de abajo: asistencia, lugar, entrada y salida.
+3. **Cargá cada cobro** en Pagos cuando te pagan.
+4. En **Quincena** ves cuánto generaste, cuánto cobraste y cuánto te deben.
+5. Activá un **recordatorio** y exportá una **copia** cada tanto.
 
-Tus datos se guardan solo en este teléfono. Hacé copias de seguridad de vez en cuando (sección 11).
+## 2. Registrar un día
 
-## 2. Tarifas
+Tocá **+**. El formulario va por pasos:
 
-Una tarifa dice cuánto cobrás y **desde qué fecha** vale. Si te aumentan, no edites la vieja: creá una nueva vigencia desde la fecha del aumento. Así los días anteriores conservan su valor.
+1. **¿Qué día?** Tocá **Hoy** o **Ayer**, o elegí la fecha. Abajo ves el día de la semana y si es feriado.
+2. **¿Trabajaste?** “Sí, trabajé”, Falté, Franco, Feriado o Licencia.
+3. **¿Dónde?** Escribí la obra; abajo aparecen las que ya usaste, tocá una para no escribirla.
+4. **Horario:** a qué hora entraste y saliste. Si salís después de medianoche se marca solo “turno noche”. Elegí el descanso que no te pagan (sin descanso, 30 min, 1 h u otro).
+5. **¿Cómo te pagan este día?** Normal, ×1,5, Doble, Triple u Otro.
 
-- **Por día:** un monto fijo por jornada trabajada.
-- **Por hora:** se multiplica por las horas normales.
-- **Sueldo mensual:** se reparte entre los días del mes, o mitad en cada quincena.
-- **Jornada normal:** las horas que no son extra (por ejemplo, 8).
-- **Hora extra:** el valor completo de cada hora por encima de la jornada normal. Si la dejás en $0, no se pagan.
+Abajo ves al instante las horas, las extras y cuánto suma el día. **Como el último día** copia obra y horario del último día trabajado.
 
-> **Ejemplo:** cobrás $52.000 por día, la jornada normal es de 8 h y la hora extra vale $9.000. Un día de 08:00 a 18:30 son 10 h 30 min: 8 h normales y 2,5 h extra.
-> $52.000 + 2,5 × $9.000 = **$74.500**.
+> **Ejemplo:** Entrás 22:00 y salís 06:00 con 30 min de descanso: se marca solo “turno noche”, elegí 30 min → 7 h 30 min.
 
-## 3. Registrar días
+## 3. Pago doble o especial
 
-Tocá **+** y completá:
+En “Pago del día” elegí **Normal**, **×1,5**, **Doble ×2**, **Triple ×3** u **Otro** (por ejemplo 1,75). Multiplica la base y las extras **solo de ese día**; tu tarifa no cambia.
 
-- **Asistencia:** Presente, Ausente, Franco, Feriado o Licencia. Solo los días Presente llevan horario.
-- **Entrada y salida.** Si salís después de medianoche, marcá “La salida es al día siguiente”.
-- **Descanso no pago:** los minutos que se descuentan de la jornada.
-- **Pagar este día aunque no haya trabajado:** para feriados o licencias pagas con tarifa diaria.
+> **Ejemplo:** Tu día vale $50.000. Trabajás un feriado pagado doble: ese día suma $100.000. Si además hiciste 2 h extra a $9.000, suman 2 × $9.000 × 2 = $36.000.
 
-Para cargar muchos días iguales, entrá a Horarios → **Cargar varios días**, poné tu horario habitual y marcá los días.
+Con sueldo mensual, un día ×2 suma un día más de sueldo (sueldo ÷ días del mes).
 
-> **Ejemplo:** entrás a las 22:00 y salís a las 06:00, con 30 minutos de descanso. Marcá “salida al día siguiente” y poné 30 en descanso. Resultado: 7 h 30 min.
+## 4. Tarifas y aumentos
 
-Para corregir un día, tocalo en Horarios o en Últimos registros. Si te equivocás, el aviso de abajo tiene **Deshacer**.
+Cada tarifa vale **desde su fecha** hasta el día anterior a la siguiente. Por eso, cuando te aumentan, **no edites la tarifa vieja**: tocá **Registrar aumento**, poné el % o el nuevo importe y desde cuándo. Los días anteriores conservan su valor.
 
-## 4. Quincenas y períodos
+- **Por día:** monto fijo por jornada.
+- **Por hora:** horas normales × valor hora.
+- **Mensual:** se reparte por días del mes o mitad por quincena.
+- **Hora extra:** monto fijo, o **recargo %** sobre tu valor hora (50 % = la hora extra vale 1,5 horas).
 
-- Las flechas ‹ › de arriba pasan a la quincena anterior o a la siguiente.
-- Tocando el nombre del período elegís cualquier mes.
-- **1ª** = del 1 al 15 · **2ª** = del 16 a fin de mes · **Mes** = el mes completo.
-- **Hoy** aparece cuando mirás otro período y te devuelve a la quincena actual.
+En el historial cada tarifa muestra su rango de fechas, el % de aumento contra la anterior y cuántos días la usan.
 
-## 5. Cobros
+> **Ejemplo:** Cobrabas $50.000/día. Te aumentan 10 % desde el 16/11: Registrar aumento → 10 % → 16/11. Queda $55.000 desde el 16/11 y $50.000 antes.
 
-En Pagos → **Registrar cobro** cargás el importe y dos fechas:
+## 5. Cómo se calcula todo
 
-- **Fecha real:** el día que recibiste la plata.
-- **Imputar a:** una fecha de la quincena que te están pagando.
+Todas las cuentas se hacen al centavo y con la tarifa vigente en la fecha de cada día.
 
-> **Ejemplo:** el 2 de diciembre te pagan $520.000 por la 2ª quincena de noviembre. Fecha real: 02/12. Imputar a: 16/11. Así ese cobro descuenta el pendiente de noviembre y no el de diciembre.
+`Horas trabajadas = salida − entrada − descanso` — (+24 h si la salida es al día siguiente)
 
-## 6. Ajustes y adicionales
+`Horas extra = horas trabajadas − jornada normal` — o, con horario fijo: lo trabajado fuera de ese horario
 
-En Pagos → **Ajuste** sumás o restás plata que no sale de las horas trabajadas. El motivo es obligatorio.
+`Valor hora = importe del día ÷ jornada` — por hora: el importe · mensual: sueldo ÷ (25 × jornada)
 
-> **Ejemplo:** viáticos de $15.000 → importe 15000, motivo “Viáticos”. Un adelanto de $20.000 a descontar → importe −20000, motivo “Adelanto”.
+`Hora extra = monto fijo` — o valor hora × (1 + recargo %)
 
-## 7. Cerrar una quincena
+`Día = (base + horas extra × valor extra) × pago del día`
 
-Cuando ya revisaste todo, en Pagos tocá **Cerrar** (el candado). Una quincena cerrada no deja cambiar jornadas, ajustes ni tarifas que la afecten, así nada se modifica sin querer. Podés seguir cargando cobros. Para corregir algo, tocá **Reabrir**.
+`Generado = Σ días + sueldo mensual repartido + ajustes`
 
-Cerrar no marca la quincena como cobrada: el pendiente se mantiene hasta que registres el cobro.
+`Pendiente = generado − cobrado`
 
-## 8. Saldo de quincenas anteriores
+**Pago diario** (avanzado): completa siempre, media jornada si trabajás la mitad o menos, o proporcional a las horas normales.
 
-Si alguna quincena pasada quedó con plata sin cobrar, en la pantalla Quincena aparece un aviso naranja con el total. Tocalo para ver cada quincena y entrar a sus pagos.
+> **Ejemplo:** Día $48.000, jornada 8 h, extra 50 %. Trabajás 08:00 a 18:00 (10 h).
+> Valor hora $6.000 → extra $9.000.
+> $48.000 + 2 × $9.000 = **$66.000**.
 
-## 9. Compartir tu quincena
+## 6. Quincenas y períodos
 
-En la pantalla Quincena tocá **Compartir quincena**. Primero elegí qué incluir:
+- ‹ › cambian de quincena. Tocá el nombre para elegir mes.
+- **1ª** = 1 al 15 · **2ª** = 16 a fin de mes · **Mes** = completo.
+- **Hoy** te devuelve a la quincena actual.
 
-- **Pendiente de cobro:** lo que todavía te deben.
-- **Generado total:** todo lo que ganaste en el período.
-- **Cobrado con porcentaje:** lo que ya te pagaron y qué parte del total representa.
-- **Detalle por jornada:** la lista de días con horario y horas.
+## 7. Pagos: cobros, ajustes y cierre
 
-Después tocá el formato:
+**Registrar cobro**, en 4 pasos:
 
-| Formato | Para qué |
-|---|---|
-| WhatsApp o texto | Mensaje con negritas y emojis, listo para mandar. |
-| Imagen | Tarjeta para mandar por chat o subir a estados. |
-| PDF | Recibo prolijo para imprimir o mandar. |
-| Excel | Planilla editable con todos los datos. |
-| Word | Documento editable. |
+1. **¿Qué quincena te pagaron?** Tocá la tarjeta: cada una muestra cuánto te deben.
+2. **¿Cuánto?** Escribilo o tocá “Todo lo que te deben”.
+3. **¿Cuándo te lo dieron?** Hoy, Ayer u otra fecha.
+4. **¿Cómo?** Efectivo, transferencia… (opcional).
 
-> **Ejemplo:** para mandarle a tu empleador solo lo que te debe, dejá encendidos “Pendiente de cobro” y “Detalle por jornada”, apagá los otros dos y elegí WhatsApp.
+Abajo ves cómo queda esa quincena: saldada, debiendo o a favor.
 
-Los archivos abren el menú de Android, con dos opciones: **Guardar en Archivos o Drive** y **Compartir archivo**.
+> **Ejemplo:** El 5/12 te pagan $520.000 de la 2ª de noviembre: tocá “2ª nov”, poné 520000, fecha 05/12.
 
-## 10. Buscar
+- **Ajuste:** viáticos (+) o descuentos y adelantos (−).
+- **Cerrar:** bloquea cambios en esa quincena. No la marca como cobrada.
 
-Tocá la lupa de arriba y escribí. La búsqueda recorre todas tus jornadas, cobros y ajustes de cualquier período. No importan los acentos ni las mayúsculas, y podés combinar palabras.
+## 8. Opciones de Ajustes
 
-| Escribís | Encontrás |
-|---|---|
-| `lunes` | Todos los lunes registrados |
-| `16/11` | El 16 de noviembre |
-| `depósito` | Los días trabajados en ese lugar |
-| `ausente` | Tus faltas |
-| `transferencia` o `52000` | Cobros |
-| `lunes depósito` | Los lunes en el depósito |
+Ajustes está ordenado por tema: **Pagos** (tarifas, pago especial, día de cobro), **Avisos** (recordatorio, revisar errores), **Privacidad** (PIN, huella, ocultar en recientes), **Pantalla**, **Tus datos** y **Ayuda**. Las opciones se prenden y apagan por separado:
 
-Tocá un resultado para abrirlo en su quincena.
+- **Pago especial en domingos y feriados:** al cargar uno de esos días te pregunta “¿Te lo pagan ×2?”. Vos confirmás; nunca se aplica solo. En Configurar elegís el multiplicador y revisás la lista de feriados (precargados los nacionales; podés agregar los de tu provincia o convenio).
+- **Avisos de errores de carga:** te avisa antes de guardar si la jornada pasa de 14 h, dura menos de 1 h, no tiene obra o es una fecha futura, y en Quincena te muestra los días pasados sin registrar.
+- **Aviso de día de cobro:** decís qué día te pagan cada quincena (por ejemplo la 1ª el 20 y la 2ª el 5 del mes siguiente). Ese día aparece un aviso con lo que te deben y, en Android, una notificación (sin importes).
+- **Resumen por obra:** días, horas y extras en cada obra. “Ver por obra” muestra quincena, mes, 3 meses, año o todo, y dónde más fuiste o más extras hiciste.
+- **Ocultar en apps recientes:** tapa la app en recientes y bloquea capturas.
+- **Bloqueo con PIN:** pide un PIN al abrir la app y al volver. En “Pedir el PIN al volver” elegís si lo pide siempre o después de 1, 2, 5 o 15 minutos fuera de la app; al reiniciar el teléfono lo pide siempre. Podés sumar la huella. El PIN no viaja en las copias.
 
-## 11. Copias de seguridad, Drive e importar
+## 9. Recordatorios
 
-- **Copias de seguridad:** exportá una copia completa (.json) con horarios, tarifas, cobros y ajustes. La app también guarda versiones automáticas antes de cada cambio.
-- **Google Drive:** vinculá un archivo de respaldo que se actualiza solo al guardar.
-- **Importar:** traé una planilla Excel con tus horarios (te muestra una vista previa antes de cargarla) o restaurá una copia .json.
+Ajustes → Avisos → Recordatorio para cargar el día. Elegí la hora (o una sugerida) y los días, o usá los atajos “Lun a vie”, “Todos”… Arriba ves cuándo llega el próximo aviso.
 
-Si desinstalás la app, se borran los datos del teléfono. Antes de desinstalar, exportá una copia.
+Si no llega: revisá que la app tenga permiso de notificaciones y que el ahorro de batería no la restrinja.
 
-## 12. Recordatorios y apariencia
+## 10. Tus datos y copias
 
-- **Recordatorios:** elegí los días y la hora del aviso para cargar tu jornada. Android puede demorarlo unos minutos para ahorrar batería.
-- **Apariencia:** Claro, Oscuro, **AMOLED** (negro puro, ahorra batería en pantallas OLED) o Sistema. También podés reducir las transparencias y las animaciones.
+- Todo se guarda **solo en este teléfono**. Ajustes → Tus datos muestra cuántos días, cobros y tarifas tenés, y cuándo exportaste la última copia (te avisa si pasaron más de 14 días).
+- **Copias de seguridad:** exportá un .json completo. Además hay versiones automáticas antes de cada cambio.
+- **Restaurar:** elegís **Combinar** (agrega lo que falta sin tocar lo tuyo) o **Reemplazar**, y qué partes: jornadas, tarifas, cobros. Tu tema, color, perfil y recordatorios **no cambian** salvo que los actives. Se puede deshacer.
+- **Google Drive:** vinculá un archivo que se actualiza solo.
+- **Importar:** Excel con tus horarios (con vista previa) o una copia .json.
+- **Borrar todos los datos** (pide escribir BORRAR y se puede deshacer).
 
-## 13. Preguntas frecuentes
+> ⚠️ Desinstalar la app borra los datos del teléfono. Exportá una copia antes.
 
-**¿Un día sin registrar cuenta como falta?**
-No. Solo los días marcados Ausente son faltas.
+## 11. Compartir tu quincena
+
+En Quincena → **Compartir quincena**:
+
+1. **Período:** esta quincena, la anterior o el mes completo.
+2. **Qué mandar:** “Reclamar lo que me deben” (pendiente, lo cobrado y el detalle), “Resumen completo” o “Solo horas, sin plata”. En “Elegir a mano” prendés o apagás cada parte.
+3. **Formato:** WhatsApp, imagen, PDF (con líneas de firma) o Excel.
+
+> **Ejemplo:** Para reclamar lo que te deben: dejá “Pendiente” y “Detalle”, apagá el resto y elegí WhatsApp.
+
+## 12. Buscar
+
+La lupa busca en todas tus jornadas, cobros y ajustes. Sin importar acentos. Podés combinar palabras.
+
+> **Ejemplo:** “lunes depósito” · “16/11” · “ausente” · “doble” · “52000”
+
+## 13. Apariencia
+
+Ajustes → Pantalla: tema Sistema, Claro, Oscuro o AMOLED (negro puro), 8 colores de acento, reducir transparencia y quitar animaciones (más liviano).
+
+## 14. Preguntas frecuentes
 
 **Cambié la tarifa y cambiaron días viejos.**
-Editaste una vigencia que ya existía. Volvé a dejarla como estaba y creá una nueva desde la fecha del cambio.
+Editaste una vigencia existente. Volvé al valor anterior y usá “Registrar aumento”.
+
+**Aparece “Sin tarifa”.**
+No hay tarifa que empiece antes de ese día. Creá una con fecha anterior.
 
 **No puedo editar un día.**
-Su quincena está cerrada. Reabrila desde Pagos.
+Su quincena está cerrada. Reabrila en Pagos.
 
 **El pendiente no baja.**
-Revisá que el cobro esté imputado a una fecha de esa quincena.
+El cobro está imputado a otra quincena. Editalo y cambiá “Imputar a”.
 
-**¿Por qué aparece “Sin tarifa”?**
-No hay una tarifa vigente para esa fecha. Creá una con una fecha de inicio anterior.
-
-
-## Novedades 3.3
-
-- **Pago del día** (Normal, ×1,5, Doble ×2, Triple ×3 u Otro): al registrar un día elegí cuánto te lo pagan. Multiplica base y extras solo de ese día.
-- **Lugares frecuentes**: tocá un lugar sugerido para no escribirlo.
-- **Pagos** rediseñada: saldo, acciones rápidas (cobrar saldo completo), liquidación y movimientos con colores.
-- **Ajustes** reorganizado: perfil (nombre, puesto, empleador), apariencia con colores de acento, datos y ayuda.
-- Menos animaciones y desenfoque para que la app sea más liviana.
-
-## Novedades 3.4
-
-- **Tarifas por vigencia**: tarjeta de la tarifa vigente (valor hora, hora extra, jornada), historial en línea de tiempo con rango de fechas, % de aumento y días que usa cada tarifa.
-- **Registrar aumento**: por % o nuevo importe, desde una fecha; opcionalmente aumenta también la hora extra.
-- **Hora extra con recargo %** sobre el valor hora (50 % = 1,5 horas).
-- **Cálculos revisados**: redondeo al centavo simétrico (también en descuentos), valor hora mensual = sueldo ÷ (25 × jornada), día ×2 con sueldo mensual suma un día más.
-- **Recordatorios**: horas sugeridas, días como botones, atajos (Lun a vie, Todos…) y “Próximo aviso”.
-- **Tus datos**: resumen (días, cobros, tarifas, tamaño), aviso si hace más de 14 días que no exportás una copia, versiones con fecha relativa, borrar todo con confirmación.
-- **Guía**: buscador, índice y la sección “Cómo se calcula todo” con las fórmulas.
-
-## Novedades 3.5 — Exportación
-
-- Todos los formatos usan los mismos datos: nombre, puesto y empleador, pago especial (×2), ajustes y cobros.
-- **PDF**: tarjetas de resumen, liquidación, tablas con totales, ajustes, cobros, líneas de firma y número de página.
-- **Excel**: horas en formato h:mm, importes en $, columna “Pago del día”, fila de totales con fórmulas, hojas Tarifas/Cobros/Ajustes en español. Se puede volver a importar (incluye el ×2).
-- **Word**: mismo diseño que el PDF, columnas fijas y firmas.
-- **Imagen**: muestra todas las jornadas que entran (se agranda hasta formato historia), con lugar, horario, extras y ×2.
-- **WhatsApp**: puesto, ajustes, cobros y días especiales.
-- Archivos con nombre claro: `Mi-Quincena_2026-11_2a-quincena_tu-nombre.pdf`.
-
-## Novedades 3.6 — Restaurar copias
-
-- Restaurar ya no cambia tu tema, color, perfil ni recordatorios, salvo que lo elijas.
-- Modo **Combinar** (por defecto): agrega días, tarifas, cobros y ajustes que faltan sin tocar lo cargado.
-- Modo **Reemplazar**: deja exactamente lo de la copia en las partes elegidas.
-- Vista previa de lo que va a cambiar y fecha de la copia.
+**¿Las extras se pagan doble?**
+Solo si ese día tiene pago ×2. Si no, valen su monto fijo o tu recargo %.
