@@ -1,1 +1,8 @@
 blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Reportar un problema de seguridad
+    url: https://github.com/kkshiiit/Mi-Quincena/security/advisories/new
+    about: En privado, para no exponer a otros usuarios.
+  - name: 📖 Guía de uso
+    url: https://github.com/kkshiiit/Mi-Quincena/blob/main/docs/GUIA.md
+    about: Cómo usar cada función, con ejemplos.

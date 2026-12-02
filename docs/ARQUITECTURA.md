@@ -9,8 +9,9 @@ La parte web se carga desde los `assets` del APK. No usa red ni librerías exter
 | Archivo | Responsabilidad |
 |---|---|
 | `app/core.js` | Lógica pura y testeable: validación de datos, cálculo de horas y extras, tarifas con vigencia, resumen por período, historial, saldo arrastrado, búsqueda. Se usa en el navegador (`window.Core`) y en Node (`module.exports`). |
+| `app/js/00-boot.js` | Aplica el tema guardado en `<head>`, antes del primer dibujo (sin destello blanco). |
 | `app/js/01-util.js` … `10-main.js` | Interfaz dividida por responsabilidad: utilidades, estado (carga/guardado/deshacer), pantallas, formularios, datos (copias, Drive, importar), exportar, seguridad (PIN, huella, bloqueo), búsqueda, guía y arranque. Son scripts clásicos (no módulos ES, que el WebView no permite desde `file://`) y comparten el ámbito global: **el orden de `index.html` importa** y solo `10-main.js` ejecuta código al cargar. |
-| `app/style.css` | Diseño en 11 secciones (tokens, base, estructura, controles, superficies, listas, ventanas, pantallas, bloqueo, adaptable, preferencias). Los temas (`:root[data-theme]`, `:root.amoled`) y “Reducir transparencia” (`body.no-glass`) **solo cambian variables**; los tokens derivados viven en `body`. Para cambios de estilo: `tests/visual/` captura 120 pantallas y compara. |
+| `app/style.css` | Diseño en secciones (tokens, base, estructura, controles, superficies, listas, ventanas, pantallas, bloqueo, adaptable, preferencias, confirmación). Los temas (`:root[data-theme]`, `:root.amoled`) y “Reducir transparencia” (`body.no-glass`) **solo cambian variables**; los tokens derivados viven en `body`. Para cambios de estilo: `tests/visual/` captura 120 pantallas y compara. |
 
 ## Datos
 
@@ -19,13 +20,13 @@ Todo se guarda en un único JSON (versión 2):
 ```js
 {
   version: 2,
-  rows:        [{ date, place, start, end, status, note, breakMinutes, overnight, paid? }],
-  rules:       [{ from, mode: 'day'|'hour'|'month', rate, extra, hours, dayPolicy, monthPolicy, extraMode, ... }],
+  rows:        [{ date, place, start, end, status, note, breakMinutes, overnight, paid?, multiplier? }],
+  rules:       [{ from, mode: 'day'|'hour'|'month', rate, extra, extraCalc, extraPct, hours, dayPolicy, monthPolicy, extraMode, ... }],
   payments:    [{ id, date, allocatedDate, amount, note }],
   adjustments: [{ id, date, amount, note }],
   closed:      ['AAAA-MM:1' | 'AAAA-MM:2'],
   templates:   [...],
-  settings:    { theme: 'system'|'light'|'dark'|'amoled', name, reminder, reminderTime, reminderDays, ... }
+  settings:    { theme, accent, name, job, employer, reminder…, specialPay, holidays, checks, payday, placeStats, ... }
 }
 ```
 
@@ -50,7 +51,7 @@ La parte nativa expone el objeto `window.Android` (`MainActivity$Bridge`):
 | `bioAvailable()` / `bioAuth()` | Huella con `BiometricPrompt`; responde por `window.onBio('ok'|'pin'|'err', código)`. |
 | `clock()` | `{e, boot}`: milisegundos desde el encendido y número de encendido, para la espera del PIN a prueba de cambios de hora. |
 | `setSecure(on)` | Activa o quita `FLAG_SECURE` (oculta en recientes, bloquea capturas). |
-| `preference(k)` / `preferenceSave(k, v)` | Preferencias pequeñas, como borradores u opciones de compartir. |
+| `preference(k)` / `preferenceSave(k, v)` | Preferencias pequeñas del teléfono (PIN, huella, opciones de compartir…). Solo claves de la lista `Bridge.allowed`; `tests/bridge.test.js` verifica que coincida con las que usa la app. |
 
 Cuando la app corre en un navegador común, `window.Android` no existe y se usan `localStorage` y descargas del navegador.
 
