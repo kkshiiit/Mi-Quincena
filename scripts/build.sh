@@ -16,8 +16,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WORK="$ROOT/.build"
 DIST="$ROOT/dist"
-: "${APKTOOL_JAR:?Set APKTOOL_JAR to the path of apktool.jar}"
-: "${SIGNER_JAR:?Set SIGNER_JAR to the path of uber-apk-signer.jar}"
+APKTOOL_JAR="${APKTOOL_JAR:-$HOME/tools/apktool.jar}"
+SIGNER_JAR="${SIGNER_JAR:-$HOME/tools/signer.jar}"
 
 node "$ROOT/tests/core.test.js"
 node "$ROOT/tests/fuzz.test.js"
