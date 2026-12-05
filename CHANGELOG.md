@@ -1,5 +1,14 @@
 # Cambios
 
+## 3.13.1
+- **Limpieza de restos del descanso:** los días viejos o importados que tenían descanso ya no lo descuentan; se cuentan las horas completas de ingreso a egreso. Se quitó la columna "Descanso" de la importación manual y sus avisos.
+- **Lo que se comparte, solo con lo que necesita el empleador:**
+  - Excel: se quitaron las hojas "Ajustes" y "Tarifas", el porcentaje cobrado y "Días sin tarifa cargada". Los adicionales figuran por su nombre (por ejemplo, "Viáticos").
+  - Hoja "Jornadas" con columnas Ingreso / Egreso / Asistencia e Importe del día; Horas extra y Pago especial aparecen solo si hay.
+  - Texto, imagen y PDF: sin porcentaje cobrado; "Ajustes" pasa a "Adicionales".
+- **Sin menciones al turno noche:** ya no aparecen "Turno noche", "(+1 día)" ni "(+1)" en la app ni en lo que se comparte. Las horas se siguen calculando bien cuando el egreso es después de medianoche.
+- **Mensajes del cálculo en tono formal:** "Complete ingreso y egreso", "Revise los horarios de ingreso y egreso".
+
 ## 3.13.0
 - **Tono formal en toda la app:** pensado para enviar al empleador. Sin voseo ni tuteo: "Asistencia: Presente / Ausente", "Ingreso / Egreso", "Saldo pendiente", "Importe cobrado", "Fecha de cobro", "Medio de pago". También en la guía, las notificaciones y lo que se comparte (texto, imagen, PDF y Excel).
 - **Patrones conocidos de Android (ley de Jakob):**

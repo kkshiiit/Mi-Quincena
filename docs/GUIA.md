@@ -32,12 +32,12 @@ Con el botón **+** se abre un formulario por pasos:
 1. **Fecha:** **Hoy**, **Ayer** u otra fecha. Debajo se indica el día de la semana y si es feriado.
 2. **Asistencia:** Presente, Ausente, Franco, Feriado o Licencia.
 3. **Obra:** se sugieren las obras ya usadas para no escribirlas de nuevo.
-4. **Horario:** hora de ingreso y de egreso. Si el egreso es posterior a la medianoche, se registra automáticamente como turno noche.
+4. **Horario:** hora de ingreso y de egreso. Si el egreso es posterior a la medianoche, se calcula correctamente.
 5. **Pago de la jornada:** Normal, ×1,5, Doble u Otro.
 
-Al pie se muestran las horas, las extras y el importe de la jornada. **Como el último día** copia la obra y el horario de la última jornada trabajada.
+Al pie se muestran las horas, las extras y el importe de la jornada. **Copiar última jornada** copia la obra y el horario de la última jornada trabajada.
 
-> **Ejemplo:** Ingreso 22:00 y egreso 06:00: se toma como egreso al día siguiente → 8 h.
+> **Ejemplo:** Ingreso 22:00 y egreso 06:00 → 8 h.
 
 ## 3. Pago doble o especial
 
@@ -64,7 +64,7 @@ El historial muestra para cada tarifa su vigencia, el porcentaje de aumento resp
 
 Los cálculos se hacen al centavo y con la tarifa vigente en la fecha de cada jornada.
 
-`Horas trabajadas = egreso − ingreso` — (+24 h si el egreso es al día siguiente)
+`Horas trabajadas = egreso − ingreso`
 
 `Horas extra = horas trabajadas − jornada normal` — o, con horario fijo: lo trabajado fuera de ese horario
 
