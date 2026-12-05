@@ -2,6 +2,10 @@
 
 ## 3.13.1
 - **Limpieza de restos del descanso:** los días viejos o importados que tenían descanso ya no lo descuentan; se cuentan las horas completas de ingreso a egreso. Se quitó la columna "Descanso" de la importación manual y sus avisos.
+- **Lo que se comparte, solo con lo que necesita el empleador:**
+  - Excel: se quitaron las hojas "Ajustes" y "Tarifas", el porcentaje cobrado y "Días sin tarifa cargada". Los adicionales figuran por su nombre (por ejemplo, "Viáticos").
+  - Hoja "Jornadas" con columnas Ingreso / Egreso / Asistencia e Importe del día; Horas extra y Pago especial aparecen solo si hay.
+  - Texto, imagen y PDF: sin porcentaje cobrado; "Ajustes" pasa a "Adicionales".
 - **Mensajes del cálculo en tono formal:** "Complete ingreso y egreso", "Revise los horarios de ingreso y egreso".
 
 ## 3.13.0

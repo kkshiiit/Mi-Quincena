@@ -346,13 +346,13 @@ function excelRows(b64, mapping) {
         map = {
           date: find(['FECHA'], 0),
           place: find(['OBRA / ACTIVIDAD', 'LUGAR / ACTIVIDAD', 'OBRA', 'LUGAR', 'ACTIVIDAD'], 2),
-          start: find(['ENTRADA'], 3),
-          end: find(['SALIDA'], 4),
+          start: find(['INGRESO', 'ENTRADA'], 3),
+          end: find(['EGRESO', 'SALIDA'], 4),
           status: find(['ESTADO', 'ASISTENCIA'], 5),
           note: find(['NOTAS', 'OBSERVACIONES'], 6),
           overnight: find(['SALIDA DIA SIGUIENTE'], -1),
           paid: find(['DIA PAGO'], -1),
-          mult: find(['PAGO', 'PAGO DEL DIA'], -1),
+          mult: find(['PAGO ESPECIAL', 'PAGO', 'PAGO DEL DIA'], -1),
         };
         continue;
       }
@@ -363,13 +363,13 @@ function excelRows(b64, mapping) {
         continue;
       }
       try {
-        // Formato nuevo: "Ausente (pago)" y "Turno noche: egreso al día siguiente" en observaciones.
+        // Formatos nuevos: "Ausente (paga)" o "(pago)", y "Turno noche" en observaciones.
         const rawFull = String(a[map.status] || '').trim(),
-          paidTag = /\s*\(pago\)$/i.test(rawFull),
-          raw = rawFull.replace(/\s*\(pago\)$/i, ''),
+          paidTag = /\s*\(pag[oa]\)$/i.test(rawFull),
+          raw = rawFull.replace(/\s*\(pag[oa]\)$/i, ''),
           status = Core.statuses.find(s => s.toLowerCase() === raw.toLowerCase()),
           noteRaw = String(a[map.note] || ''),
-          nextDay = /^(Sale al día siguiente|Turno noche: egreso al día siguiente)( · )?/.test(noteRaw);
+          nextDay = /^(Sale al día siguiente|Turno noche: egreso al día siguiente|Turno noche)( · |$)/.test(noteRaw);
         if (status === undefined) throw Error('Asistencia desconocida: ' + raw);
         const r = {
           date,
@@ -377,7 +377,7 @@ function excelRows(b64, mapping) {
           start: excelTime(a[map.start]),
           end: excelTime(a[map.end]),
           status,
-          note: noteRaw.replace(/^(Sale al día siguiente|Turno noche: egreso al día siguiente)( · )?/, ''),
+          note: noteRaw.replace(/^(Sale al día siguiente|Turno noche: egreso al día siguiente|Turno noche)( · |$)/, ''),
           breakMinutes: 0,
           overnight: nextDay || [true, 'true', 'Sí', 'SI', 'Si', 1].includes(a[map.overnight]),
           paid: paidTag || [true, 'true', 'Sí', 'SI', 'Si', 1].includes(a[map.paid]),

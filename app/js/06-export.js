@@ -100,7 +100,7 @@ function shareSheet() {
       [
         ['pending', s.balance < 0 ? 'Saldo a favor del empleador' : 'Saldo pendiente', money(Math.abs(s.balance))],
         ['total', 'Generado total', money(s.total)],
-        ['paid', 'Cobrado con porcentaje', money(s.paid) + ' · ' + pctOf(s) + ' %'],
+        ['paid', 'Cobrado', money(s.paid)],
         ['detail', 'Detalle por día', n + (n === 1 ? ' jornada' : ' jornadas')],
       ]
         .map(
@@ -275,7 +275,7 @@ function shareTextBody(o) {
     L.push('Total generado: ' + money(s.total));
     for (const a of x.adjs) L.push('   ' + a.note + ': ' + sMoney(a.amount));
   }
-  if (o.paid && (s.paid || o.total)) L.push('Cobrado: ' + money(s.paid) + (o.total ? ' (' + x.pct + ' %)' : ''));
+  if (o.paid && (s.paid || o.total)) L.push('Cobrado: ' + money(s.paid));
   if (o.pending)
     L.push(
       '*' +
@@ -421,7 +421,7 @@ function shareImage(o) {
     }
     const stats = [];
     if (o.total) stats.push(['Generado', money(s.total)]);
-    if (o.paid) stats.push(['Cobrado · ' + x.pct + ' %', money(s.paid)]);
+    if (o.paid) stats.push(['Cobrado', money(s.paid)]);
     if (stats.length) {
       const colW = iw / stats.length;
       stats.forEach(([l, v], i) => {
@@ -437,7 +437,11 @@ function shareImage(o) {
     if (o.total && x.adjs.length) {
       g.fillStyle = '#4b5b66';
       font(500, 28);
-      g.fillText(fit('Incluye ajustes: ' + x.adjs.map(a => a.note + ' ' + sMoney(a.amount)).join(' · '), iw), px, y);
+      g.fillText(
+        fit('Incluye adicionales: ' + x.adjs.map(a => a.note + ' ' + sMoney(a.amount)).join(' · '), iw),
+        px,
+        y,
+      );
       y += 60;
     }
     g.strokeStyle = '#e3e9ee';
@@ -535,66 +539,67 @@ async function exportExcel(mode, o = shareOpts()) {
       title = [[x.name, x.role].filter(Boolean).join(' · ') || 'Mi Quincena'],
       period = [x.part + ' de ' + x.month + ' (' + x.range + ')'];
 
-    // Hoja 1: solo los días registrados. Sin columna de descanso: se paga igual.
-    const head = [
-        'FECHA',
-        'DÍA',
-        'OBRA / ACTIVIDAD',
-        'ESTADO',
-        'ENTRADA',
-        'SALIDA',
-        'HORAS',
-        'EXTRAS',
-        'PAGO',
-        'OBSERVACIONES',
-      ].concat(pay ? ['BASE', 'HORAS EXTRA $', 'TOTAL DEL DÍA'] : []),
-      rows = [title, period, [], head];
-    for (const { r, c } of x.rows) {
-      const works = r.status === 'Presente',
-        paysDay = works || r.paid,
-        notes = [r.overnight ? 'Turno noche: egreso al día siguiente' : '', r.note || ''].filter(Boolean).join(' · ');
-      const row = [
-        d(r.date),
-        dayName(r.date).replace('.', ''),
-        r.place || '',
-        r.status + (!works && r.paid ? ' (pago)' : ''),
-        r.start ? Core.minutes(r.start) / 1440 : null,
-        r.end ? Core.minutes(r.end) / 1440 : null,
-        c.hours ? c.hours / 24 : null,
-        c.extra ? c.extra / 24 : null,
-        paysDay && r.multiplier && r.multiplier !== 1 ? r.multiplier : null,
-        notes,
+    // Hoja 1: solo los días registrados y solo las columnas que tienen datos.
+    const hasExtra = x.rows.some(({ c }) => c.extra),
+      hasMult = x.rows.some(({ r }) => (r.status === 'Presente' || r.paid) && r.multiplier && r.multiplier !== 1),
+      cols = [
+        ['FECHA', 11, ({ r }) => d(r.date), DATE],
+        ['DÍA', 5, ({ r }) => dayName(r.date).replace('.', '')],
+        ['OBRA', 24, ({ r }) => r.place || ''],
+        ['ASISTENCIA', 13, ({ r }) => r.status + (r.status !== 'Presente' && r.paid ? ' (paga)' : '')],
+        ['INGRESO', 8, ({ r }) => (r.start ? Core.minutes(r.start) / 1440 : null), 'hh:mm'],
+        ['EGRESO', 8, ({ r }) => (r.end ? Core.minutes(r.end) / 1440 : null), 'hh:mm'],
+        ['HORAS', 8, ({ c }) => (c.hours ? c.hours / 24 : null), HM, 1],
       ];
-      if (pay)
-        row.push(
-          paysDay && c.configured ? c.base : null,
-          paysDay && c.configured && c.extraPay ? c.extraPay : null,
-          paysDay && c.configured ? c.total : null,
-        );
-      rows.push(row);
-    }
+    if (hasExtra) cols.push(['HORAS EXTRA', 11, ({ c }) => (c.extra ? c.extra / 24 : null), HM, 1]);
+    if (hasMult)
+      cols.push([
+        'PAGO ESPECIAL',
+        13,
+        ({ r }) => ((r.status === 'Presente' || r.paid) && r.multiplier && r.multiplier !== 1 ? r.multiplier : null),
+        '"×"General',
+      ]);
+    cols.push([
+      'OBSERVACIONES',
+      30,
+      ({ r }) => [r.overnight ? 'Turno noche' : '', r.note || ''].filter(Boolean).join(' · '),
+    ]);
+    if (pay)
+      cols.push([
+        'IMPORTE',
+        15,
+        ({ r, c }) => ((r.status === 'Presente' || r.paid) && c.configured ? c.total : null),
+        MONEY,
+        1,
+      ]);
+    const rows = [title, period, [], cols.map(c => c[0])];
+    for (const e of x.rows) rows.push(cols.map(c => c[2](e)));
     const first = 5,
-      last = rows.length,
-      sum = i => ({ f: 'SUM(' + col(i) + first + ':' + col(i) + last + ')' });
+      last = rows.length;
     if (x.rows.length)
       rows.push(
-        ['TOTAL', '', s.days + (s.days === 1 ? ' jornada' : ' jornadas'), '', '', '', sum(6), sum(7), '', ''].concat(
-          pay ? [sum(10), sum(11), sum(12)] : [],
+        cols.map((c, i) =>
+          i === 0
+            ? 'TOTAL'
+            : i === 2
+              ? s.days + (s.days === 1 ? ' jornada' : ' jornadas')
+              : c[4]
+                ? { f: 'SUM(' + col(i) + first + ':' + col(i) + last + ')' }
+                : '',
         ),
       );
     else rows.push(['No hay días registrados en este período.']);
-    const ws = sheet('Jornadas', rows, [11, 5, 24, 13, 8, 8, 8, 8, 6, 30, 14, 14, 15]);
+    const ws = sheet(
+      'Jornadas',
+      rows,
+      cols.map(c => c[1]),
+    );
     ws['!merges'] = [
       { s: { r: 0, c: 0 }, e: { r: 0, c: 6 } },
       { s: { r: 1, c: 0 }, e: { r: 1, c: 6 } },
     ];
-    const end = last + 1;
-    fmt(ws, 'A', first, last, DATE);
-    for (const c of ['E', 'F']) fmt(ws, c, first, last, 'hh:mm');
-    for (const c of ['G', 'H']) fmt(ws, c, first, end, HM);
-    fmt(ws, 'I', first, last, '"×"0.##');
-    if (pay) for (const c of ['K', 'L', 'M']) fmt(ws, c, first, end, MONEY);
-    if (x.rows.length) ws['!autofilter'] = { ref: 'A4:' + col(head.length - 1) + last };
+    cols.forEach((c, i) => c[3] && fmt(ws, col(i), first, c[4] ? last + 1 : last, c[3]));
+    if (x.rows.length) ws['!autofilter'] = { ref: 'A4:' + col(cols.length - 1) + last };
 
     if (pay) {
       // Hoja 2: la cuenta, respetando lo que se eligió mostrar al compartir.
@@ -610,18 +615,16 @@ async function exportExcel(mode, o = shareOpts()) {
       if (o.total) {
         add(x.monthly ? 'Base (con sueldo mensual)' : 'Base', s.base, MONEY);
         if (s.extraPay) add('Pago de horas extra', s.extraPay, MONEY);
-        if (s.adjustments) add('Ajustes', s.adjustments, MONEY);
+        for (const a of x.adjs) add(a.note || 'Adicional', a.amount, MONEY);
         add('Total generado', s.total, MONEY);
       }
       if (o.paid) add('Cobrado', s.paid, MONEY);
-      if (o.total && o.paid && s.total > 0) add('Cobrado (%)', x.pct / 100, '0%');
       if (o.pending) add(s.balance < 0 ? 'Saldo a favor del empleador' : 'Saldo pendiente', Math.abs(s.balance), MONEY);
       add('Tarifa', rateLine(x));
-      if (s.missing) add('Días sin tarifa cargada', s.missing);
       const ls = sheet('Liquidación', liq, [30, 48]);
       for (const r in z) ls['B' + r].z = z[r];
 
-      // Cobros y ajustes: solo si hay.
+      // Cobros: solo si hay.
       if (o.paid && x.pays.length) {
         const pr = x.pays.map(p => [d(p.date), payQLabel(Core.allocatedDate(p)), p.note || 'Cobro', p.amount]),
           cs = sheet(
@@ -633,40 +636,6 @@ async function exportExcel(mode, o = shareOpts()) {
           );
         fmt(cs, 'A', 2, pr.length + 1, DATE);
         fmt(cs, 'D', 2, pr.length + 2, MONEY);
-      }
-      if (o.total && x.adjs.length) {
-        const ar = x.adjs.map(a => [d(a.date), a.note, a.amount]),
-          as = sheet(
-            'Ajustes',
-            [['FECHA', 'MOTIVO', 'IMPORTE']].concat(ar, [['TOTAL', '', { f: 'SUM(C2:C' + (ar.length + 1) + ')' }]]),
-            [12, 34, 16],
-          );
-        fmt(as, 'A', 2, ar.length + 1, DATE);
-        fmt(as, 'C', 2, ar.length + 2, MONEY);
-      }
-
-      // Tarifas: solo las que rigieron en el período.
-      const ds = Core.dates(month(), part()),
-        rr = Core.ruleRanges(state.rules)
-          .filter(({ rule: r, to }) => r.from <= ds[ds.length - 1] && (!to || to >= ds[0]))
-          .map(({ rule: r, to }) => [
-            d(r.from),
-            to ? d(to) : 'vigente',
-            { day: 'Por día', hour: 'Por hora', month: 'Mensual' }[r.mode],
-            r.rate,
-            r.hours / 24,
-            Core.round(Core.hourValue(r)),
-            Core.extraRate(r) ? Core.round(Core.extraRate(r)) : 'no se paga',
-          ]);
-      if (rr.length) {
-        const ts = sheet(
-          'Tarifas',
-          [['DESDE', 'HASTA', 'MODALIDAD', 'IMPORTE', 'JORNADA', 'VALOR HORA', 'HORA EXTRA']].concat(rr),
-          [12, 12, 11, 14, 9, 13, 13],
-        );
-        for (const c of ['A', 'B']) fmt(ts, c, 2, rr.length + 1, DATE);
-        fmt(ts, 'E', 2, rr.length + 1, HM);
-        for (const c of ['D', 'F', 'G']) fmt(ts, c, 2, rr.length + 1, MONEY);
       }
     }
     download(
@@ -783,7 +752,7 @@ async function exportPdf(o = shareOpts()) {
     // Tarjetas
     const cards = [];
     if (o.total) cards.push(['Generado', money(s.total)]);
-    if (o.paid) cards.push(['Cobrado · ' + x.pct + ' %', money(s.paid)]);
+    if (o.paid) cards.push(['Cobrado', money(s.paid)]);
     if (o.pending)
       cards.push([s.balance < 0 ? 'A favor del empleador' : 'Saldo pendiente', money(Math.abs(s.balance)), 1]);
     cards.push(['Jornadas · horas', s.days + ' · ' + compactHours(s.hours)]);
@@ -815,7 +784,7 @@ async function exportPdf(o = shareOpts()) {
         ],
         ['Horas extra (' + compactHours(s.extra) + ')', money(s.extraPay)],
       ];
-      if (s.adjustments) L.push(['Ajustes y adicionales', sMoney(s.adjustments)]);
+      for (const a of x.adjs) L.push([a.note || 'Adicional', sMoney(a.amount)]);
       L.push(['Generado', money(s.total)]);
       if (o.paid) L.push(['Cobrado', sMoney(-s.paid)]);
       fnt(0, 10);
@@ -880,11 +849,11 @@ async function exportPdf(o = shareOpts()) {
       );
     }
     if (o.total && x.adjs.length) {
-      h2('Ajustes');
+      h2('Adicionales');
       table(
         [
           ['Fecha', 25],
-          ['Motivo', W - 2 * M - 60],
+          ['Concepto', W - 2 * M - 60],
           ['Importe', 35, 'r'],
         ],
         x.adjs.map(a => ({ cells: [dateLabel(a.date), a.note, sMoney(a.amount)] })),
