@@ -197,7 +197,7 @@
 
     iget-object v0, p0, Lar/miquincena/MainActivity$Bridge;->this$0:Lar/miquincena/MainActivity;
 
-    const-string v1, "Esper\u00e1 a que termine la operaci\u00f3n en curso."
+    const-string v1, "Espere a que termine la operaci\u00f3n en curso."
 
     invoke-virtual {v0, v1}, Lar/miquincena/MainActivity;->message(Ljava/lang/String;)V
 
@@ -389,7 +389,7 @@
 
     iget-object v0, p0, Lar/miquincena/MainActivity$Bridge;->this$0:Lar/miquincena/MainActivity;
 
-    const-string v1, "Esper\u00e1 a que termine la operaci\u00f3n en curso."
+    const-string v1, "Espere a que termine la operaci\u00f3n en curso."
 
     invoke-virtual {v0, v1}, Lar/miquincena/MainActivity;->message(Ljava/lang/String;)V
 
@@ -1165,7 +1165,7 @@
     :try_start_1
     iget-object v0, p0, Lar/miquincena/MainActivity$Bridge;->this$0:Lar/miquincena/MainActivity;
 
-    const-string v1, "No se pudo leer el respaldo. Revis\u00e1 la conexi\u00f3n y el acceso al archivo."
+    const-string v1, "No se pudo leer el respaldo. Revise la conexi\u00f3n y el acceso al archivo."
 
     invoke-virtual {v0, v1}, Lar/miquincena/MainActivity;->cloudStatus(Ljava/lang/String;)V
     :try_end_1
@@ -1543,7 +1543,7 @@
     move-exception p1
 
     :try_start_3
-    const-string p1, "No se pudo guardar. Revis\u00e1 el espacio disponible. Tus datos anteriores se conservan."
+    const-string p1, "No se pudo guardar. Revise el espacio disponible. Los datos anteriores se conservan."
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 

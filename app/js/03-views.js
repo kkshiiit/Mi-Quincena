@@ -1,7 +1,9 @@
 // Pantallas principales (Quincena, Horarios, Pagos, Ajustes, Por obra) y el enlace de eventos.
 'use strict';
 
+// "Presente" es lo normal: como en un resumen bancario, solo se marca lo que se sale de lo común.
 function statusBadge(r) {
+  if (r.status === 'Presente') return '';
   return (
     '<span class="pill ' +
     (r.status === 'Ausente' ? 'absent' : !r.status ? 'unrecorded' : '') +
@@ -13,19 +15,19 @@ function statusBadge(r) {
 
 function warn(s) {
   if (loadError)
-    return '<div class="warn">No se pudo leer el archivo guardado. Tus datos no se sobrescribieron. Restaurá una copia desde Ajustes.</div>';
+    return '<div class="warn">No se pudo leer el archivo guardado. Los datos no se sobrescribieron. Restaure una copia desde Ajustes.</div>';
   if (!state.rules.length && !state.rows.some(r => r.status))
     return (
       '<section class="welcome"><img src="' +
       (window.LOGO_URI || '') +
-      '" alt=""><h2>¡Hola! Empecemos</h2><p>Dos pasos y la app calcula sola cuánto te deben cada quincena.</p><button class="primary" data-action="rule">' +
+      '" alt=""><h2>Bienvenido</h2><p>Con dos datos, la app calcula el saldo de cada quincena.</p><button class="primary" data-action="rule">' +
       icon('pay') +
-      ' 1. Cargá cuánto te pagan</button><button data-action="new">' +
+      ' 1. Cargar tarifa</button><button data-action="new">' +
       icon('plus') +
-      ' 2. Registrá tu primer día</button><small>Tus datos quedan solo en este teléfono.</small></section>'
+      ' 2. Registrar la primera jornada</button><small>Los datos se guardan solo en este teléfono.</small></section>'
     );
   if (!state.rules.length)
-    return '<div class="warn">Falta tu tarifa para calcular cuánto te corresponde.<br><button data-action="rule">Cargar tarifa</button></div>';
+    return '<div class="warn">Falta cargar la tarifa para calcular los importes.<br><button data-action="rule">Cargar tarifa</button></div>';
   if (s.missing) return '<div class="warn">' + s.missing + ' jornadas sin tarifa. Los importes son parciales.</div>';
   return '';
 }
@@ -42,12 +44,14 @@ function rowCards(rows) {
         '</small><b>' +
         r.date.slice(8) +
         '</b></span><span class="dayinfo"><strong>' +
-        esc(r.place || (r.status ? 'Jornada' : 'Sin registrar')) +
+        esc(r.place || (r.status === 'Presente' ? 'Jornada' : r.status ? r.status : 'Sin registrar')) +
         '</strong><small>' +
         (Core.holidayOf(state.settings, r.date) ? '<i class="hol">Feriado</i> ' : '') +
         (r.start
           ? esc(r.start) + ' – ' + esc(r.end) + (r.overnight ? ' (+1 día)' : '') + ' · ' + hrs(c.hours)
-          : r.status || 'Tocá para completar') +
+          : r.status
+            ? esc(r.note) || (r.paid ? 'Pago' : 'Sin pago')
+            : 'Sin datos') +
         '</small></span><span class="daymeta">' +
         (r.status === 'Presente' && c.configured ? '<span class="cash">' + money(c.total) + '</span><br>' : '') +
         (r.multiplier && r.multiplier !== 1 && (r.status === 'Presente' || r.paid)
@@ -82,7 +86,7 @@ function render() {
     b.setAttribute('aria-current', on ? 'page' : 'false');
   });
   $('title').textContent = {
-    summary: 'Tu quincena',
+    summary: 'Resumen de quincena',
     hours: 'Horarios',
     pay: 'Pagos',
     settings: 'Ajustes',
@@ -225,7 +229,7 @@ function chartView() {
     money(Core.round(sumTotal / h.length)) +
     '</strong></div><div class="line"><span>Horas en 6 quincenas</span><strong>' +
     compactHours(sumHours) +
-    '</strong></div><div class="line"><span>Valor medio de tu hora</span><strong>' +
+    '</strong></div><div class="line"><span>Valor promedio de la hora</span><strong>' +
     (sumHours ? money(Core.round(sumTotal / sumHours)) : '—') +
     '</strong></div></section>'
   );
@@ -288,9 +292,9 @@ function paydayBanner() {
     (due.date === t ? 'Hoy es día de cobro' : 'Cobro atrasado desde el ' + dateLabel(due.date).slice(0, 5)) +
     '</strong><small>' +
     esc(qLong(due.key)) +
-    ' · te deben ' +
+    ' · saldo ' +
     money(due.b) +
-    '. Tocá para registrar el cobro.</small></span>' +
+    '. Registrar el cobro.</small></span>' +
     icon('arrow') +
     '</button>'
   );
@@ -311,7 +315,7 @@ function missingBanner() {
           .map(d => dayName(d).replace('.', '') + ' ' + d.slice(8))
           .join(', ') +
         (ms.length > 6 ? '…' : '') +
-        '. Tocá para completarlos.</small></span>' +
+        '. Completar.</small></span>' +
         icon('arrow') +
         '</button>'
     : '';
@@ -328,7 +332,7 @@ function summaryView(s) {
     missingBanner() +
     carryView() +
     '<div class="dashboard"><div><section class="hero"><div class="hero-label">' +
-    (s.balance < 0 ? 'Saldo a tu favor' : 'Pendiente de cobro') +
+    (s.balance < 0 ? 'Saldo a favor del empleador' : 'Saldo pendiente') +
     '</div><div class="amount">' +
     (state.rules.length ? money(Math.abs(s.balance)) : 'Sin tarifa') +
     '</div><div class="progress" role="progressbar" aria-label="Parte cobrada de lo generado" aria-valuenow="' +
@@ -356,7 +360,7 @@ function summaryView(s) {
       ? rowCards(rows)
       : '<div class="empty">' +
         icon('hours') +
-        '<p>Todavía no hay jornadas en este período.</p><small>Tocá el botón + de abajo para registrar tu primer día.</small></div>') +
+        '<p>Todavía no hay jornadas en este período.</p><small>Use el botón + para registrar una jornada.</small></div>') +
     '</section></div>' +
     statsCard() +
     chartView()
@@ -464,7 +468,7 @@ function payView(s) {
     ).length;
   return (
     '<section class="hero pay-hero"><div class="hero-label"><span>' +
-    (s.balance < 0 ? 'Saldo a tu favor' : 'Pendiente de cobro') +
+    (s.balance < 0 ? 'Saldo a favor del empleador' : 'Saldo pendiente') +
     '</span>' +
     (part() !== 'all'
       ? '<span class="pill' +
@@ -506,7 +510,7 @@ function payView(s) {
     '</strong></div><div class="line"><span>Cobrado</span><strong class="neg">− ' +
     money(s.paid) +
     '</strong></div><div class="line total"><strong>' +
-    (s.balance < 0 ? 'A tu favor' : 'Pendiente') +
+    (s.balance < 0 ? 'A favor del empleador' : 'Saldo pendiente') +
     '</strong><strong>' +
     money(Math.abs(s.balance)) +
     '</strong></div>' +
@@ -545,7 +549,7 @@ function payView(s) {
           .join('')
       : '<div class="empty">' +
         icon('pay') +
-        '<p>Sin cobros ni ajustes en este período.</p><small>Cuando te paguen, tocá “Registrar cobro”.</small></div>') +
+        '<p>Sin cobros ni ajustes en este período.</p><small>Para cargar un pago, use “Registrar cobro”.</small></div>') +
     '</section><details><summary>Ver cálculo por jornada</summary>' +
     table(true) +
     '<small>La base mensual y los ajustes están en la liquidación, no en cada fila.</small></details>'
@@ -626,9 +630,9 @@ function settingsView() {
     '<button class="profile-card" data-action="profile"><span class="avatar">' +
     (ini ? esc(ini) : icon('user')) +
     '</span><span><strong>' +
-    esc(st.name || 'Tu perfil') +
+    esc(st.name || 'Perfil') +
     '</strong><small>' +
-    esc(sub || 'Agregá tu nombre y trabajo para tus recibos') +
+    esc(sub || 'Nombre, puesto y empleador para los documentos') +
     '</small></span>' +
     icon('arrow') +
     '</button>' +
@@ -642,15 +646,15 @@ function settingsView() {
           ? money(cur.rate) + ' / ' + UNIT[cur.mode] + ' · vigente'
           : state.rules.length
             ? 'Sin tarifa vigente hoy'
-            : 'Cargá cuánto te pagan',
+            : 'Sin tarifa cargada',
         'rates',
       ) +
         feat(
           'specialPay',
           'Pago especial en domingos y feriados',
           sp.enabled
-            ? 'Te pregunta al cargar · domingo ' + mult(sp.sunday) + ' · feriado ' + mult(sp.holiday)
-            : 'Te pregunta si te pagan doble esos días',
+            ? 'Se consulta al cargar · domingo ' + mult(sp.sunday) + ' · feriado ' + mult(sp.holiday)
+            : 'Consulta el recargo en domingos y feriados',
           sp.enabled,
           'specialCfg',
         ) +
@@ -665,7 +669,7 @@ function settingsView() {
                 pd.second +
                 (pd.secondMonth === 'next' ? ' del mes siguiente' : '') +
                 (pd.notify ? ' · con notificación' : '')
-            : 'Te avisa cuándo deberían pagarte y cuánto te deben',
+            : 'Aviso en la fecha de cobro con el saldo pendiente',
           pd.enabled,
           'paydayCfg',
         ),
@@ -688,14 +692,14 @@ function settingsView() {
             LOCK_OPTS.map(
               ([v, t]) => '<option value="' + v + '"' + (lockAfter() === v ? ' selected' : '') + '>' + t + '</option>',
             ).join('') +
-            '</select><small>Si salís menos tiempo que esto, entrás sin PIN. Al reiniciar el teléfono siempre lo pide.</small></label>' +
+            '</select><small>Si la app se cierra por menos tiempo, no se pide el PIN. Al reiniciar el teléfono siempre se pide.</small></label>' +
             (bioReady()
-              ? feat('bio', 'Desbloquear con huella', 'Si la huella falla, usás el PIN', prefsGet('bio') === '1')
+              ? feat('bio', 'Desbloquear con huella', 'Si la huella falla, se usa el PIN', prefsGet('bio') === '1')
               : '<p class="note-line">' +
                 icon('lock') +
                 ' Huella: ' +
                 (window.Android
-                  ? 'tu teléfono no tiene huellas registradas (Ajustes de Android → Seguridad).'
+                  ? 'el teléfono no tiene huellas registradas (Ajustes de Android → Seguridad).'
                   : 'disponible en la app de Android.') +
                 '</p>')
           : '') +
@@ -754,7 +758,7 @@ function settingsView() {
     pref('reduceMotion', 'Sin animaciones', 'Quita las pocas transiciones que quedan') +
     '</section>' +
     group(
-      'Tus datos',
+      'Datos',
       dataSummary() +
         item('undo', 'Copias de seguridad', 'Exportar, restaurar y versiones automáticas', 'backups') +
         item('cloud', 'Google Drive', 'Respaldo vinculado que se actualiza solo', 'cloud') +
@@ -768,7 +772,7 @@ function settingsView() {
     ) +
     '</div><p class="footer">Mi Quincena ' +
     APP_VERSION +
-    ' · Tus datos se guardan en este teléfono.</p>'
+    ' · Los datos se guardan en este teléfono.</p>'
   );
 }
 
@@ -779,8 +783,10 @@ function bind(root = document) {
         prefsSet('lock-after', el.value);
         toast(
           Number(el.value)
-            ? 'Listo: el PIN se pide si salís más de ' + el.selectedOptions[0].text.replace('Después de ', '') + '.'
-            : 'Listo: el PIN se pide siempre que vuelvas.',
+            ? 'El PIN se pedirá tras una ausencia de más de ' +
+                el.selectedOptions[0].text.replace('Después de ', '') +
+                '.'
+            : 'El PIN se pedirá cada vez que se abra la app.',
         );
       }),
   );
@@ -948,10 +954,10 @@ function statsView() {
               (e.first === e.last ? dateLabel(e.first) : dateLabel(e.first) + ' → ' + dateLabel(e.last)) +
               ' · ' +
               Math.round(e.share * 100) +
-              ' % de tus días</small></button>',
+              ' % de las jornadas</small></button>',
           )
           .join('') +
-        '</section><p class="muted">Tocá una obra para ver todos sus días.</p>')
+        '</section><p class="muted">Seleccione una obra para ver sus jornadas.</p>')
   );
 }
 

@@ -26,11 +26,11 @@ function runSearch() {
     box = $('searchResults');
   if (!Core.norm(q)) {
     box.innerHTML =
-      '<div class="search-hint"><p>Probá con un día, una fecha, un lugar o un importe:</p><div class="chips">' +
+      '<div class="search-hint"><p>Buscar por día, fecha, obra o importe:</p><div class="chips">' +
       ['lunes', '16/11', 'noviembre', 'Ausente', 'transferencia']
         .map(t => '<button type="button" class="chip" data-q="' + t + '">' + t + '</button>')
         .join('') +
-      '</div><small>Busca en todas tus jornadas, cobros y ajustes, de cualquier período.</small></div>';
+      '</div><small>Busca en todas las jornadas, cobros y ajustes, de cualquier período.</small></div>';
     box.querySelectorAll('[data-q]').forEach(
       b =>
         (b.onclick = () => {

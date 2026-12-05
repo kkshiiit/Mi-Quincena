@@ -1,5 +1,15 @@
 # Cambios
 
+## 3.13.0
+- **Tono formal en toda la app:** pensado para enviar al empleador. Sin voseo ni tuteo: "Asistencia: Presente / Ausente", "Ingreso / Egreso", "Saldo pendiente", "Importe cobrado", "Fecha de cobro", "Medio de pago". También en la guía, las notificaciones y lo que se comparte (texto, imagen, PDF y Excel).
+- **Patrones conocidos de Android (ley de Jakob):**
+  - Barra superior lisa y fija; 1ª / 2ª / Mes como pestañas subrayadas.
+  - El selector de quincena queda fijo al hacer scroll, para saber siempre qué período se está viendo.
+  - En el celular, los formularios ocupan la pantalla completa, con el título y la ✕ fijos arriba y Guardar / Cancelar fijos abajo.
+  - La planilla ya no repite "Presente" en cada día; solo se marcan las excepciones.
+- **Exportaciones:** PDF con columna Quincena en los cobros y firmas en la misma hoja; Excel con hojas "Jornadas" y "Liquidación".
+- **Correcciones:** botones Copiar / Duplicar / Eliminar bien distribuidos en el formulario de jornada.
+
 ## 3.12.0
 - **Registrar día más simple:**
   - Sin descanso: se quitó la opción del formulario, de la plantilla de jornada y del Excel. Las horas son de entrada a salida.

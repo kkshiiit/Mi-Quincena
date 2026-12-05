@@ -362,13 +362,13 @@
 
     move-result-object p1
 
-    const-string v7, "Revis\u00e1 tu jornada"
+    const-string v7, "Registro de jornada pendiente"
 
     invoke-virtual {p1, v7}, Landroid/app/Notification$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
 
     move-result-object p1
 
-    const-string v7, "Complet\u00e1 tus horarios en Mi Quincena cuando puedas."
+    const-string v7, "Complete los horarios del d\u00eda en Mi Quincena."
 
     invoke-virtual {p1, v7}, Landroid/app/Notification$Builder;->setContentText(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
 
@@ -525,7 +525,7 @@
     move-result v5
     if-ne v5, v7, :done
     :generic
-    const-string v4, "Hoy es d\u00eda de cobro. Abr\u00ed Mi Quincena para ver cu\u00e1nto te deben y registrar el cobro."
+    const-string v4, "Hoy es d\u00eda de cobro. Consulte el saldo pendiente y registre el cobro en Mi Quincena."
     :msg_ok
 
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;

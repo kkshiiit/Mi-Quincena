@@ -1,4 +1,4 @@
-// Tus datos: copias, restauración, Google Drive e importación de Excel/JSON.
+// Datos: copias, restauración, Google Drive e importación de Excel/JSON.
 'use strict';
 
 function dataSummary() {
@@ -21,7 +21,7 @@ function dataSummary() {
         icon('undo') +
         '<span><b>' +
         (days === null ? 'Nunca exportaste una copia' : 'Última copia hace ' + days + ' días') +
-        '</b><small>Tocá para guardar una ahora en Archivos o Drive.</small></span></button>'
+        '</b><small>Guardar una copia ahora en Archivos o Drive.</small></span></button>'
       : last
         ? '<p class="ok-line">' + icon('check') + ' Última copia exportada ' + rel(last) + '</p>'
         : '')
@@ -38,11 +38,11 @@ function backupsForm() {
   modal(
     '<h2>Copias de seguridad</h2>' +
       dataSummary() +
-      '<p class="muted">La copia completa (.json) guarda todo: jornadas, tarifas, cobros, ajustes y preferencias. Guardala en Drive o mandátela por mail.</p><div class="actions"><button class="primary" data-action="backup">' +
+      '<p class="muted">La copia completa (.json) guarda todo: jornadas, tarifas, cobros, ajustes y preferencias. Conviene guardarla en Drive o enviarla por correo.</p><div class="actions"><button class="primary" data-action="backup">' +
       icon('share') +
       ' Exportar copia completa</button><button data-action="import">' +
       icon('file') +
-      ' Restaurar archivo</button></div><h3>Versiones automáticas</h3><p class="muted">Antes de cada cambio se guarda una versión en este teléfono. Tocá una para ver qué tiene antes de restaurarla.</p>' +
+      ' Restaurar archivo</button></div><h3>Versiones automáticas</h3><p class="muted">Antes de cada cambio se guarda una versión en este teléfono. Seleccione una para ver su contenido antes de restaurarla.</p>' +
       list
         .slice(0, 10)
         .map(
@@ -61,7 +61,7 @@ function backupsForm() {
         )
         .join('') +
       (!list.length ? '<p class="empty">Se crearán al guardar cambios.</p>' : '') +
-      '<div class="warn">Las versiones automáticas se borran si desinstalás la app. La copia exportada no.</div>',
+      '<div class="warn">Las versiones automáticas se borran al desinstalar la app. La copia exportada no.</div>',
   );
   document.querySelectorAll('[data-backup]').forEach(
     b =>
@@ -114,7 +114,7 @@ function restorePreview(candidate, meta) {
       ' tarifas.</p><form id="restoreForm"><fieldset class="segs"><legend>Cómo aplicar</legend><div class="seg-radio two-col"><label class="chip-radio"><input type="radio" name="mode" value="merge" checked><span>Combinar</span></label><label class="chip-radio"><input type="radio" name="mode" value="replace"><span>Reemplazar</span></label></div><small id="modeHelp"></small></fieldset><h3>Datos</h3>' +
       opt('rows', 'Jornadas', 'Días, horarios, lugares y plantilla', 1) +
       opt('rules', 'Tarifas', 'Vigencias y aumentos', 1) +
-      opt('money', 'Cobros, ajustes y cierres', 'Lo que te pagaron y los descuentos', 1) +
+      opt('money', 'Cobros, ajustes y cierres', 'Cobros y descuentos', 1) +
       '<h3>Preferencias</h3><p class="muted">Apagadas: se mantienen las de este teléfono.</p>' +
       opt('profile', 'Perfil', esc([cs.name, cs.job, cs.employer].filter(Boolean).join(' · ') || 'Sin nombre'), 0) +
       opt(
@@ -124,7 +124,7 @@ function restorePreview(candidate, meta) {
         0,
       ) +
       opt('reminders', 'Recordatorios', cs.reminder ? 'Activo · ' + esc(cs.reminderTime) : 'Desactivados', 0) +
-      '<div class="preview" id="restorePv"></div><p id="formError" class="error" role="alert"></p><div class="actions"><button class="primary" type="submit">Restaurar</button><button type="button" data-close>Cancelar</button></div><small>Antes de aplicar se guarda una versión del estado actual: podés deshacerlo.</small></form>',
+      '<div class="preview" id="restorePv"></div><p id="formError" class="error" role="alert"></p><div class="actions"><button class="primary" type="submit">Restaurar</button><button type="button" data-close>Cancelar</button></div><small>Antes de aplicar se guarda una versión del estado actual: se puede deshacer.</small></form>',
   );
   const f = $('restoreForm'),
     read = () => {
@@ -137,7 +137,7 @@ function restorePreview(candidate, meta) {
     const o = read();
     $('modeHelp').textContent =
       o.mode === 'merge'
-        ? 'Agrega lo que falta y no toca lo que ya cargaste en este teléfono.'
+        ? 'Agrega lo que falta y conserva lo ya cargado en este teléfono.'
         : 'Lo elegido queda exactamente como en la copia; se pierde lo que no esté en ella.';
     try {
       const { stats: st } = Core.restore(state, c, o),
@@ -161,7 +161,7 @@ function restorePreview(candidate, meta) {
         pf.length
           ? 'Se restauran: ' +
               pf.map(k => ({ profile: 'perfil', appearance: 'apariencia', reminders: 'recordatorios' })[k]).join(', ')
-          : 'Tu tema, perfil y recordatorios no cambian',
+          : 'El tema, el perfil y los recordatorios no cambian',
       );
       $('restorePv').innerHTML = L.map(esc).join('<br>');
       f.querySelector('[type=submit]').disabled = !Object.values(o.parts).some(Boolean);
@@ -177,7 +177,7 @@ function restorePreview(candidate, meta) {
     if (
       o.mode === 'replace' &&
       (o.parts.rows || o.parts.money) &&
-      !(await ask('Se borra de este teléfono lo que no esté en la copia. Podés deshacerlo.', {
+      !(await ask('Se borra de este teléfono lo que no esté en la copia. Se puede deshacer.', {
         title: '¿Reemplazar?',
         ok: 'Reemplazar',
         danger: true,
@@ -205,23 +205,23 @@ function cloudForm() {
     if (window.Android?.cloudInfo) info = JSON.parse(Android.cloudInfo());
   } catch (e) {}
   modal(
-    '<h2>Google Drive y archivos</h2><p class="muted">Elegí un archivo de respaldo en Google Drive desde el selector de Android. Necesitás tener Drive instalado y tu cuenta iniciada.</p><div class="preview">' +
+    '<h2>Google Drive y archivos</h2><p class="muted">Elija un archivo de respaldo en Google Drive desde el selector de Android. Requiere Drive instalado y una cuenta iniciada.</p><div class="preview">' +
       icon(info.connected ? 'file' : 'cloud') +
       ' <strong>' +
       (info.connected ? 'Respaldo vinculado' : 'Sin archivo vinculado') +
       '</strong><small>' +
-      esc(info.name || 'Vos elegís la cuenta y la carpeta desde Archivos.') +
+      esc(info.name || 'La cuenta y la carpeta se eligen desde Archivos.') +
       '</small></div><p class="muted" id="cloudStatus">' +
-      esc(cloudMessage || info.status || 'Tus datos siguen guardados en este teléfono.') +
+      esc(cloudMessage || info.status || 'Los datos siguen guardados en este teléfono.') +
       '</p><div class="actions">' +
       (info.connected
         ? '<button class="primary" id="cloudWrite">Actualizar respaldo</button><button id="cloudRead">Leer copia vinculada</button><button id="cloudDisconnect">Desvincular</button>'
         : '<button class="primary" id="cloudCreate">Crear respaldo vinculado</button><button id="cloudChoose">Vincular archivo existente</button>') +
-      '</div><div class="info">Se actualiza al guardar cambios y al abrir la app. El proveedor de archivos administra la subida y su demora. Esto es un respaldo de este teléfono, no una fusión automática entre varios dispositivos.</div><small>Si el archivo cambió afuera, se detiene la escritura y podés revisar ambas copias. Para editar desde varios teléfonos simultáneamente hace falta la integración OAuth de Drive, todavía no configurada.</small>',
+      '</div><div class="info">Se actualiza al guardar cambios y al abrir la app. El proveedor de archivos administra la subida y su demora. Esto es un respaldo de este teléfono, no una fusión automática entre varios dispositivos.</div><small>Si el archivo cambió afuera, se detiene la escritura y se pueden revisar ambas copias. Para editar desde varios teléfonos simultáneamente hace falta la integración OAuth de Drive, todavía no configurada.</small>',
   );
   if (!window.Android) {
     $('cloudStatus').textContent =
-      'Disponible en la APK Android. Desde esta vista podés exportar e importar archivos manualmente.';
+      'Disponible en la APK Android. Desde esta vista se pueden exportar e importar archivos manualmente.';
     for (const id of ['cloudCreate', 'cloudChoose']) if ($(id)) $(id).disabled = true;
     return;
   }
@@ -269,7 +269,7 @@ window.onCloudRead = raw => {
 window.onCloudConflict = () => {
   cloudMessage = 'El archivo vinculado cambió. Se detuvo la escritura para protegerlo.';
   modal(
-    '<h2>El respaldo cambió afuera</h2><p>Tu teléfono y el archivo vinculado tienen versiones diferentes. No se sobrescribió el archivo.</p><div class="actions"><button id="inspectCloud">Revisar copia del archivo</button><button id="exportLocal">Exportar mi copia local</button><button id="replaceCloud" class="danger">Reemplazar archivo con mi copia</button></div><small>Antes de reemplazarlo, revisá la otra copia. Para conservar ambas, exportá un respaldo separado.</small>',
+    '<h2>El respaldo cambió afuera</h2><p>El teléfono y el archivo vinculado tienen versiones diferentes. No se sobrescribió el archivo.</p><div class="actions"><button id="inspectCloud">Revisar copia del archivo</button><button id="exportLocal">Exportar mi copia local</button><button id="replaceCloud" class="danger">Reemplazar archivo con mi copia</button></div><small>Antes de reemplazarlo, revisá la otra copia. Para conservar ambas, exportá un respaldo separado.</small>',
   );
   $('inspectCloud').onclick = () => Android.cloudRead();
   $('exportLocal').onclick = () => action('backup');
@@ -365,13 +365,13 @@ function excelRows(b64, mapping) {
         continue;
       }
       try {
-        // Formato nuevo: "Ausente (pago)", descanso como hora, "Sale al día siguiente" en notas.
+        // Formato nuevo: "Ausente (pago)", descanso como hora, "Turno noche: egreso al día siguiente" en observaciones.
         const rawFull = String(a[map.status] || '').trim(),
           paidTag = /\s*\(pago\)$/i.test(rawFull),
           raw = rawFull.replace(/\s*\(pago\)$/i, ''),
           status = Core.statuses.find(s => s.toLowerCase() === raw.toLowerCase()),
           noteRaw = String(a[map.note] || ''),
-          nextDay = /^Sale al día siguiente( · )?/.test(noteRaw),
+          nextDay = /^(Sale al día siguiente|Turno noche: egreso al día siguiente)( · )?/.test(noteRaw),
           br = a[map.breakMinutes];
         if (status === undefined) throw Error('Asistencia desconocida: ' + raw);
         const r = {
@@ -380,7 +380,7 @@ function excelRows(b64, mapping) {
           start: excelTime(a[map.start]),
           end: excelTime(a[map.end]),
           status,
-          note: noteRaw.replace(/^Sale al día siguiente( · )?/, ''),
+          note: noteRaw.replace(/^(Sale al día siguiente|Turno noche: egreso al día siguiente)( · )?/, ''),
           breakMinutes:
             br instanceof Date
               ? br.getHours() * 60 + br.getMinutes()
@@ -424,7 +424,7 @@ function importPreview(b64, mapping) {
       duplicates.length +
       ' fechas con datos existentes · ' +
       parsed.errors.length +
-      ' errores</div><p class="muted">Revisá los datos antes de incorporarlos. El Excel importa jornadas; tarifas, cobros y preferencias se restauran desde JSON.</p>' +
+      ' errores</div><p class="muted">Revise los datos antes de incorporarlos. El Excel importa jornadas; tarifas, cobros y preferencias se restauran desde JSON.</p>' +
       (parsed.errors.length
         ? '<details open><summary>Filas que no se importarán</summary><p class="error">' +
           parsed.errors.slice(0, 30).map(esc).join('<br>') +
@@ -489,7 +489,7 @@ function importPreview(b64, mapping) {
       guardDates(add.map(r => r.date));
       if (!add.length) throw Error('No hay filas nuevas ni reemplazos seleccionados.');
       if (
-        !(await ask('Se guarda antes una versión de lo que tenés ahora.', {
+        !(await ask('Antes se guarda una versión de los datos actuales.', {
           title: '¿Importar ' + add.length + ' fechas?',
           ok: 'Importar',
         }))
@@ -541,7 +541,7 @@ function mappingForm(b64) {
     e.preventDefault();
     const f = new FormData(e.target),
       m = Object.fromEntries([...f].map(([k, v]) => [k, Number(v)]));
-    if (m.date < 0 || m.status < 0) return formError('Elegí fecha y asistencia.');
+    if (m.date < 0 || m.status < 0) return formError('Elija fecha y asistencia.');
     importPreview(b64, m);
   };
 }
@@ -562,7 +562,7 @@ window.receiveFile = (name, b64) => {
       loadLib('xlsx.full.min.js')
         .then(() => importPreview(b64))
         .catch(e => toast(e.message));
-    else throw Error('Elegí un archivo .xlsx o .json');
+    else throw Error('Elija un archivo .xlsx o .json');
   } catch (e) {
     toast('Archivo rechazado: ' + e.message);
   }

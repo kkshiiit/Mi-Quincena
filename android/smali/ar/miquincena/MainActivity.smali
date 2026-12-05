@@ -714,7 +714,7 @@
 
     move-result-object p1
 
-    const-string p2, ". La subida a Drive depende de su conexi\u00f3n."
+    const-string p2, ". La subida a Drive depende de la conexi\u00f3n."
 
     invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -747,7 +747,7 @@
     move-exception p1
 
     :try_start_8
-    const-string p1, "No se pudo actualizar el respaldo. Tus datos locales est\u00e1n a salvo. Revis\u00e1 red, espacio y permisos del archivo."
+    const-string p1, "No se pudo actualizar el respaldo. Los datos locales est\u00e1n a salvo. Revise red, espacio y permisos del archivo."
 
     invoke-virtual {p0, p1}, Lar/miquincena/MainActivity;->cloudStatus(Ljava/lang/String;)V
     :try_end_8
@@ -861,7 +861,7 @@
     :cond_5
     new-instance p1, Ljava/io/IOException;
 
-    const-string p2, "Repet\u00ed la exportaci\u00f3n"
+    const-string p2, "Repita la exportaci\u00f3n"
 
     invoke-direct {p1, p2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
@@ -941,7 +941,7 @@
     :catch_0
     move-exception p1
 
-    const-string p1, "No se pudo procesar el archivo. Revis\u00e1 su formato, tama\u00f1o o conexi\u00f3n."
+    const-string p1, "No se pudo procesar el archivo. Revise su formato, tama\u00f1o o conexi\u00f3n."
 
     invoke-virtual {p0, p1}, Lar/miquincena/MainActivity;->message(Ljava/lang/String;)V
 
@@ -1077,7 +1077,7 @@
 
     if-eqz v1, :cond_3
 
-    const-string p1, "Esper\u00e1 a que termine la operaci\u00f3n en curso."
+    const-string p1, "Espere a que termine la operaci\u00f3n en curso."
 
     invoke-virtual {p0, p1}, Lar/miquincena/MainActivity;->message(Ljava/lang/String;)V
 
@@ -1143,7 +1143,7 @@
     goto :goto_1
 
     :cond_4
-    const-string p1, "Archivo vinculado. Revis\u00e1 su contenido antes de reemplazarlo."
+    const-string p1, "Archivo vinculado. Revise su contenido antes de reemplazarlo."
 
     invoke-virtual {p0, p1}, Lar/miquincena/MainActivity;->cloudStatus(Ljava/lang/String;)V
 
@@ -1160,7 +1160,7 @@
     :catch_0
     move-exception p1
 
-    const-string p1, "No se pudo conservar el permiso. Eleg\u00ed nuevamente el archivo."
+    const-string p1, "No se pudo conservar el permiso. Elija nuevamente el archivo."
 
     invoke-virtual {p0, p1}, Lar/miquincena/MainActivity;->message(Ljava/lang/String;)V
 

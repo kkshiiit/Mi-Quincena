@@ -30,8 +30,8 @@ async function action(a) {
   if (a === 'carry') carryForm();
   if (a === 'wipe') {
     const t = await ask(
-      'Se borran jornadas, tarifas, cobros y ajustes (no tus preferencias). Podés deshacerlo enseguida, pero exportá una copia antes.',
-      { title: '¿Borrar todos los datos?', input: 'Escribí BORRAR', ok: 'Borrar todo', danger: true },
+      'Se borran jornadas, tarifas, cobros y ajustes (no las preferencias). Se puede deshacer enseguida, pero conviene exportar una copia antes.',
+      { title: '¿Borrar todos los datos?', input: 'Escriba BORRAR', ok: 'Borrar todo', danger: true },
     );
     if (t && t.trim().toUpperCase() === 'BORRAR')
       mutate(() => {
