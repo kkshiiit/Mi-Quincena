@@ -1,6 +1,6 @@
 {
   "name": "mi-quincena",
-  "version": "3.11.2",
+  "version": "3.11.3",
   "private": true,
   "description": "App Android para registrar horarios y cobros por quincena",
   "license": "GPL-3.0-only",

@@ -1,5 +1,14 @@
 # Cambios
 
+## 3.11.3
+- **Excel al compartir, rehecho:**
+  - Las fechas salen en formato argentino (dd/mm/aaaa); antes salían al estilo de EE. UU. y el 02/11 se podía leer como 11 de febrero.
+  - Solo aparecen los días registrados, no las 15 filas con días vacíos, "0" de descanso y "×1".
+  - Columnas más claras: Obra / actividad, Estado, Descanso y Horas en horas:minutos, Pago solo cuando es doble o especial, Notas (incluye "Sale al día siguiente").
+  - La hoja "Cuenta" respeta lo que elegiste mostrar (por ejemplo, "Reclamar lo que me deben" ya no muestra el total generado) y dice "Me deben".
+  - Las hojas Cobros y Ajustes solo aparecen si hay datos, y Tarifas muestra solo las que rigieron en ese período.
+- **Importar Excel** lee el formato nuevo y el viejo; una prueba nueva exporta e importa y verifica que no se pierda nada.
+
 ## 3.11.2
 - **Auditoría completa:** pruebas de cálculo, 3000 escenarios, interfaz, contraste (80 combinaciones), accesibilidad y desbordes en todas las pantallas: sin errores. Sin código ni estilos sin uso.
 - **Accesibilidad:** el selector de mes oculto ahora tiene nombre para lectores de pantalla.

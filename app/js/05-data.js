@@ -317,7 +317,7 @@ function excelRows(b64, mapping) {
     errors = [],
     seen = new Set();
   for (const name of wb.SheetNames) {
-    if (['Liquidación', 'Tarifas', 'Cobros', 'Ajustes'].includes(name)) continue;
+    if (['Cuenta', 'Liquidación', 'Tarifas', 'Cobros', 'Ajustes'].includes(name)) continue;
     const values = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, defval: null });
     let map = mapping || {
       date: 0,
@@ -346,15 +346,15 @@ function excelRows(b64, mapping) {
         };
         map = {
           date: find(['FECHA'], 0),
-          place: find(['LUGAR / ACTIVIDAD', 'LUGAR', 'ACTIVIDAD'], 2),
+          place: find(['OBRA / ACTIVIDAD', 'LUGAR / ACTIVIDAD', 'OBRA', 'LUGAR', 'ACTIVIDAD'], 2),
           start: find(['ENTRADA'], 3),
           end: find(['SALIDA'], 4),
-          status: find(['ASISTENCIA'], 5),
-          note: find(['OBSERVACIONES'], 6),
+          status: find(['ESTADO', 'ASISTENCIA'], 5),
+          note: find(['NOTAS', 'OBSERVACIONES'], 6),
           breakMinutes: find(['DESCANSO (MIN)', 'DESCANSO'], -1),
           overnight: find(['SALIDA DIA SIGUIENTE'], -1),
           paid: find(['DIA PAGO'], -1),
-          mult: find(['PAGO DEL DIA'], -1),
+          mult: find(['PAGO', 'PAGO DEL DIA'], -1),
         };
         continue;
       }
@@ -365,8 +365,14 @@ function excelRows(b64, mapping) {
         continue;
       }
       try {
-        const raw = String(a[map.status] || '').trim(),
-          status = Core.statuses.find(s => s.toLowerCase() === raw.toLowerCase());
+        // Formato nuevo: "Ausente (pago)", descanso como hora, "Sale al día siguiente" en notas.
+        const rawFull = String(a[map.status] || '').trim(),
+          paidTag = /\s*\(pago\)$/i.test(rawFull),
+          raw = rawFull.replace(/\s*\(pago\)$/i, ''),
+          status = Core.statuses.find(s => s.toLowerCase() === raw.toLowerCase()),
+          noteRaw = String(a[map.note] || ''),
+          nextDay = /^Sale al día siguiente( · )?/.test(noteRaw),
+          br = a[map.breakMinutes];
         if (status === undefined) throw Error('Asistencia desconocida: ' + raw);
         const r = {
           date,
@@ -374,10 +380,15 @@ function excelRows(b64, mapping) {
           start: excelTime(a[map.start]),
           end: excelTime(a[map.end]),
           status,
-          note: String(a[map.note] || ''),
-          breakMinutes: Number(a[map.breakMinutes] || 0),
-          overnight: [true, 'true', 'Sí', 'SI', 'Si', 1].includes(a[map.overnight]),
-          paid: [true, 'true', 'Sí', 'SI', 'Si', 1].includes(a[map.paid]),
+          note: noteRaw.replace(/^Sale al día siguiente( · )?/, ''),
+          breakMinutes:
+            br instanceof Date
+              ? br.getHours() * 60 + br.getMinutes()
+              : typeof br === 'number' && br > 0 && br < 1
+                ? Math.round(br * 1440)
+                : Number(br || 0),
+          overnight: nextDay || [true, 'true', 'Sí', 'SI', 'Si', 1].includes(a[map.overnight]),
+          paid: paidTag || [true, 'true', 'Sí', 'SI', 'Si', 1].includes(a[map.paid]),
           ...(map.mult >= 0 && Number(a[map.mult]) && Number(a[map.mult]) !== 1
             ? { multiplier: Number(a[map.mult]) }
             : {}),

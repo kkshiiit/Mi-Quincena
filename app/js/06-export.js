@@ -39,10 +39,10 @@ const SHARE_PRESETS = [
 function sharePeriod(kind) {
   const t = today(),
     k = Core.periodKey(t);
-  if (kind === 'now') ($('month').value = t.slice(0, 7)), ($('part').value = k.slice(8));
+  if (kind === 'now') (($('month').value = t.slice(0, 7)), ($('part').value = k.slice(8)));
   if (kind === 'prev') {
     const p = Core.prevPeriod(k);
-    ($('month').value = p.slice(0, 7)), ($('part').value = p.slice(8));
+    (($('month').value = p.slice(0, 7)), ($('part').value = p.slice(8)));
   }
   if (kind === 'month') $('part').value = 'all';
   render();
@@ -488,6 +488,7 @@ function shareImage(o) {
   }
 }
 
+// Excel: una hoja por tema, solo con lo que tiene datos. Fechas dd/mm/aaaa, horas [h]:mm, plata en pesos.
 async function exportExcel(mode, o = shareOpts()) {
   try {
     await loadLib('xlsx.full.min.js');
@@ -498,157 +499,159 @@ async function exportExcel(mode, o = shareOpts()) {
       HM = '[h]:mm',
       DATE = 'dd/mm/yyyy',
       pay = mode === 'pay',
-      setFmt = (ws, col, r0, r1, z) => {
+      d = t => new Date(t + 'T12:00:00'),
+      col = i => XLSX.utils.encode_col(i),
+      // Aplica formato a una columna entera (fechas, horas o plata), sin tocar textos.
+      fmt = (ws, c, r0, r1, z) => {
         for (let r = r0; r <= r1; r++) {
-          const a = col + r;
-          if (ws[a] && typeof ws[a].v === 'number') ws[a].z = z;
+          const a = c + r;
+          if (ws[a] && ws[a].t !== 's') ws[a].z = z;
         }
       },
-      d = t => new Date(t + 'T12:00:00');
-    const header = [
+      sheet = (name, rows, widths) => {
+        const ws = XLSX.utils.aoa_to_sheet(rows, { cellDates: true });
+        ws['!cols'] = widths.map(w => ({ wch: w }));
+        XLSX.utils.book_append_sheet(wb, ws, name);
+        return ws;
+      },
+      title = [[x.name, x.role].filter(Boolean).join(' · ') || 'Mi Quincena'],
+      period = [x.part + ' de ' + x.month + ' (' + x.range + ')'];
+
+    // Hoja 1: solo los días registrados. Columnas que dicen algo; las vacías quedan en blanco.
+    const head = [
         'FECHA',
         'DÍA',
-        'LUGAR / ACTIVIDAD',
+        'OBRA / ACTIVIDAD',
+        'ESTADO',
         'ENTRADA',
         'SALIDA',
-        'ASISTENCIA',
-        'OBSERVACIONES',
-        'DESCANSO (min)',
-        'SALIDA DÍA SIGUIENTE',
-        'DÍA PAGO',
-        'PAGO DEL DÍA',
-      ].concat(pay ? ['HORAS', 'HORAS NORMALES', 'HORAS EXTRAS', 'BASE (ARS)', 'EXTRAS (ARS)', 'TOTAL DÍA (ARS)'] : []),
-      data = [
-        [[x.name, x.role].filter(Boolean).join(' · ') || 'Mi Quincena', x.part + ' de ' + x.month + ' · ' + x.range],
-        header,
+        'DESCANSO',
+        'HORAS',
+        'EXTRAS',
+        'PAGO',
+        'NOTAS',
+      ].concat(pay ? ['BASE', 'HORAS EXTRA $', 'TOTAL DEL DÍA'] : []),
+      rows = [title, period, [], head];
+    for (const { r, c } of x.rows) {
+      const works = r.status === 'Presente',
+        paysDay = works || r.paid,
+        notes = [r.overnight ? 'Sale al día siguiente' : '', r.note || ''].filter(Boolean).join(' · ');
+      const row = [
+        d(r.date),
+        dayName(r.date).replace('.', ''),
+        r.place || '',
+        r.status + (!works && r.paid ? ' (pago)' : ''),
+        r.start ? Core.minutes(r.start) / 1440 : null,
+        r.end ? Core.minutes(r.end) / 1440 : null,
+        works && r.breakMinutes ? r.breakMinutes / 1440 : null,
+        c.hours ? c.hours / 24 : null,
+        c.extra ? c.extra / 24 : null,
+        paysDay && r.multiplier && r.multiplier !== 1 ? r.multiplier : null,
+        notes,
       ];
-    for (const r of selectedRows()) {
-      const c = Core.calc(r, state.rules),
-        paysDay = r.status === 'Presente' || r.paid,
-        row = [
-          d(r.date),
-          dayName(r.date).replace('.', ''),
-          r.place || '',
-          r.start ? Core.minutes(r.start) / 1440 : null,
-          r.end ? Core.minutes(r.end) / 1440 : null,
-          r.status || '',
-          r.note || '',
-          r.breakMinutes || 0,
-          r.overnight ? 'Sí' : '',
-          r.paid ? 'Sí' : '',
-          r.multiplier && r.multiplier !== 1 ? r.multiplier : 1,
-        ];
       if (pay)
         row.push(
-          c.hours ? c.hours / 24 : null,
-          c.normal ? c.normal / 24 : null,
-          c.extra ? c.extra / 24 : null,
           paysDay && c.configured ? c.base : null,
           paysDay && c.configured && c.extraPay ? c.extraPay : null,
           paysDay && c.configured ? c.total : null,
         );
-      data.push(row);
+      rows.push(row);
     }
-    const last = data.length;
-    if (pay)
-      data.push([
-        'TOTAL',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        { f: 'SUM(L3:L' + last + ')' },
-        { f: 'SUM(M3:M' + last + ')' },
-        { f: 'SUM(N3:N' + last + ')' },
-        { f: 'SUM(O3:O' + last + ')' },
-        { f: 'SUM(P3:P' + last + ')' },
-        { f: 'SUM(Q3:Q' + last + ')' },
-      ]);
-    const ws = XLSX.utils.aoa_to_sheet(data, { cellDates: true });
-    ws['!cols'] = [12, 7, 28, 9, 9, 12, 30, 10, 10, 9, 10, 10, 10, 10, 14, 14, 15].map(w => ({ wch: w }));
-    ws['!merges'] = [{ s: { r: 0, c: 1 }, e: { r: 0, c: 6 } }];
-    setFmt(ws, 'A', 3, last, DATE);
-    for (const c of ['D', 'E']) setFmt(ws, c, 3, last, 'hh:mm');
-    setFmt(ws, 'K', 3, last, '0.##"×"');
+    const first = 5,
+      last = rows.length,
+      sum = i => ({ f: 'SUM(' + col(i) + first + ':' + col(i) + last + ')' });
+    if (x.rows.length)
+      rows.push(
+        ['TOTAL', '', s.days + (s.days === 1 ? ' día' : ' días'), '', '', '', '', sum(7), sum(8), '', ''].concat(
+          pay ? [sum(11), sum(12), sum(13)] : [],
+        ),
+      );
+    else rows.push(['No hay días registrados en este período.']);
+    const ws = sheet('Días', rows, [11, 5, 24, 13, 8, 8, 9, 8, 8, 6, 30, 14, 14, 15]);
+    ws['!merges'] = [
+      { s: { r: 0, c: 0 }, e: { r: 0, c: 6 } },
+      { s: { r: 1, c: 0 }, e: { r: 1, c: 6 } },
+    ];
+    const end = last + 1;
+    fmt(ws, 'A', first, last, DATE);
+    for (const c of ['E', 'F']) fmt(ws, c, first, last, 'hh:mm');
+    for (const c of ['G', 'H', 'I']) fmt(ws, c, first, end, HM);
+    fmt(ws, 'J', first, last, '"×"0.##');
+    if (pay) for (const c of ['L', 'M', 'N']) fmt(ws, c, first, end, MONEY);
+    if (x.rows.length) ws['!autofilter'] = { ref: 'A4:' + col(head.length - 1) + last };
+
     if (pay) {
-      for (const c of ['L', 'M', 'N']) setFmt(ws, c, 3, last + 1, HM);
-      for (const c of ['O', 'P', 'Q']) setFmt(ws, c, 3, last + 1, MONEY);
-      for (const c of ['L', 'M', 'N', 'O', 'P', 'Q'])
-        if (ws[c + (last + 1)]) ws[c + (last + 1)].z = ['L', 'M', 'N'].includes(c) ? HM : MONEY;
-    }
-    ws['!autofilter'] = { ref: 'A2:' + XLSX.utils.encode_col(header.length - 1) + last };
-    XLSX.utils.book_append_sheet(wb, ws, 'Asistencia');
-    if (pay) {
-      const liq = [
-          ['CONCEPTO', 'VALOR'],
-          ['Período', x.part + ' de ' + x.month + ' (' + x.range + ')'],
-          ['Jornadas', s.days],
-          ['Horas trabajadas', s.hours / 24],
-          ['Horas extra', s.extra / 24],
-          ['Base (incluye sueldo mensual)', s.base],
-          ['Pago de horas extra', s.extraPay],
-          ['Ajustes y adicionales', s.adjustments],
-          ['Generado', s.total],
-          ['Cobrado', s.paid],
-          ['Cobrado (%)', x.pct / 100],
-          [s.balance < 0 ? 'Saldo a favor' : 'Pendiente de cobro', Math.abs(s.balance)],
-          ['Tarifa vigente', rateLine(x)],
-          ['Días sin tarifa', s.missing],
-        ],
-        ls = XLSX.utils.aoa_to_sheet(liq);
-      ls['!cols'] = [{ wch: 30 }, { wch: 48 }];
-      for (const r of [4, 5]) ls['B' + r].z = HM;
-      for (const r of [6, 7, 8, 9, 10, 12]) ls['B' + r].z = MONEY;
-      ls.B11.z = '0%';
-      XLSX.utils.book_append_sheet(wb, ls, 'Liquidación');
-      const rr = Core.ruleRanges(state.rules).map(({ rule: r, to }) => [
-          d(r.from),
-          to ? d(to) : 'sin fin',
-          { day: 'Por día', hour: 'Por hora', month: 'Mensual' }[r.mode],
-          r.rate,
-          r.hours,
-          Core.round(Core.hourValue(r)),
-          r.extraCalc === 'percent' ? 'Recargo ' + r.extraPct + ' %' : 'Monto fijo',
-          Core.round(Core.extraRate(r)),
-        ]),
-        ts = XLSX.utils.aoa_to_sheet(
-          [['DESDE', 'HASTA', 'MODALIDAD', 'IMPORTE', 'JORNADA (h)', 'VALOR HORA', 'TIPO EXTRA', 'HORA EXTRA']].concat(
-            rr,
-          ),
-          { cellDates: true },
+      // Hoja 2: la cuenta, respetando lo que se eligió mostrar al compartir.
+      const liq = [title, period, [], ['CONCEPTO', 'VALOR']],
+        z = {},
+        add = (k, v, f) => {
+          liq.push([k, v]);
+          if (f) z[liq.length] = f;
+        };
+      add('Días trabajados', s.days);
+      add('Horas trabajadas', s.hours / 24, HM);
+      if (s.extra) add('Horas extra', s.extra / 24, HM);
+      if (o.total) {
+        add(x.monthly ? 'Base (con sueldo mensual)' : 'Base', s.base, MONEY);
+        if (s.extraPay) add('Pago de horas extra', s.extraPay, MONEY);
+        if (s.adjustments) add('Ajustes (viáticos, adelantos…)', s.adjustments, MONEY);
+        add('Total generado', s.total, MONEY);
+      }
+      if (o.paid) add('Cobrado', s.paid, MONEY);
+      if (o.total && o.paid && s.total > 0) add('Cobrado (%)', x.pct / 100, '0%');
+      if (o.pending) add(s.balance < 0 ? 'Saldo a favor' : 'Me deben', Math.abs(s.balance), MONEY);
+      add('Tarifa', rateLine(x));
+      if (s.missing) add('Días sin tarifa cargada', s.missing);
+      const ls = sheet('Cuenta', liq, [30, 48]);
+      for (const r in z) ls['B' + r].z = z[r];
+
+      // Cobros y ajustes: solo si hay.
+      if (o.paid && x.pays.length) {
+        const pr = x.pays.map(p => [d(p.date), d(Core.allocatedDate(p)), p.note || 'Cobro', p.amount]),
+          cs = sheet(
+            'Cobros',
+            [['FECHA DE COBRO', 'CUENTA PARA EL DÍA', 'DETALLE', 'IMPORTE']].concat(pr, [
+              ['TOTAL', '', '', { f: 'SUM(D2:D' + (pr.length + 1) + ')' }],
+            ]),
+            [15, 18, 30, 16],
+          );
+        for (const c of ['A', 'B']) fmt(cs, c, 2, pr.length + 1, DATE);
+        fmt(cs, 'D', 2, pr.length + 2, MONEY);
+      }
+      if (o.total && x.adjs.length) {
+        const ar = x.adjs.map(a => [d(a.date), a.note, a.amount]),
+          as = sheet(
+            'Ajustes',
+            [['FECHA', 'MOTIVO', 'IMPORTE']].concat(ar, [['TOTAL', '', { f: 'SUM(C2:C' + (ar.length + 1) + ')' }]]),
+            [12, 34, 16],
+          );
+        fmt(as, 'A', 2, ar.length + 1, DATE);
+        fmt(as, 'C', 2, ar.length + 2, MONEY);
+      }
+
+      // Tarifas: solo las que rigieron en el período.
+      const ds = Core.dates(month(), part()),
+        rr = Core.ruleRanges(state.rules)
+          .filter(({ rule: r, to }) => r.from <= ds[ds.length - 1] && (!to || to >= ds[0]))
+          .map(({ rule: r, to }) => [
+            d(r.from),
+            to ? d(to) : 'vigente',
+            { day: 'Por día', hour: 'Por hora', month: 'Mensual' }[r.mode],
+            r.rate,
+            r.hours / 24,
+            Core.round(Core.hourValue(r)),
+            Core.extraRate(r) ? Core.round(Core.extraRate(r)) : 'no se paga',
+          ]);
+      if (rr.length) {
+        const ts = sheet(
+          'Tarifas',
+          [['DESDE', 'HASTA', 'MODALIDAD', 'IMPORTE', 'JORNADA', 'VALOR HORA', 'HORA EXTRA']].concat(rr),
+          [12, 12, 11, 14, 9, 13, 13],
         );
-      ts['!cols'] = [12, 12, 12, 14, 11, 14, 16, 14].map(w => ({ wch: w }));
-      setFmt(ts, 'A', 2, rr.length + 1, DATE);
-      setFmt(ts, 'B', 2, rr.length + 1, DATE);
-      for (const c of ['D', 'F', 'H']) setFmt(ts, c, 2, rr.length + 1, MONEY);
-      XLSX.utils.book_append_sheet(wb, ts, 'Tarifas');
-      const pr = x.pays.map(p => [d(p.date), d(Core.allocatedDate(p)), p.note || 'Cobro', p.amount]),
-        cs = XLSX.utils.aoa_to_sheet(
-          [['FECHA REAL', 'IMPUTADO A', 'DETALLE', 'IMPORTE']].concat(pr, [
-            ['TOTAL', '', '', { f: 'SUM(D2:D' + (pr.length + 1) + ')' }],
-          ]),
-          { cellDates: true },
-        );
-      cs['!cols'] = [12, 12, 30, 16].map(w => ({ wch: w }));
-      setFmt(cs, 'A', 2, pr.length + 1, DATE);
-      setFmt(cs, 'B', 2, pr.length + 1, DATE);
-      for (let r = 2; r <= pr.length + 2; r++) if (cs['D' + r]) cs['D' + r].z = MONEY;
-      XLSX.utils.book_append_sheet(wb, cs, 'Cobros');
-      const ar = x.adjs.map(a => [d(a.date), a.note, a.amount]),
-        as = XLSX.utils.aoa_to_sheet(
-          [['FECHA', 'MOTIVO', 'IMPORTE']].concat(ar, [['TOTAL', '', { f: 'SUM(C2:C' + (ar.length + 1) + ')' }]]),
-          { cellDates: true },
-        );
-      as['!cols'] = [12, 34, 16].map(w => ({ wch: w }));
-      setFmt(as, 'A', 2, ar.length + 1, DATE);
-      for (let r = 2; r <= ar.length + 2; r++) if (as['C' + r]) as['C' + r].z = MONEY;
-      XLSX.utils.book_append_sheet(wb, as, 'Ajustes');
+        for (const c of ['A', 'B']) fmt(ts, c, 2, rr.length + 1, DATE);
+        fmt(ts, 'E', 2, rr.length + 1, HM);
+        for (const c of ['D', 'F', 'G']) fmt(ts, c, 2, rr.length + 1, MONEY);
+      }
     }
     download(
       x.file('xlsx', pay ? '' : 'horarios'),
