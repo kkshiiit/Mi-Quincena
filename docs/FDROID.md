@@ -11,14 +11,14 @@ Hay dos caminos. Conviene empezar por el primero.
 Es un repositorio compatible con F-Droid que toma el APK de *GitHub Releases*:
 
 - Cada versión nueva que se publica en Releases aparece sola en el cliente.
-- Se mantiene **tu firma**, así que no hay que desinstalar para pasar del APK de GitHub.
+- Se mantiene **la firma propia**, así que no hay que desinstalar para pasar del APK de GitHub.
 - Clientes como **Droid-ify** y **Neo Store** ya lo traen activado. En el F-Droid oficial se agrega en *Ajustes → Repositorios*.
 
 Desde el celular:
 
-1. Entrá a <https://apt.izzysoft.de/fdroid/> y buscá el enlace para **solicitar una app**. Lleva al lugar donde se abren los pedidos.
-2. Creá una cuenta en ese sitio si no la tenés.
-3. Abrí un pedido nuevo (*New issue*) con este texto:
+1. Ingrese a <https://apt.izzysoft.de/fdroid/> y busque el enlace para **solicitar una app**. Lleva al lugar donde se abren los pedidos.
+2. Cree una cuenta en ese sitio, si no la tiene.
+3. Abra un pedido nuevo (*New issue*) con este texto:
 
 ```
 Title: Inclusion request: Mi Quincena (ar.miquincena)
@@ -31,21 +31,21 @@ Description: Registro de jornadas, horas extra y cobros por quincena. Sin permis
 I am the developer.
 ```
 
-4. Respondé si te piden algún dato. Cuando lo aprueban, la app aparece sola en el repositorio.
+4. Responda si se solicita algún dato. Cuando lo aprueban, la app aparece sola en el repositorio.
 
 ## 2. F-Droid oficial (más lento: semanas)
 
 F-Droid **compila la app desde el código** con sus propios servidores y la firma con **su clave**. Consecuencias:
 
-- Quien tenga instalado el APK de GitHub va a tener que exportar una copia, desinstalar e instalar el de F-Droid, porque las firmas son distintas.
+- Quien tenga instalado el APK de GitHub deberá exportar una copia, desinstalar e instalar el de F-Droid, porque las firmas son distintas.
 - Puede que pidan compilar desde el código las bibliotecas SheetJS y jsPDF, que en `app/` están minificadas.
 
 Pasos desde el celular, en el navegador:
 
-1. Creá una cuenta en <https://gitlab.com>.
-2. Abrí <https://gitlab.com/fdroid/fdroiddata> y tocá **Fork**.
-3. En tu copia, creá el archivo `metadata/ar.miquincena.yml` (*+ → New file*) con el contenido de abajo.
-4. Guardá el cambio en una rama nueva y abrí un **Merge request** hacia `fdroid/fdroiddata`. Completá la plantilla que aparece.
+1. Cree una cuenta en <https://gitlab.com>.
+2. Abra <https://gitlab.com/fdroid/fdroiddata> y toque **Fork**.
+3. En la copia, cree el archivo `metadata/ar.miquincena.yml` (*+ → New file*) con el contenido de abajo.
+4. Guarde el cambio en una rama nueva y abra un **Merge request** hacia `fdroid/fdroiddata`. Complete la plantilla que aparece.
 5. Los revisores prueban la compilación y comentan qué falta.
 
 ```yaml
@@ -89,5 +89,5 @@ Con `AutoUpdateMode` y `UpdateCheckMode`, cada versión nueva (etiqueta `vX.Y.Z`
 
 ## Para cada versión nueva
 
-- Agregá `fastlane/metadata/android/es-AR/changelogs/<versionCode>.txt` con las novedades (máximo 500 caracteres).
-- Si cambian las pantallas, reemplazá las capturas en `images/phoneScreenshots/`.
+- Agregue `fastlane/metadata/android/es-AR/changelogs/<versionCode>.txt` con las novedades (máximo 500 caracteres).
+- Si cambian las pantallas, reemplace las capturas en `images/phoneScreenshots/`.

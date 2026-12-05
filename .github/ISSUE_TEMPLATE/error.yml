@@ -5,7 +5,7 @@ body:
   - type: textarea
     attributes:
       label: ¿Qué pasó?
-      description: Contá qué hiciste y qué esperabas. No pegues datos personales.
+      description: Describa qué hizo y qué esperaba. No incluya datos personales.
     validations:
       required: true
   - type: input

@@ -13,7 +13,7 @@
 ## 3.12.0
 - **Registrar día más simple:**
   - Sin descanso: se quitó la opción del formulario, de la plantilla de jornada y del Excel. Las horas son de entrada a salida.
-  - Sin el interruptor de turno noche: si la salida es igual o anterior a la entrada, la app entiende sola que saliste al día siguiente y lo avisa con una nota.
+  - Sin el interruptor de turno noche: si la salida es igual o anterior a la entrada, la app interpreta que el egreso es al día siguiente y lo avisa con una nota.
   - Sin pago triple (×3), ni en el día ni en Pago especial; para casos raros queda "Otro".
 - **Ventanas a todo el ancho:** el botón de cerrar (×) empujaba el contenido y dejaba un hueco a la derecha en todos los formularios. Ahora ocupan todo el ancho y las sugerencias de obra no se cortan.
 - **Limpieza:** se quitó `seed.js` (solo tenía una lista vacía) y los estilos que ya no se usan.
@@ -53,9 +53,9 @@
 
 ## 3.10.0
 - **Arreglo importante:** la parte Android solo dejaba guardar 2 preferencias y descartaba el resto en silencio. Por eso el **PIN** no quedaba activado, la **huella** no aparecía, y **ocultar en recientes**, **pedir el PIN al volver**, las **opciones de compartir**, el aviso de **última copia** y el **tema al abrir** no se guardaban. Nuevo `tests/bridge.test.js`: falla si la app usa una preferencia que Android no permite.
-- **Ajustes reorganizado por tema:** Pagos · Avisos · Privacidad · Pantalla · Tus datos · Ayuda. Los “Configurar” solo aparecen con la opción prendida. Los colores de acento entran en una fila. Si el teléfono no tiene huella, lo dice.
+- **Ajustes reorganizado por tema:** Pagos · Avisos · Privacidad · Pantalla · Datos · Ayuda. Los “Configurar” solo aparecen con la opción prendida. Los colores de acento entran en una fila. Si el teléfono no tiene huella, lo dice.
 - Se quitaron de Ajustes “Cargar varios días” (está en Horarios) y “Exportar período a Excel” (está en Compartir).
-- **Compartir:** elegís el período ahí mismo (esta quincena, la anterior o el mes) y hay atajos: “Reclamar lo que me deben”, “Resumen completo” y “Solo horas, sin plata”. Se quitó **Word** (el PDF cumple esa función).
+- **Compartir:** el período se elige ahí mismo (esta quincena, la anterior o el mes) y hay atajos: “Reclamar lo que me deben”, “Resumen completo” y “Solo horas, sin plata”. Se quitó **Word** (el PDF cumple esa función).
 - Texto de WhatsApp más corto y en primera persona (“Me deben”), sin pie publicitario; la imagen muestra la fecha de emisión.
 
 ## 3.9.7
@@ -109,7 +109,7 @@ Auditoría de código ([docs/SEGURIDAD.md](docs/SEGURIDAD.md)):
 - Ícono ilustrado (moneda surfeando una ola de billetes), adaptable a cualquier forma de ícono de Android.
 - Pantalla de arranque azul noche con el ícono; sin destello blanco al abrir (tema aplicado desde el primer cuadro, fondo claro u oscuro según el sistema).
 - Bienvenida en la primera apertura con los dos primeros pasos.
-- Ya no avisa “días sin registrar” anteriores a tu primer día cargado.
+- Ya no avisa “días sin registrar” anteriores al primer día cargado.
 - Período legible en pantallas chicas.
 - El aviso de cobro solo se reenvía a Android si cambió.
 
@@ -118,7 +118,7 @@ Auditoría de código ([docs/SEGURIDAD.md](docs/SEGURIDAD.md)):
 
 ## 3.7.0
 - Formulario de día por pasos (Hoy/Ayer, ¿trabajaste?, obra con sugerencias que no tapan, horario con turno noche automático, descanso en un toque, pago del día).
-- Registrar cobro por pasos: elegís la quincena con lo que te deben, “todo lo que te deben”, Hoy/Ayer, medio de pago.
+- Registrar cobro por pasos: selección de quincena con su saldo, “saldo total”, Hoy/Ayer, medio de pago.
 - Funciones opcionales con interruptor: pago especial en domingos/feriados (pregunta, nunca automático; feriados editables), avisos de errores de carga, aviso y notificación de día de cobro, resumen por obra, ocultar en recientes, bloqueo con PIN.
 - Pantalla “Por obra”.
 - El campo enfocado queda visible sobre el teclado.
@@ -134,7 +134,7 @@ Auditoría de código ([docs/SEGURIDAD.md](docs/SEGURIDAD.md)):
 - Auditoría: borrador falso, horario perdido al cambiar asistencia, turno nocturno, duplicar con selector de fecha. Test de 3000 escenarios.
 
 ## 3.4.0
-- Tarifas por vigencia con aumentos, recargo % de extras, cálculos revisados, recordatorios, Tus datos, guía con buscador.
+- Tarifas por vigencia con aumentos, recargo % de extras, cálculos revisados, recordatorios, datos, guía con buscador.
 
 ## 3.3.0
 - Pago doble por día, barra inferior nueva, colores de acento, Pagos/Ajustes/Tarifas/Perfil rediseñados, ícono nuevo.

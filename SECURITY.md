@@ -6,11 +6,11 @@ Solo la [última versión publicada](https://github.com/kkshiiit/Mi-Quincena/rel
 
 ## Cómo reportar una vulnerabilidad
 
-**No abras un issue público.** Usá el reporte privado de GitHub:
+**No abra un issue público.** Utilice el reporte privado de GitHub:
 **[Security → Report a vulnerability](https://github.com/kkshiiit/Mi-Quincena/security/advisories/new)**.
 
-Contá qué encontraste, cómo reproducirlo y en qué versión. Vas a tener respuesta en un plazo de 7 días.
-No incluyas datos personales reales (usá datos inventados).
+Indique qué encontró, cómo reproducirlo y en qué versión. Recibirá respuesta en un plazo de 7 días.
+No incluya datos personales reales (utilice datos inventados).
 
 ## Alcance
 
