@@ -1,5 +1,9 @@
 # Cambios
 
+## 3.13.1
+- **Limpieza de restos del descanso:** los días viejos o importados que tenían descanso ya no lo descuentan; se cuentan las horas completas de ingreso a egreso. Se quitó la columna "Descanso" de la importación manual y sus avisos.
+- **Mensajes del cálculo en tono formal:** "Complete ingreso y egreso", "Revise los horarios de ingreso y egreso".
+
 ## 3.13.0
 - **Tono formal en toda la app:** pensado para enviar al empleador. Sin voseo ni tuteo: "Asistencia: Presente / Ausente", "Ingreso / Egreso", "Saldo pendiente", "Importe cobrado", "Fecha de cobro", "Medio de pago". También en la guía, las notificaciones y lo que se comparte (texto, imagen, PDF y Excel).
 - **Patrones conocidos de Android (ley de Jakob):**

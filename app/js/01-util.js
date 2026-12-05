@@ -1,7 +1,7 @@
 // Utilidades: formato, íconos, fechas, colores de acento, carga diferida de librerías y descargas.
 'use strict';
 
-const APP_VERSION = '3.13.0';
+const APP_VERSION = '3.13.1';
 
 const $ = id => document.getElementById(id),
   esc = s =>

@@ -326,7 +326,6 @@ function excelRows(b64, mapping) {
       end: 4,
       status: 5,
       note: 6,
-      breakMinutes: 7,
       overnight: 8,
       paid: -1,
     };
@@ -351,7 +350,6 @@ function excelRows(b64, mapping) {
           end: find(['SALIDA'], 4),
           status: find(['ESTADO', 'ASISTENCIA'], 5),
           note: find(['NOTAS', 'OBSERVACIONES'], 6),
-          breakMinutes: find(['DESCANSO (MIN)', 'DESCANSO'], -1),
           overnight: find(['SALIDA DIA SIGUIENTE'], -1),
           paid: find(['DIA PAGO'], -1),
           mult: find(['PAGO', 'PAGO DEL DIA'], -1),
@@ -365,14 +363,13 @@ function excelRows(b64, mapping) {
         continue;
       }
       try {
-        // Formato nuevo: "Ausente (pago)", descanso como hora, "Turno noche: egreso al día siguiente" en observaciones.
+        // Formato nuevo: "Ausente (pago)" y "Turno noche: egreso al día siguiente" en observaciones.
         const rawFull = String(a[map.status] || '').trim(),
           paidTag = /\s*\(pago\)$/i.test(rawFull),
           raw = rawFull.replace(/\s*\(pago\)$/i, ''),
           status = Core.statuses.find(s => s.toLowerCase() === raw.toLowerCase()),
           noteRaw = String(a[map.note] || ''),
-          nextDay = /^(Sale al día siguiente|Turno noche: egreso al día siguiente)( · )?/.test(noteRaw),
-          br = a[map.breakMinutes];
+          nextDay = /^(Sale al día siguiente|Turno noche: egreso al día siguiente)( · )?/.test(noteRaw);
         if (status === undefined) throw Error('Asistencia desconocida: ' + raw);
         const r = {
           date,
@@ -381,12 +378,7 @@ function excelRows(b64, mapping) {
           end: excelTime(a[map.end]),
           status,
           note: noteRaw.replace(/^(Sale al día siguiente|Turno noche: egreso al día siguiente)( · )?/, ''),
-          breakMinutes:
-            br instanceof Date
-              ? br.getHours() * 60 + br.getMinutes()
-              : typeof br === 'number' && br > 0 && br < 1
-                ? Math.round(br * 1440)
-                : Number(br || 0),
+          breakMinutes: 0,
           overnight: nextDay || [true, 'true', 'Sí', 'SI', 'Si', 1].includes(a[map.overnight]),
           paid: paidTag || [true, 'true', 'Sí', 'SI', 'Si', 1].includes(a[map.paid]),
           ...(map.mult >= 0 && Number(a[map.mult]) && Number(a[map.mult]) !== 1
@@ -527,8 +519,7 @@ function mappingForm(b64) {
     ['end', 'Salida', 4],
     ['status', 'Asistencia', 5],
     ['note', 'Observaciones', 6],
-    ['breakMinutes', 'Descanso no pago', 7],
-    ['overnight', 'Salida al día siguiente', 8],
+    ['overnight', 'Turno noche (egreso al día siguiente)', 8],
     ['paid', 'Día pago', -1],
   ];
   modal(
