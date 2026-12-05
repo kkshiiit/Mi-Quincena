@@ -44,7 +44,7 @@ Para quien cobra **por día, por hora o con sueldo mensual** y quiere saber exac
 
 | | |
 |---|---|
-| 🗓️ **Registro de jornada en pasos** | Fecha (Hoy/Ayer), asistencia, obra con sugerencias, ingreso y egreso. El turno noche se detecta solo. |
+| 🗓️ **Registro de jornada en pasos** | Fecha (Hoy/Ayer), asistencia, obra con sugerencias, ingreso y egreso. |
 | 💰 **Pago doble o especial** | Normal, ×1,5, doble u otro. En domingos y feriados **consulta** si corresponde un pago distinto (nunca lo aplica solo). |
 | 📊 **Resumen de quincena** | Saldo pendiente, lo generado, lo cobrado con %, horas y extras. Avisos de día de cobro y de días sin registrar. |
 | 🧾 **Pagos** | Registro de cada cobro por quincena (con el saldo de cada una), ajustes (viáticos, adelantos) y cierre. |
@@ -78,7 +78,7 @@ Detalle completo en [docs/SEGURIDAD.md](docs/SEGURIDAD.md). Para reportar un pro
 ## 🧮 Cómo calcula
 
 ```
-Horas      = salida − entrada   (+24 h si sale al día siguiente)
+Horas      = egreso − ingreso
 Extras     = horas − jornada normal        (o lo trabajado fuera de un horario fijo)
 Valor hora = día ÷ jornada  ·  hora  ·  mes ÷ (25 × jornada)
 Día        = (base + extras × valor extra) × pago del día
