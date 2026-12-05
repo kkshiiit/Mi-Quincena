@@ -48,7 +48,7 @@ function rowCards(rows) {
         '</strong><small>' +
         (Core.holidayOf(state.settings, r.date) ? '<i class="hol">Feriado</i> ' : '') +
         (r.start
-          ? esc(r.start) + ' – ' + esc(r.end) + (r.overnight ? ' (+1 día)' : '') + ' · ' + hrs(c.hours)
+          ? esc(r.start) + ' – ' + esc(r.end) + ' · ' + hrs(c.hours)
           : r.status
             ? esc(r.note) || (r.paid ? 'Pago' : 'Sin pago')
             : 'Sin datos') +
@@ -419,7 +419,6 @@ function table(pay) {
           esc(r.start) +
           '</td><td>' +
           esc(r.end) +
-          (r.overnight ? ' +1' : '') +
           '</td><td>' +
           esc(r.status || 'Sin registrar') +
           '</td>' +

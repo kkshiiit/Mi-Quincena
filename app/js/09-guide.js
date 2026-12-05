@@ -14,8 +14,8 @@ function guideView() {
   sec(
     'dias',
     'Registrar una jornada',
-    '<p>Con el botón <b>+</b> se abre un formulario por pasos:</p><ol><li><b>Fecha:</b> <b>Hoy</b>, <b>Ayer</b> u otra fecha. Debajo se indica el día de la semana y si es feriado.</li><li><b>Asistencia:</b> Presente, Ausente, Franco, Feriado o Licencia.</li><li><b>Obra:</b> se sugieren las obras ya usadas para no escribirlas de nuevo.</li><li><b>Horario:</b> hora de ingreso y de egreso. Si el egreso es posterior a la medianoche, se registra automáticamente como turno noche.</li><li><b>Pago de la jornada:</b> Normal, ×1,5, Doble u Otro.</li></ol><p>Al pie se muestran las horas, las extras y el importe de la jornada. <b>Como el último día</b> copia la obra y el horario de la última jornada trabajada.</p>' +
-      ex('Ingreso 22:00 y egreso 06:00: se toma como egreso al día siguiente → 8 h.'),
+    '<p>Con el botón <b>+</b> se abre un formulario por pasos:</p><ol><li><b>Fecha:</b> <b>Hoy</b>, <b>Ayer</b> u otra fecha. Debajo se indica el día de la semana y si es feriado.</li><li><b>Asistencia:</b> Presente, Ausente, Franco, Feriado o Licencia.</li><li><b>Obra:</b> se sugieren las obras ya usadas para no escribirlas de nuevo.</li><li><b>Horario:</b> hora de ingreso y de egreso. Si el egreso es posterior a la medianoche, se calcula correctamente.</li><li><b>Pago de la jornada:</b> Normal, ×1,5, Doble u Otro.</li></ol><p>Al pie se muestran las horas, las extras y el importe de la jornada. <b>Copiar última jornada</b> copia la obra y el horario de la última jornada trabajada.</p>' +
+      ex('Ingreso 22:00 y egreso 06:00 → 8 h.'),
   );
   sec(
     'doble',
@@ -38,7 +38,7 @@ function guideView() {
     'calculo',
     'Cómo se calcula',
     '<p>Los cálculos se hacen al centavo y con la tarifa vigente en la fecha de cada jornada.</p>' +
-      f('Horas trabajadas = egreso − ingreso<br><small>(+24 h si el egreso es al día siguiente)</small>') +
+      f('Horas trabajadas = egreso − ingreso') +
       f(
         'Horas extra = horas trabajadas − jornada normal<br><small>o, con horario fijo: lo trabajado fuera de ese horario</small>',
       ) +

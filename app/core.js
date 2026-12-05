@@ -13,7 +13,7 @@ function validateRow(r){
  if(!r||!validDate(r.date))throw Error('Fecha inválida');
  if(typeof r.overnight!=='boolean'||!statuses.includes(r.status))throw Error('Asistencia o turno inválido');
  if(typeof r.place!=='string'||typeof r.note!=='string'||r.place.length>200||r.note.length>2000)throw Error('Texto de jornada inválido');
- if(!Number.isInteger(r.breakMinutes)||r.breakMinutes<0)throw Error('Descanso inválido');
+ if(!Number.isInteger(r.breakMinutes)||r.breakMinutes<0)throw Error('Jornada inválida');
  if((r.start&&!r.end)||(!r.start&&r.end))throw Error('Complete ingreso y egreso');
  if(r.start){let d=minutes(r.end)-minutes(r.start)+(r.overnight?1440:0);if(d<=0||d>1440)throw Error('Revise los horarios de ingreso y egreso');}
  if(r.status!=='Presente'&&(r.start||r.end))throw Error('Los horarios requieren asistencia Presente');
@@ -127,7 +127,7 @@ function holidayOf(settings,date){return (settings&&settings.holidays||[]).find(
 // Sugerencia de pago especial para una fecha (nunca se aplica sola): {mult, reason} o null.
 function specialFor(settings,date){const p=settings&&settings.specialPay;if(!p||!p.enabled||!validDate(date))return null;const h=holidayOf(settings,date);if(h&&p.holiday>1)return {mult:p.holiday,reason:'Feriado: '+h.name};const w=weekday(date);if(w===0&&p.sunday>1)return {mult:p.sunday,reason:'Domingo'};if(w===6&&p.saturday>1)return {mult:p.saturday,reason:'Sábado'};return null;}
 // Avisos de posibles errores de carga de una jornada.
-function rowWarnings(r,todayStr){const w=[];if(!r||!validDate(r.date))return w;if(todayStr&&r.date>todayStr&&r.status==='Presente')w.push('Es una fecha futura.');if(r.status==='Presente'&&r.start&&r.end){const d=minutes(r.end)-minutes(r.start)+(r.overnight?1440:0),net=d;if(net>14*60)w.push('Jornada de más de 14 h: revise ingreso y egreso.');if(net<60)w.push('Jornada de menos de 1 h.');if(r.overnight&&d>16*60)w.push('Salida al día siguiente con más de 16 h: revise el egreso.');}if(r.status==='Presente'&&!String(r.place||'').trim())w.push('Falta el lugar u obra.');return w;}
+function rowWarnings(r,todayStr){const w=[];if(!r||!validDate(r.date))return w;if(todayStr&&r.date>todayStr&&r.status==='Presente')w.push('Es una fecha futura.');if(r.status==='Presente'&&r.start&&r.end){const d=minutes(r.end)-minutes(r.start)+(r.overnight?1440:0),net=d;if(net>14*60)w.push('Jornada de más de 14 h: revise ingreso y egreso.');if(net<60)w.push('Jornada de menos de 1 h.');}if(r.status==='Presente'&&!String(r.place||'').trim())w.push('Falta el lugar u obra.');return w;}
 // Días pasados del período sin registrar.
 function missingDays(state,month,part,todayStr){const map=new Map(state.rows.map(r=>[r.date,r])),first=state.rows.filter(r=>r.status).map(r=>r.date).sort()[0];if(!first)return [];return dates(month,part).filter(d=>d>=first&&d<todayStr&&!(map.get(d)||{}).status);}
 // Estadísticas por lugar u obra entre dos fechas (inclusive).

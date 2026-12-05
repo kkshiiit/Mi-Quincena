@@ -202,7 +202,7 @@ function exModel(o) {
           short: dateLabel(r.date).slice(0, 5),
           wd: dayName(r.date).replace('.', ''),
           place: r.place || (r.status === 'Presente' ? 'Jornada' : r.status === 'Ausente' ? 'Inasistencia' : r.status),
-          time: r.start ? r.start + '–' + r.end + (r.overnight ? ' (+1)' : '') : '',
+          time: r.start ? r.start + '–' + r.end : '',
           hours: r.start ? compactHours(c.hours) : '',
           extra: c.extra ? hm(c.extra) : '',
           mult: r.multiplier && r.multiplier !== 1 && pays ? multLabel(r.multiplier) : '',
@@ -559,11 +559,7 @@ async function exportExcel(mode, o = shareOpts()) {
         ({ r }) => ((r.status === 'Presente' || r.paid) && r.multiplier && r.multiplier !== 1 ? r.multiplier : null),
         '"×"General',
       ]);
-    cols.push([
-      'OBSERVACIONES',
-      30,
-      ({ r }) => [r.overnight ? 'Turno noche' : '', r.note || ''].filter(Boolean).join(' · '),
-    ]);
+    cols.push(['OBSERVACIONES', 30, ({ r }) => r.note || '']);
     if (pay)
       cols.push([
         'IMPORTE',

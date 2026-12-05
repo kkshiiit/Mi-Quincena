@@ -363,7 +363,7 @@ function excelRows(b64, mapping) {
         continue;
       }
       try {
-        // Formatos nuevos: "Ausente (paga)" o "(pago)", y "Turno noche" en observaciones.
+        // Formatos nuevos: "Ausente (paga)" o "(pago)". Formatos viejos: nota de egreso al día siguiente.
         const rawFull = String(a[map.status] || '').trim(),
           paidTag = /\s*\(pag[oa]\)$/i.test(rawFull),
           raw = rawFull.replace(/\s*\(pag[oa]\)$/i, ''),
@@ -380,6 +380,7 @@ function excelRows(b64, mapping) {
           note: noteRaw.replace(/^(Sale al día siguiente|Turno noche: egreso al día siguiente|Turno noche)( · |$)/, ''),
           breakMinutes: 0,
           overnight: nextDay || [true, 'true', 'Sí', 'SI', 'Si', 1].includes(a[map.overnight]),
+          ...(excelTime(a[map.start]) && excelTime(a[map.end]) <= excelTime(a[map.start]) ? { overnight: true } : {}),
           paid: paidTag || [true, 'true', 'Sí', 'SI', 'Si', 1].includes(a[map.paid]),
           ...(map.mult >= 0 && Number(a[map.mult]) && Number(a[map.mult]) !== 1
             ? { multiplier: Number(a[map.mult]) }
@@ -519,7 +520,6 @@ function mappingForm(b64) {
     ['end', 'Salida', 4],
     ['status', 'Asistencia', 5],
     ['note', 'Observaciones', 6],
-    ['overnight', 'Turno noche (egreso al día siguiente)', 8],
     ['paid', 'Día pago', -1],
   ];
   modal(

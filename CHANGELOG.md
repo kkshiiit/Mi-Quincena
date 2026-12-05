@@ -6,6 +6,7 @@
   - Excel: se quitaron las hojas "Ajustes" y "Tarifas", el porcentaje cobrado y "Días sin tarifa cargada". Los adicionales figuran por su nombre (por ejemplo, "Viáticos").
   - Hoja "Jornadas" con columnas Ingreso / Egreso / Asistencia e Importe del día; Horas extra y Pago especial aparecen solo si hay.
   - Texto, imagen y PDF: sin porcentaje cobrado; "Ajustes" pasa a "Adicionales".
+- **Sin menciones al turno noche:** ya no aparecen "Turno noche", "(+1 día)" ni "(+1)" en la app ni en lo que se comparte. Las horas se siguen calculando bien cuando el egreso es después de medianoche.
 - **Mensajes del cálculo en tono formal:** "Complete ingreso y egreso", "Revise los horarios de ingreso y egreso".
 
 ## 3.13.0

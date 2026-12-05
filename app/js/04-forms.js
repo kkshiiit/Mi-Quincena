@@ -85,7 +85,7 @@ function rowFrom(f) {
     status: f.get('status') || '',
     note: String(f.get('note') || '').trim(),
     breakMinutes: 0,
-    // Turno noche automático: si la salida es igual o anterior a la entrada, es del día siguiente.
+    // Si el egreso es igual o anterior al ingreso, corresponde al día siguiente (se calcula solo).
     overnight: !!(start && end && end <= start),
     paid: !on && f.has('paid'),
     multiplier: (m => (m === 1 ? undefined : m))(
@@ -198,7 +198,7 @@ async function editRow(date) {
       esc(r.start) +
       '"></label><label>Egreso<input name="end" type="time" value="' +
       esc(r.end) +
-      '"></label></div><small id="nightNote" class="muted" hidden>Turno noche: egreso al día siguiente.</small></div></div>' +
+      '"></label></div></div></div>' +
       '<label class="check switch" id="paidField"><span><b>Jornada paga</b><small>Feriados o licencias con goce de haberes (tarifa por día)</small></span><input name="paid" type="checkbox" role="switch" ' +
       (r.paid ? 'checked' : '') +
       '></label>' +
@@ -292,7 +292,6 @@ async function editRow(date) {
     $('paidField').hidden = active;
     $('multField').hidden = !active && !v.paid;
     $('multCustomWrap').hidden = fd.get('mult') !== 'custom';
-    $('nightNote').hidden = !v.overnight;
     suggest(v);
     const ws = state.settings.checks ? Core.rowWarnings(v, today()) : [];
     $('rowWarn').hidden = !ws.length;
@@ -306,7 +305,6 @@ async function editRow(date) {
           esc(v.start) +
           ' a ' +
           esc(v.end) +
-          (v.overnight ? ' (+1 día)' : '') +
           '</span><b>' +
           compactHours(c.hours) +
           (c.extra ? ' · ' + hm(c.extra) + ' extra' : '') +
