@@ -32,6 +32,23 @@ const fail = m => { console.error('✗ ' + m); process.exitCode = 1; };
     await p.evaluate(() => paymentForm(null, null, '2026-11:1')); await p.click('#payAllBtn'); await p.click('#paymentForm [type=submit]');
     if (await p.evaluate(() => Core.summarize(state, '2026-11', '1').balance) !== 0) fail('el cobro no saldó la quincena');
     await p.evaluate(async () => { window.download = () => {}; const o = { pending: true, total: true, paid: true, detail: true }; $('month').value = '2026-11'; $('part').value = '1'; shareTextBody(o); shareImage(o); await exportPdf(o); await exportExcel('pay', o); });
+    // Excel: lo exportado se vuelve a importar igual (fechas, horarios, descanso, estado, pago y notas).
+    const trip = await p.evaluate(async () => {
+      const keep = state.rows;
+      state.rows = keep.concat([
+        { date: '2026-11-12', place: 'Obra Sur', start: '22:00', end: '06:00', status: 'Presente', note: 'Guardia', breakMinutes: 30, overnight: true, multiplier: 2 },
+        { date: '2026-11-13', place: '', start: '', end: '', status: 'Ausente', note: 'Lluvia', breakMinutes: 0, overnight: false, paid: true },
+      ]);
+      let b64;
+      window.download = (n, m, d) => (b64 = d);
+      await exportExcel('pay', { pending: true, total: true, paid: true, detail: true });
+      const key = r => [r.date, r.place, r.start, r.end, r.status, r.note, r.breakMinutes || 0, !!r.overnight, !!r.paid, r.multiplier || 1].join('|');
+      const want = selectedRows().filter(r => r.status).map(key).join('\n'),
+        got = excelRows(b64).rows.map(key).join('\n');
+      state.rows = keep;
+      return want === got ? '' : want + '\n---\n' + got;
+    });
+    if (trip) fail('Excel ida y vuelta:\n' + trip);
     // Diálogos de confirmación propios (sin confirm/prompt nativos).
     const askVisible = () => p.evaluate(() => !!document.getElementById('ask')?.open);
     await p.evaluate(() => editRow('2026-11-10'));
