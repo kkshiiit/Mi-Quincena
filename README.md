@@ -23,7 +23,18 @@ Sin internet, sin cuenta y sin publicidad: tus datos quedan en tu teléfono.
 
 ---
 
-<p align="center"><img src="docs/img/capturas.png" alt="Capturas: Tu quincena, Registrar un día, Pagos, Por obra y modo AMOLED" width="100%"></p>
+<p align="center"><img src="docs/img/capturas.png" alt="Capturas: Resumen de quincena, Registrar jornada, Horarios, Pagos y Compartir" width="100%"></p>
+
+<table><tr><td width="340"><img src="docs/img/demo.gif" alt="Demostración: resumen, registro de una jornada, horarios, pagos y compartir" width="320"></td><td>
+
+### Así se usa
+
+1. Tocás **+** y registrás la jornada: fecha, asistencia, obra, ingreso y egreso.
+2. La app calcula horas, extras y el importe con tu tarifa.
+3. En **Pagos** anotás cada cobro y ves el saldo pendiente de cada quincena.
+4. Con **Compartir** le mandás a tu empleador un resumen formal por WhatsApp, imagen, PDF con firmas o Excel.
+
+</td></tr></table>
 
 ## ¿Para quién es?
 
@@ -33,13 +44,13 @@ Para quien cobra **por día, por hora o con sueldo mensual** y quiere saber exac
 
 | | |
 |---|---|
-| 🗓️ **Registrar el día en pasos** | Hoy/Ayer, ¿trabajaste?, obra con sugerencias, entrada y salida. El turno noche se detecta solo. |
+| 🗓️ **Registrar el día en pasos** | Fecha (Hoy/Ayer), asistencia, obra con sugerencias, ingreso y egreso. El turno noche se detecta solo. |
 | 💰 **Pago doble o especial** | Normal, ×1,5, doble u otro. En domingos y feriados te **pregunta** si te lo pagan distinto (nunca lo aplica solo). |
-| 📊 **Tu quincena** | Lo que te deben, lo generado, lo cobrado con %, horas y extras. Avisos de día de cobro y de días sin registrar. |
-| 🧾 **Pagos** | Registrás cada cobro eligiendo la quincena (ves cuánto te deben de cada una), ajustes (viáticos, adelantos) y cierre. |
+| 📊 **Resumen de quincena** | Saldo pendiente, lo generado, lo cobrado con %, horas y extras. Avisos de día de cobro y de días sin registrar. |
+| 🧾 **Pagos** | Registrás cada cobro eligiendo la quincena (ves el saldo de cada una), ajustes (viáticos, adelantos) y cierre. |
 | 🏗️ **Por obra** | Días, horas y extras en cada obra; dónde más fuiste y dónde más extras hiciste. |
 | 📈 **Tarifas por vigencia** | Por día, hora o mes. Aumentos por % o importe desde una fecha; los días anteriores conservan su valor. |
-| 📤 **Compartir** | WhatsApp, imagen, PDF con firmas o Excel, con atajos como “Reclamar lo que me deben”. |
+| 📤 **Compartir** | WhatsApp, imagen, PDF con firmas o Excel, en tono formal para enviar al empleador. Atajos: *Saldo pendiente*, *Resumen completo* o *Solo horas*. |
 | 🔒 **Privacidad** | PIN o huella, ocultar en apps recientes, sin permiso de internet. |
 | 💾 **Tus datos** | Copias completas, versiones automáticas, Google Drive e importación de Excel. |
 | 🎨 **A tu gusto** | Claro, oscuro, AMOLED o del sistema, 8 colores de acento, sin animaciones. |
@@ -51,7 +62,7 @@ La guía completa, con ejemplos, está dentro de la app y en [docs/GUIA.md](docs
 1. Descargá **[Mi-Quincena.apk](https://github.com/kkshiiit/Mi-Quincena/releases/latest/download/Mi-Quincena.apk)** (siempre la última versión).
 2. Abrilo en tu Android (8.0 o más nuevo) y aceptá instalar desde esa fuente.
 
-**Para que se actualice sola**, instalá [Obtainium](https://github.com/ImranR98/Obtainium) y tocá el botón *Actualizaciones automáticas* de arriba.
+**Para que se actualice sola**, instalá [Obtainium](https://github.com/ImranR98/Obtainium) y tocá el botón *Actualizaciones automáticas* de arriba. Próximamente también en F-Droid ([cómo se publica](docs/FDROID.md)).
 
 > [!IMPORTANT]
 > **¿Ya tenés la app?** Antes de actualizar exportá una copia: *Ajustes → Tus datos → Copias de seguridad → Exportar*. Si Android pide desinstalar (pasa cuando cambia la firma del APK), desinstalá, instalá y restaurá la copia.
@@ -71,7 +82,7 @@ Horas      = salida − entrada   (+24 h si sale al día siguiente)
 Extras     = horas − jornada normal        (o lo trabajado fuera de un horario fijo)
 Valor hora = día ÷ jornada  ·  hora  ·  mes ÷ (25 × jornada)
 Día        = (base + extras × valor extra) × pago del día
-Me deben   = Σ días + sueldo mensual + ajustes − cobrado
+Saldo      = Σ días + sueldo mensual + ajustes − cobrado
 ```
 
 Todo al centavo, con la tarifa vigente en cada fecha, y verificado con una prueba de 3000 escenarios al azar.

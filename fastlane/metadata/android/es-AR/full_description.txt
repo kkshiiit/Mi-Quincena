@@ -1,0 +1,13 @@
+<p>Mi Quincena registra cada jornada de trabajo y calcula lo generado, lo cobrado y el saldo pendiente de cada quincena. Pensada para quien cobra por día, por hora o con sueldo mensual: trabajo en obra, changas, turnos rotativos o empleo informal.</p>
+<p><b>Funciones</b></p>
+<ul>
+<li>Registro de jornada por pasos: fecha, asistencia, obra, ingreso y egreso. El turno noche se detecta solo.</li>
+<li>Horas extra, pago ×1,5, doble u otro; consulta en domingos y feriados.</li>
+<li>Tarifas por día, hora o mes, con aumentos desde una fecha.</li>
+<li>Cobros por quincena, ajustes (viáticos, adelantos) y cierre.</li>
+<li>Resumen por obra.</li>
+<li>Exportación en texto para WhatsApp, imagen, PDF con firmas y Excel, en tono formal para enviar al empleador.</li>
+<li>PIN o huella, copias de seguridad e importación de Excel.</li>
+<li>Tema claro, oscuro o AMOLED.</li>
+</ul>
+<p>No pide permiso de internet, no tiene cuentas, publicidad ni estadísticas: los datos quedan en el teléfono.</p>
