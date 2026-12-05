@@ -4,7 +4,7 @@ labels: [mejora]
 body:
   - type: textarea
     attributes:
-      label: ¿Qué te gustaría?
-      description: Qué problema resuelve y cómo lo usarías.
+      label: Propuesta
+      description: Qué problema resuelve y cómo se usaría.
     validations:
       required: true

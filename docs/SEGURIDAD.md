@@ -2,18 +2,18 @@
 
 Auditoría vigente: **diciembre de 2026 (3.11.1)**. Cómo reportar un problema: [SECURITY.md](../SECURITY.md).
 
-## Lo que la app hace con tus datos
+## Tratamiento de los datos
 
 | | |
 |---|---|
 | **Internet** | La app **no tiene permiso de Internet**: no puede mandar nada a ningún servidor. |
 | **Cuentas, publicidad, estadísticas** | Ninguna. |
 | **Dónde viven los datos** | Almacenamiento privado de la app en el teléfono. Se escriben de forma atómica y se guarda una versión anterior antes de cada cambio. |
-| **Copia automática de Google** | Desactivada (`allowBackup="false"`): tus datos no suben solos a la nube. |
+| **Copia automática de Google** | Desactivada (`allowBackup="false"`): los datos no se suben solos a la nube. |
 | **Notificaciones** | Texto genérico, sin importes ni lugares. |
-| **Copias que exportás (.json) y Drive** | **Sin cifrar**: tienen tu nombre, empleador, obras e importes. Guardalas en un lugar privado. |
+| **Copias exportadas (.json) y Drive** | **Sin cifrar**: contienen nombre, empleador, obras e importes. Conviene guardarlas en un lugar privado. |
 | **“Copiar texto”** | Deja el resumen en el portapapeles, donde otras apps pueden leerlo. |
-| **Nombres de archivo exportados** | Incluyen tu nombre si lo cargaste en el perfil. |
+| **Nombres de archivo exportados** | Incluyen el nombre si está cargado en el perfil. |
 
 ## Protecciones de la app
 
@@ -22,7 +22,7 @@ Auditoría vigente: **diciembre de 2026 (3.11.1)**. Cómo reportar un problema: 
 | **Content-Security-Policy** | Solo scripts de la propia app (`script-src 'self'`, sin código inline), sin red (`connect-src 'none'`), sin objetos, frames ni formularios externos. |
 | **WebView** | Carga solo `file:///android_asset`, bloquea toda navegación externa, sin acceso a archivos del teléfono, sin acceso universal desde `file://`, sin contenido mixto, sin depuración remota. |
 | **Puente Android** | `window.Android` solo existe para la página propia. Las preferencias pasan por una lista cerrada (`Bridge.allowed`) y los nombres de copias se validan contra recorridos de carpeta. |
-| **Archivos exportados** | `FileProvider` no exportado, con permiso temporal solo para la app que elegís. |
+| **Archivos exportados** | `FileProvider` no exportado, con permiso temporal solo para la app elegida. |
 | **Importar** | Todo archivo (.json o .xlsx) se valida completo (`Core.validateState`) antes de mostrarse; Excel con vista previa; restauración por partes y con deshacer. |
 | **Texto del usuario** | Siempre escapado antes de mostrarse (sin `eval`, sin manejadores inline). |
 | **PIN** | Guardado solo como PBKDF2-SHA256 (210.000 iteraciones, sal de 128 bits) en el teléfono; nunca viaja en las copias. Cada 5 errores hay una espera creciente medida con el reloj del sistema desde el encendido (cambiar la hora no la acorta). |

@@ -56,7 +56,7 @@ jobs:
         run: |
           v="${TAG#v}"
           awk -v v="$v" '$0=="## "v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
-          if [ -z "$SIGNED" ]; then printf '\n> [!WARNING]\n> APK firmado con clave de prueba. Si ya tenés la app instalada, exportá una copia antes: Android puede pedir desinstalar.\n' >> notes.md; fi
+          if [ -z "$SIGNED" ]; then printf '\n> [!WARNING]\n> APK firmado con clave de prueba. Si la app ya está instalada, exporte una copia antes: Android puede pedir desinstalar.\n' >> notes.md; fi
       - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         if: steps.ver.outputs.new == '1'
         with:
