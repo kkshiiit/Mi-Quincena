@@ -12,7 +12,7 @@ let state,
 
 try {
   const raw = window.Android ? Android.load() : localStorage.getItem('miquincena-v1');
-  state = Core.migrate(raw ? JSON.parse(raw) : { version: 1, rows: SEED, rules: [], payments: [] });
+  state = Core.migrate(raw ? JSON.parse(raw) : { version: 1, rows: [], rules: [], payments: [] });
 } catch (e) {
   loadError = true;
   state = Core.migrate({ version: 1, rows: [], rules: [], payments: [] });

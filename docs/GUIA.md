@@ -32,16 +32,16 @@ Tocá **+**. El formulario va por pasos:
 1. **¿Qué día?** Tocá **Hoy** o **Ayer**, o elegí la fecha. Abajo ves el día de la semana y si es feriado.
 2. **¿Trabajaste?** “Sí, trabajé”, Falté, Franco, Feriado o Licencia.
 3. **¿Dónde?** Escribí la obra; abajo aparecen las que ya usaste, tocá una para no escribirla.
-4. **Horario:** a qué hora entraste y saliste. Si salís después de medianoche se marca solo “turno noche”. Elegí el descanso que no te pagan (sin descanso, 30 min, 1 h u otro).
-5. **¿Cómo te pagan este día?** Normal, ×1,5, Doble, Triple u Otro.
+4. **Horario:** a qué hora entraste y saliste. Si salís después de medianoche, la app se da cuenta sola de que es turno noche.
+5. **¿Cómo te pagan este día?** Normal, ×1,5, Doble u Otro.
 
 Abajo ves al instante las horas, las extras y cuánto suma el día. **Como el último día** copia obra y horario del último día trabajado.
 
-> **Ejemplo:** Entrás 22:00 y salís 06:00 con 30 min de descanso: se marca solo “turno noche”, elegí 30 min → 7 h 30 min.
+> **Ejemplo:** Entrás 22:00 y salís 06:00: la app entiende que saliste al día siguiente → 8 h.
 
 ## 3. Pago doble o especial
 
-En “Pago del día” elegí **Normal**, **×1,5**, **Doble ×2**, **Triple ×3** u **Otro** (por ejemplo 1,75). Multiplica la base y las extras **solo de ese día**; tu tarifa no cambia.
+En “Pago del día” elegí **Normal**, **×1,5**, **Doble ×2** u **Otro** (por ejemplo 1,75). Multiplica la base y las extras **solo de ese día**; tu tarifa no cambia.
 
 > **Ejemplo:** Tu día vale $50.000. Trabajás un feriado pagado doble: ese día suma $100.000. Si además hiciste 2 h extra a $9.000, suman 2 × $9.000 × 2 = $36.000.
 
@@ -64,7 +64,7 @@ En el historial cada tarifa muestra su rango de fechas, el % de aumento contra l
 
 Todas las cuentas se hacen al centavo y con la tarifa vigente en la fecha de cada día.
 
-`Horas trabajadas = salida − entrada − descanso` — (+24 h si la salida es al día siguiente)
+`Horas trabajadas = salida − entrada` — (+24 h si la salida es al día siguiente)
 
 `Horas extra = horas trabajadas − jornada normal` — o, con horario fijo: lo trabajado fuera de ese horario
 

@@ -14,13 +14,13 @@ function guideView() {
   sec(
     'dias',
     'Registrar un día',
-    '<p>Tocá <b>+</b>. El formulario va por pasos:</p><ol><li><b>¿Qué día?</b> Tocá <b>Hoy</b> o <b>Ayer</b>, o elegí la fecha. Abajo ves el día de la semana y si es feriado.</li><li><b>¿Trabajaste?</b> “Sí, trabajé”, Falté, Franco, Feriado o Licencia.</li><li><b>¿Dónde?</b> Escribí la obra; abajo aparecen las que ya usaste, tocá una para no escribirla.</li><li><b>Horario:</b> a qué hora entraste y saliste. Si salís después de medianoche se marca solo “turno noche”. Elegí el descanso que no te pagan (sin descanso, 30 min, 1 h u otro).</li><li><b>¿Cómo te pagan este día?</b> Normal, ×1,5, Doble, Triple u Otro.</li></ol><p>Abajo ves al instante las horas, las extras y cuánto suma el día. <b>Como el último día</b> copia obra y horario del último día trabajado.</p>' +
-      ex('Entrás 22:00 y salís 06:00 con 30 min de descanso: se marca solo “turno noche”, elegí 30 min → 7 h 30 min.'),
+    '<p>Tocá <b>+</b>. El formulario va por pasos:</p><ol><li><b>¿Qué día?</b> Tocá <b>Hoy</b> o <b>Ayer</b>, o elegí la fecha. Abajo ves el día de la semana y si es feriado.</li><li><b>¿Trabajaste?</b> “Sí, trabajé”, Falté, Franco, Feriado o Licencia.</li><li><b>¿Dónde?</b> Escribí la obra; abajo aparecen las que ya usaste, tocá una para no escribirla.</li><li><b>Horario:</b> a qué hora entraste y saliste. Si salís después de medianoche, la app se da cuenta sola de que es turno noche.</li><li><b>¿Cómo te pagan este día?</b> Normal, ×1,5, Doble u Otro.</li></ol><p>Abajo ves al instante las horas, las extras y cuánto suma el día. <b>Como el último día</b> copia obra y horario del último día trabajado.</p>' +
+      ex('Entrás 22:00 y salís 06:00: la app entiende que saliste al día siguiente → 8 h.'),
   );
   sec(
     'doble',
     'Pago doble o especial',
-    '<p>En “Pago del día” elegí <b>Normal</b>, <b>×1,5</b>, <b>Doble ×2</b>, <b>Triple ×3</b> u <b>Otro</b> (por ejemplo 1,75). Multiplica la base y las extras <b>solo de ese día</b>; tu tarifa no cambia.</p>' +
+    '<p>En “Pago del día” elegí <b>Normal</b>, <b>×1,5</b>, <b>Doble ×2</b> u <b>Otro</b> (por ejemplo 1,75). Multiplica la base y las extras <b>solo de ese día</b>; tu tarifa no cambia.</p>' +
       ex(
         'Tu día vale $50.000. Trabajás un feriado pagado doble: ese día suma $100.000. Si además hiciste 2 h extra a $9.000, suman 2 × $9.000 × 2 = $36.000.',
       ) +
@@ -38,7 +38,7 @@ function guideView() {
     'calculo',
     'Cómo se calcula todo',
     '<p>Todas las cuentas se hacen al centavo y con la tarifa vigente en la fecha de cada día.</p>' +
-      f('Horas trabajadas = salida − entrada − descanso<br><small>(+24 h si la salida es al día siguiente)</small>') +
+      f('Horas trabajadas = salida − entrada<br><small>(+24 h si la salida es al día siguiente)</small>') +
       f(
         'Horas extra = horas trabajadas − jornada normal<br><small>o, con horario fijo: lo trabajado fuera de ese horario</small>',
       ) +

@@ -1,5 +1,14 @@
 # Cambios
 
+## 3.12.0
+- **Registrar día más simple:**
+  - Sin descanso: se quitó la opción del formulario, de la plantilla de jornada y del Excel. Las horas son de entrada a salida.
+  - Sin el interruptor de turno noche: si la salida es igual o anterior a la entrada, la app entiende sola que saliste al día siguiente y lo avisa con una nota.
+  - Sin pago triple (×3), ni en el día ni en Pago especial; para casos raros queda "Otro".
+- **Ventanas a todo el ancho:** el botón de cerrar (×) empujaba el contenido y dejaba un hueco a la derecha en todos los formularios. Ahora ocupan todo el ancho y las sugerencias de obra no se cortan.
+- **Limpieza:** se quitó `seed.js` (solo tenía una lista vacía) y los estilos que ya no se usan.
+- **Dependencias:** Playwright 1.65.2 y Prettier 3.10.2. jsPDF 4.2.1 y SheetJS 0.20.3 siguen al día.
+
 ## 3.11.3
 - **Excel al compartir, rehecho:**
   - Las fechas salen en formato argentino (dd/mm/aaaa); antes salían al estilo de EE. UU. y el 02/11 se podía leer como 11 de febrero.

@@ -36,7 +36,7 @@ const fail = m => { console.error('✗ ' + m); process.exitCode = 1; };
     const trip = await p.evaluate(async () => {
       const keep = state.rows;
       state.rows = keep.concat([
-        { date: '2026-11-12', place: 'Obra Sur', start: '22:00', end: '06:00', status: 'Presente', note: 'Guardia', breakMinutes: 30, overnight: true, multiplier: 2 },
+        { date: '2026-11-12', place: 'Obra Sur', start: '22:00', end: '06:00', status: 'Presente', note: 'Guardia', breakMinutes: 0, overnight: true, multiplier: 2 },
         { date: '2026-11-13', place: '', start: '', end: '', status: 'Ausente', note: 'Lluvia', breakMinutes: 0, overnight: false, paid: true },
       ]);
       let b64;
