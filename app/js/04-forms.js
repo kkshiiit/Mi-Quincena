@@ -75,22 +75,18 @@ function formEnd(text = 'Guardar') {
 
 function rowFrom(f) {
   const on = f.get('status') === 'Presente',
-    brk = f.get('brk'),
-    bm =
-      brk == null
-        ? Number(f.get('breakMinutes') || 0)
-        : brk === 'custom'
-          ? Number(f.get('breakCustom') || 0)
-          : Number(brk);
+    start = on ? f.get('start') || '' : '',
+    end = on ? f.get('end') || '' : '';
   return {
     date: f.get('date'),
     place: String(f.get('place') || '').trim(),
-    start: on ? f.get('start') || '' : '',
-    end: on ? f.get('end') || '' : '',
+    start,
+    end,
     status: f.get('status') || '',
     note: String(f.get('note') || '').trim(),
-    breakMinutes: on ? bm : 0,
-    overnight: on && f.has('overnight'),
+    breakMinutes: 0,
+    // Turno noche automático: si la salida es igual o anterior a la entrada, es del día siguiente.
+    overnight: !!(start && end && end <= start),
     paid: !on && f.has('paid'),
     multiplier: (m => (m === 1 ? undefined : m))(
       f.get('mult') === 'custom'
@@ -142,9 +138,7 @@ async function editRow(date) {
     r = draft.row;
   if (!r.status) r.status = 'Presente';
   const m = r.multiplier || 1,
-    isCustom = ![1, 1.5, 2, 3].includes(m),
-    bk = r.breakMinutes || 0,
-    bkCustom = ![0, 30, 60].includes(bk),
+    isCustom = ![1, 1.5, 2].includes(m),
     places = placeList(),
     isNew = !existing?.status,
     t0 = today(),
@@ -204,22 +198,7 @@ async function editRow(date) {
       esc(r.start) +
       '"></label><label>Saliste a las<input name="end" type="time" value="' +
       esc(r.end) +
-      '"></label></div><label class="check" id="nightRow"><input name="overnight" type="checkbox" ' +
-      (r.overnight ? 'checked' : '') +
-      '>Saliste al día siguiente (turno noche)</label><div class="sub-label">Descanso que no te pagan</div><div class="wrap">' +
-      radios(
-        'brk',
-        [
-          [0, 'Sin descanso'],
-          [30, '30 min'],
-          [60, '1 h'],
-          ['custom', 'Otro'],
-        ],
-        bkCustom ? 'custom' : bk,
-      ) +
-      '</div><label id="brkCustomWrap">Minutos de descanso<input name="breakCustom" type="number" inputmode="numeric" min="0" max="1439" step="1" value="' +
-      (bkCustom ? bk : '') +
-      '"></label></div></div>' +
+      '"></label></div><small id="nightNote" class="muted" hidden>Salís al día siguiente (turno noche).</small></div></div>' +
       '<label class="check switch" id="paidField"><span><b>¿Te pagan este día igual?</b><small>Para feriados o licencias pagas (tarifa por día)</small></span><input name="paid" type="checkbox" role="switch" ' +
       (r.paid ? 'checked' : '') +
       '></label>' +
@@ -230,7 +209,6 @@ async function editRow(date) {
           [1, 'Normal'],
           [1.5, '×1,5'],
           [2, 'Doble ×2'],
-          [3, 'Triple ×3'],
           ['custom', 'Otro'],
         ],
         isCustom ? 'custom' : m,
@@ -314,8 +292,7 @@ async function editRow(date) {
     $('paidField').hidden = active;
     $('multField').hidden = !active && !v.paid;
     $('multCustomWrap').hidden = fd.get('mult') !== 'custom';
-    $('brkCustomWrap').hidden = fd.get('brk') !== 'custom';
-    $('nightRow').classList.toggle('on', !!el.overnight.checked);
+    $('nightNote').hidden = !v.overnight;
     suggest(v);
     const ws = state.settings.checks ? Core.rowWarnings(v, today()) : [];
     $('rowWarn').hidden = !ws.length;
@@ -371,8 +348,6 @@ async function editRow(date) {
   sugPlaces();
   const onEdit = e => {
     const t = e && e.target;
-    if (t && (t.name === 'start' || t.name === 'end') && el.start.value && el.end.value)
-      el.overnight.checked = el.end.value <= el.start.value;
     if (t && t.name === 'date') dismissed = false;
     preview();
     saveDraft();
@@ -426,11 +401,6 @@ async function editRow(date) {
     el.place.value = recent.place;
     el.start.value = recent.start;
     el.end.value = recent.end;
-    el.overnight.checked = recent.overnight;
-    const b = recent.breakMinutes || 0,
-      bc = ![0, 30, 60].includes(b);
-    form.querySelector('[name=brk][value="' + (bc ? 'custom' : b) + '"]').checked = true;
-    el.breakCustom.value = bc ? b : '';
     sugPlaces();
     preview();
     saveDraft();
@@ -1173,17 +1143,7 @@ function batchForm() {
       '<div class="two">' +
       field('Entrada', 'start', 'time', t.start, 'required') +
       field('Salida', 'end', 'time', t.end, 'required') +
-      '</div>' +
-      field(
-        'Descanso no pago (minutos)',
-        'breakMinutes',
-        'number',
-        t.breakMinutes,
-        'min="0" max="1439" step="1" required',
-      ) +
-      '<label class="check"><input type="checkbox" name="overnight" ' +
-      (t.overnight ? 'checked' : '') +
-      '>Salida al día siguiente</label><h3>' +
+      '</div><h3>' +
       esc(periodLabel()) +
       '</h3><div class="batchdays">' +
       selectedRows()
@@ -1211,8 +1171,8 @@ function batchForm() {
       place: f.get('place').trim(),
       start: f.get('start'),
       end: f.get('end'),
-      breakMinutes: Number(f.get('breakMinutes')),
-      overnight: f.has('overnight'),
+      breakMinutes: 0,
+      overnight: !!(f.get('start') && f.get('end') && f.get('end') <= f.get('start')),
     };
   }
   function rows() {
@@ -1468,12 +1428,11 @@ function specialForm() {
       [1, 'Normal'],
       [1.5, '×1,5'],
       [2, '×2'],
-      [3, '×3'],
     ],
     row = (k, t) =>
       '<div class="sub-label">' +
       t +
-      '</div><div class="seg-radio four">' +
+      '</div><div class="seg-radio three">' +
       opts
         .map(
           ([v, l]) =>

@@ -161,6 +161,7 @@ button:disabled{cursor:default;opacity:.5;transform:none}
 .mini.ghost{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px var(--hair)}
 .wide{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 6px}
 .close{float:right;padding:0;width:44px;min-height:44px;height:44px;margin:-8px -8px 6px 10px;display:grid;place-items:center}
+#modal>:not(.close):not(h2){clear:both}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .actions:last-child{margin-bottom:0}
 .actions button{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px}
@@ -205,7 +206,7 @@ fieldset.segs>small{margin-top:-2px}
 .chip-radio input:focus-visible+span,.q-opt input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
 .seg-radio{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:16px;background:var(--hair)}
 .seg-radio.two-col{grid-template-columns:1fr 1fr}
-.seg-radio.four{grid-template-columns:repeat(4,1fr)}
+.seg-radio.three{grid-template-columns:repeat(3,1fr)}
 .seg-radio .chip-radio{display:flex}
 .seg-radio .chip-radio span{width:100%;justify-content:center;border:0;background:transparent;border-radius:12px}
 .seg-radio .chip-radio input:checked+span{background:var(--accent);color:var(--on-accent)}
@@ -374,12 +375,10 @@ dialog::backdrop{background:var(--backdrop);-webkit-backdrop-filter:blur(6px);ba
 
 /* Registrar día */
 #dayName{font-weight:650;color:var(--accent);min-height:1em}
-.sug-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-top:-2px}
+.sug-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px;margin-top:-2px}
 .sug-row::-webkit-scrollbar{display:none}
 .sug-row:empty{display:none}
 .sug-row .mini{flex:none;white-space:nowrap}
-#nightRow{min-height:40px;font-size:14px;color:var(--muted)}
-#nightRow.on{color:var(--accent);font-weight:700}
 .suggest{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--coral) 18%,transparent);border:1px solid color-mix(in srgb,var(--coral) 40%,transparent)}
 .suggest span{display:flex;align-items:center;gap:8px;font-size:14.5px}
 .suggest .svg{color:var(--coral)}

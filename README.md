@@ -33,8 +33,8 @@ Para quien cobra **por día, por hora o con sueldo mensual** y quiere saber exac
 
 | | |
 |---|---|
-| 🗓️ **Registrar el día en pasos** | Hoy/Ayer, ¿trabajaste?, obra con sugerencias, entrada y salida, descanso en un toque. El turno noche se detecta solo. |
-| 💰 **Pago doble o especial** | Normal, ×1,5, doble, triple u otro. En domingos y feriados te **pregunta** si te lo pagan distinto (nunca lo aplica solo). |
+| 🗓️ **Registrar el día en pasos** | Hoy/Ayer, ¿trabajaste?, obra con sugerencias, entrada y salida. El turno noche se detecta solo. |
+| 💰 **Pago doble o especial** | Normal, ×1,5, doble u otro. En domingos y feriados te **pregunta** si te lo pagan distinto (nunca lo aplica solo). |
 | 📊 **Tu quincena** | Lo que te deben, lo generado, lo cobrado con %, horas y extras. Avisos de día de cobro y de días sin registrar. |
 | 🧾 **Pagos** | Registrás cada cobro eligiendo la quincena (ves cuánto te deben de cada una), ajustes (viáticos, adelantos) y cierre. |
 | 🏗️ **Por obra** | Días, horas y extras en cada obra; dónde más fuiste y dónde más extras hiciste. |
@@ -67,7 +67,7 @@ Detalle completo en [docs/SEGURIDAD.md](docs/SEGURIDAD.md). ¿Encontraste un pro
 ## 🧮 Cómo calcula
 
 ```
-Horas      = salida − entrada − descanso   (+24 h si sale al día siguiente)
+Horas      = salida − entrada   (+24 h si sale al día siguiente)
 Extras     = horas − jornada normal        (o lo trabajado fuera de un horario fijo)
 Valor hora = día ÷ jornada  ·  hora  ·  mes ÷ (25 × jornada)
 Día        = (base + extras × valor extra) × pago del día

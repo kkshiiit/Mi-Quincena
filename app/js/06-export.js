@@ -517,7 +517,7 @@ async function exportExcel(mode, o = shareOpts()) {
       title = [[x.name, x.role].filter(Boolean).join(' · ') || 'Mi Quincena'],
       period = [x.part + ' de ' + x.month + ' (' + x.range + ')'];
 
-    // Hoja 1: solo los días registrados. Columnas que dicen algo; las vacías quedan en blanco.
+    // Hoja 1: solo los días registrados. Sin columna de descanso: se paga igual.
     const head = [
         'FECHA',
         'DÍA',
@@ -525,7 +525,6 @@ async function exportExcel(mode, o = shareOpts()) {
         'ESTADO',
         'ENTRADA',
         'SALIDA',
-        'DESCANSO',
         'HORAS',
         'EXTRAS',
         'PAGO',
@@ -543,7 +542,6 @@ async function exportExcel(mode, o = shareOpts()) {
         r.status + (!works && r.paid ? ' (pago)' : ''),
         r.start ? Core.minutes(r.start) / 1440 : null,
         r.end ? Core.minutes(r.end) / 1440 : null,
-        works && r.breakMinutes ? r.breakMinutes / 1440 : null,
         c.hours ? c.hours / 24 : null,
         c.extra ? c.extra / 24 : null,
         paysDay && r.multiplier && r.multiplier !== 1 ? r.multiplier : null,
@@ -562,12 +560,12 @@ async function exportExcel(mode, o = shareOpts()) {
       sum = i => ({ f: 'SUM(' + col(i) + first + ':' + col(i) + last + ')' });
     if (x.rows.length)
       rows.push(
-        ['TOTAL', '', s.days + (s.days === 1 ? ' día' : ' días'), '', '', '', '', sum(7), sum(8), '', ''].concat(
-          pay ? [sum(11), sum(12), sum(13)] : [],
+        ['TOTAL', '', s.days + (s.days === 1 ? ' día' : ' días'), '', '', '', sum(6), sum(7), '', ''].concat(
+          pay ? [sum(10), sum(11), sum(12)] : [],
         ),
       );
     else rows.push(['No hay días registrados en este período.']);
-    const ws = sheet('Días', rows, [11, 5, 24, 13, 8, 8, 9, 8, 8, 6, 30, 14, 14, 15]);
+    const ws = sheet('Días', rows, [11, 5, 24, 13, 8, 8, 8, 8, 6, 30, 14, 14, 15]);
     ws['!merges'] = [
       { s: { r: 0, c: 0 }, e: { r: 0, c: 6 } },
       { s: { r: 1, c: 0 }, e: { r: 1, c: 6 } },
@@ -575,9 +573,9 @@ async function exportExcel(mode, o = shareOpts()) {
     const end = last + 1;
     fmt(ws, 'A', first, last, DATE);
     for (const c of ['E', 'F']) fmt(ws, c, first, last, 'hh:mm');
-    for (const c of ['G', 'H', 'I']) fmt(ws, c, first, end, HM);
-    fmt(ws, 'J', first, last, '"×"0.##');
-    if (pay) for (const c of ['L', 'M', 'N']) fmt(ws, c, first, end, MONEY);
+    for (const c of ['G', 'H']) fmt(ws, c, first, end, HM);
+    fmt(ws, 'I', first, last, '"×"0.##');
+    if (pay) for (const c of ['K', 'L', 'M']) fmt(ws, c, first, end, MONEY);
     if (x.rows.length) ws['!autofilter'] = { ref: 'A4:' + col(head.length - 1) + last };
 
     if (pay) {
