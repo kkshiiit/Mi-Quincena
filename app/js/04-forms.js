@@ -130,7 +130,7 @@ async function editRow(date) {
   if (
     draft &&
     draft.original === date &&
-    (await ask('Hay cambios sin guardar de este día. ¿Querés retomarlos?', {
+    (await ask('Hay cambios sin guardar en esta jornada. ¿Retomarlos?', {
       ok: 'Retomar',
       cancel: 'Empezar de nuevo',
     }))
@@ -164,9 +164,9 @@ async function editRow(date) {
         .join('');
   modal(
     '<h2>' +
-      (isNew ? 'Registrar día' : 'Editar día') +
+      (isNew ? 'Registrar jornada' : 'Editar jornada') +
       '</h2><form id="rowForm" autocomplete="off">' +
-      '<div class="step"><div class="step-h"><b>1</b>¿Qué día?</div><div class="date-row"><input name="date" type="date" value="' +
+      '<div class="step"><div class="step-h"><b>1</b>Fecha</div><div class="date-row"><input name="date" type="date" value="' +
       esc(r.date) +
       '" required aria-label="Fecha">' +
       (isNew
@@ -177,12 +177,12 @@ async function editRow(date) {
           '">Ayer</button>'
         : '') +
       '</div><small id="dayName"></small></div>' +
-      '<div class="step"><div class="step-h"><b>2</b>¿Trabajaste?</div><div class="wrap">' +
+      '<div class="step"><div class="step-h"><b>2</b>Asistencia</div><div class="wrap">' +
       radios(
         'status',
         [
-          ['Presente', 'Sí, trabajé'],
-          ['Ausente', 'Falté'],
+          ['Presente', 'Presente'],
+          ['Ausente', 'Ausente'],
           ['Franco', 'Franco'],
           ['Feriado', 'Feriado'],
           ['Licencia', 'Licencia'],
@@ -191,18 +191,18 @@ async function editRow(date) {
       ) +
       '</div></div>' +
       '<div id="suggest" class="suggest" hidden></div>' +
-      '<div id="workFields"><div class="step"><div class="step-h"><b>3</b>¿Dónde?</div><input name="place" type="text" maxlength="200" value="' +
+      '<div id="workFields"><div class="step"><div class="step-h"><b>3</b>Obra o lugar de trabajo</div><input name="place" type="text" maxlength="200" value="' +
       esc(r.place) +
       '" placeholder="Ej.: Obra Palermo, Depósito Sur…" aria-label="Lugar u obra" enterkeyhint="next"><div id="placeSug" class="sug-row"></div></div>' +
-      '<div class="step"><div class="step-h"><b>4</b>Horario</div><div class="two"><label>Entraste a las<input name="start" type="time" value="' +
+      '<div class="step"><div class="step-h"><b>4</b>Horario</div><div class="two"><label>Ingreso<input name="start" type="time" value="' +
       esc(r.start) +
-      '"></label><label>Saliste a las<input name="end" type="time" value="' +
+      '"></label><label>Egreso<input name="end" type="time" value="' +
       esc(r.end) +
-      '"></label></div><small id="nightNote" class="muted" hidden>Salís al día siguiente (turno noche).</small></div></div>' +
-      '<label class="check switch" id="paidField"><span><b>¿Te pagan este día igual?</b><small>Para feriados o licencias pagas (tarifa por día)</small></span><input name="paid" type="checkbox" role="switch" ' +
+      '"></label></div><small id="nightNote" class="muted" hidden>Turno noche: egreso al día siguiente.</small></div></div>' +
+      '<label class="check switch" id="paidField"><span><b>Jornada paga</b><small>Feriados o licencias con goce de haberes (tarifa por día)</small></span><input name="paid" type="checkbox" role="switch" ' +
       (r.paid ? 'checked' : '') +
       '></label>' +
-      '<div class="step" id="multField"><div class="step-h"><b>5</b>¿Cómo te pagan este día?</div><div class="wrap">' +
+      '<div class="step" id="multField"><div class="step-h"><b>5</b>Pago de la jornada</div><div class="wrap">' +
       radios(
         'mult',
         [
@@ -225,7 +225,7 @@ async function editRow(date) {
       formEnd(isNew ? 'Guardar día' : 'Guardar cambios') +
       '<div class="actions secondary"><button type="button" id="useUsual">' +
       icon('copy') +
-      ' Como el último día</button>' +
+      ' Copiar última jornada</button>' +
       (!isNew
         ? '<button type="button" id="duplicateRow">Duplicar</button><button type="button" id="deleteRow" class="danger">Eliminar</button>'
         : '') +
@@ -264,7 +264,7 @@ async function editRow(date) {
         icon('trend') +
         '<b>' +
         esc(sp.reason) +
-        '</b> ¿Te lo pagan ' +
+        '</b> ¿Se paga ' +
         multLabel(sp.mult) +
         '?</span><div><button type="button" class="mini" id="sgYes">Sí, ' +
         multLabel(sp.mult) +
@@ -322,7 +322,7 @@ async function editRow(date) {
           (v.paid && c.configured ? '<strong>' + money(c.total) + '</strong>' : '');
     } catch (e) {
       $('rowPreview').innerHTML =
-        '<span>' + esc(active && !v.start ? 'Completá entrada y salida.' : e.message) + '</span>';
+        '<span>' + esc(active && !v.start ? 'Complete ingreso y egreso.' : e.message) + '</span>';
     }
   }
   function saveDraft() {
@@ -360,7 +360,7 @@ async function editRow(date) {
     e.preventDefault();
     try {
       const v = rowFrom(new FormData(form));
-      if (v.status === 'Presente' && !v.start) throw Error('Completá a qué hora entraste y saliste.');
+      if (v.status === 'Presente' && !v.start) throw Error('Complete la hora de ingreso y de egreso.');
       Core.validateRow(v);
       guardDates([date, v.date]);
       if (v.date !== date && state.rows.some(x => x.date === v.date && (x.status || x.place || x.note)))
@@ -369,7 +369,7 @@ async function editRow(date) {
       if (
         ws.length &&
         !(await ask('• ' + ws.join('\n• '), {
-          title: 'Revisá antes de guardar',
+          title: 'Revisar antes de guardar',
           ok: 'Guardar igual',
           cancel: 'Corregir',
         }))
@@ -410,7 +410,7 @@ async function editRow(date) {
       try {
         guardDates([date]);
         if (
-          await ask('Se recalculan horas y pagos. Podés deshacerlo.', {
+          await ask('Se recalculan horas y pagos. Se puede deshacer.', {
             title: '¿Eliminar este día?',
             ok: 'Eliminar',
             danger: true,
@@ -511,8 +511,8 @@ function ratesView() {
         : '<div class="empty">' +
           icon('pay') +
           '<p>' +
-          (state.rules.length ? 'No hay tarifa vigente hoy.' : 'Todavía no cargaste tu tarifa.') +
-          '</p><small>Sin tarifa la app cuenta horas, pero no plata.</small></div><div class="actions"><button class="primary" id="newRule">' +
+          (state.rules.length ? 'No hay tarifa vigente hoy.' : 'Todavía no hay una tarifa cargada.') +
+          '</p><small>Sin tarifa la app cuenta horas, pero no importes.</small></div><div class="actions"><button class="primary" id="newRule">' +
           icon('plus') +
           ' Cargar tarifa</button></div>') +
       (ranges.length
@@ -562,7 +562,7 @@ function ratesView() {
             .join('') +
           '</ol>'
         : '') +
-      '<div class="info"><b>¿Te pagaron doble un día?</b> No cambies la tarifa: abrí ese día y elegí <b>Doble ×2</b> en “Pago del día”.</div>',
+      '<div class="info"><b>¿Una jornada con pago doble?</b> No modifique la tarifa: abra esa jornada y elija <b>Doble ×2</b> en “Pago de la jornada”.</div>',
   );
   $('newRule').onclick = () => ruleForm();
   if ($('raiseRule')) $('raiseRule').onclick = () => raiseForm(cur);
@@ -628,7 +628,7 @@ function raiseForm(cur) {
     try {
       const v = val();
       Core.validateRule(v);
-      if (!(v.rate > 0)) throw Error('Completá el aumento.');
+      if (!(v.rate > 0)) throw Error('Complete el aumento.');
       $('raisePreview').innerHTML =
         '<small>Desde ' +
         dateLabel(v.from) +
@@ -651,7 +651,7 @@ function raiseForm(cur) {
     e.preventDefault();
     try {
       const v = val();
-      if (!(v.rate > 0)) throw Error('Completá el aumento.');
+      if (!(v.rate > 0)) throw Error('Complete el aumento.');
       Core.validateRule(v);
       if (state.rules.some(x => x.from === v.from))
         throw Error('Ya hay una tarifa que empieza ese día. Editala desde el historial.');
@@ -702,7 +702,7 @@ function ruleForm(from) {
   modal(
     '<h2>' +
       (from ? 'Editar tarifa' : 'Nueva tarifa') +
-      '</h2><form id="ruleForm"><fieldset class="segs"><legend>¿Cómo te pagan?</legend>' +
+      '</h2><form id="ruleForm"><fieldset class="segs"><legend>Modalidad de pago</legend>' +
       radios(
         'mode',
         [
@@ -743,7 +743,7 @@ function ruleForm(from) {
         'dayPolicy',
         [
           ['full', 'Jornada completa siempre'],
-          ['half', 'Media jornada si trabajás la mitad o menos'],
+          ['half', 'Media jornada si se trabaja la mitad o menos'],
           ['proportional', 'Proporcional a las horas normales'],
         ],
         r.dayPolicy || 'full',
@@ -808,7 +808,7 @@ function ruleForm(from) {
       v.mode === 'month'
         ? 'Valor hora = sueldo ÷ (' +
           Core.MONTH_DAYS +
-          ' × jornada). Las ausencias no se descuentan solas: usá un ajuste.'
+          ' × jornada). Las ausencias no se descuentan automáticamente: use un ajuste.'
         : v.mode === 'day'
           ? 'Valor hora = importe del día ÷ jornada normal.'
           : 'Las horas normales se pagan al valor hora; las extra, con su propio valor.';
@@ -877,7 +877,7 @@ function ruleForm(from) {
         !(await ask(
           'Editar una tarifa recalcula todos los días desde ' +
             dateLabel([from, v.from].sort()[0]) +
-            '. Si es un aumento, mejor usá “Registrar aumento”. ¿Guardar igual?',
+            '. Si es un aumento, conviene usar “Registrar aumento”. ¿Guardar igual?',
           { title: '¿Editar esta tarifa?', ok: 'Guardar igual', cancel: 'Volver' },
         ))
       )
@@ -957,7 +957,7 @@ function paymentForm(id, amount, key) {
     '<h2>' +
       (id ? 'Editar cobro' : 'Registrar cobro') +
       '</h2><form id="paymentForm" autocomplete="off">' +
-      '<div class="step"><div class="step-h"><b>1</b>¿Qué quincena te pagaron?</div><div class="q-grid">' +
+      '<div class="step"><div class="step-h"><b>1</b>Quincena que se paga</div><div class="q-grid">' +
       keys
         .map(k => {
           const b = bal(k);
@@ -969,23 +969,23 @@ function paymentForm(id, amount, key) {
             '><span><b>' +
             qLabel(k) +
             '</b><small>' +
-            (b > 0.004 ? 'Te deben ' + money(b) : b < -0.004 ? 'A favor ' + money(-b) : 'Al día') +
+            (b > 0.004 ? 'Saldo ' + money(b) : b < -0.004 ? 'A favor ' + money(-b) : 'Al día') +
             '</small></span></label>'
           );
         })
         .join('') +
       '</div></div>' +
-      '<div class="step"><div class="step-h"><b>2</b>¿Cuánto cobraste?</div><input name="amount" type="number" inputmode="decimal" min="0.01" max="1000000000" step="0.01" value="' +
+      '<div class="step"><div class="step-h"><b>2</b>Importe cobrado</div><input name="amount" type="number" inputmode="decimal" min="0.01" max="1000000000" step="0.01" value="' +
       esc(p ? p.amount : amount ? Core.round(amount) : '') +
       '" placeholder="Ej.: 150000" required aria-label="Importe"><div class="wrap"><button type="button" class="mini" id="payAllBtn"></button></div></div>' +
-      '<div class="step"><div class="step-h"><b>3</b>¿Cuándo te lo dieron?</div><div class="date-row"><input name="date" type="date" value="' +
+      '<div class="step"><div class="step-h"><b>3</b>Fecha de cobro</div><div class="date-row"><input name="date" type="date" value="' +
       esc(p ? p.date : t0) +
       '" required aria-label="Fecha del cobro"><button type="button" class="mini" data-pday="' +
       t0 +
       '">Hoy</button><button type="button" class="mini" data-pday="' +
       ayer +
-      '">Ayer</button></div><small>El día real en que recibiste la plata (puede ser después de la quincena).</small></div>' +
-      '<div class="step"><div class="step-h"><b>4</b>¿Cómo? <small>(opcional)</small></div><div class="wrap">' +
+      '">Ayer</button></div><small>Fecha efectiva del cobro (puede ser posterior a la quincena).</small></div>' +
+      '<div class="step"><div class="step-h"><b>4</b>Medio de pago <small>(opcional)</small></div><div class="wrap">' +
       ['Efectivo', 'Transferencia', 'Mercado Pago', 'Adelanto']
         .map(t => '<button type="button" class="mini" data-how="' + t + '">' + t + '</button>')
         .join('') +
@@ -1007,7 +1007,7 @@ function paymentForm(id, amount, key) {
       b = bal(k),
       a = Number(el.amount.value || 0),
       rest = Core.round(b - a);
-    $('payAllBtn').textContent = b > 0.004 ? 'Todo lo que te deben: ' + money(b) : 'Esta quincena está al día';
+    $('payAllBtn').textContent = b > 0.004 ? 'Saldo total: ' + money(b) : 'Esta quincena está al día';
     $('payAllBtn').disabled = !(b > 0.004);
     $('paymentPreview').innerHTML =
       '<span>' +
@@ -1018,10 +1018,10 @@ function paymentForm(id, amount, key) {
           (rest > 0.004
             ? 'Queda debiendo ' + money(rest)
             : rest < -0.004
-              ? 'Quedás ' + money(-rest) + ' a favor'
+              ? 'Saldo a favor del empleador: ' + money(-rest)
               : 'Queda saldada ✓') +
           '</strong>'
-        : '<span>Te deben ' + money(Math.max(0, b)) + '</span>');
+        : '<span> · Saldo ' + money(Math.max(0, b)) + '</span>');
   }
   $('payAllBtn').onclick = () => {
     el.amount.value = bal(qk());
@@ -1053,8 +1053,8 @@ function paymentForm(id, amount, key) {
           amount: Number(el.amount.value),
           note: el.note.value.trim(),
         };
-      if (!Core.validDate(v.date)) throw Error('Elegí el día en que cobraste.');
-      if (!(v.amount > 0)) throw Error('Poné cuánto cobraste.');
+      if (!Core.validDate(v.date)) throw Error('Elija la fecha de cobro.');
+      if (!(v.amount > 0)) throw Error('Ingrese el importe cobrado.');
       if (
         mutate(
           () => (state.payments = state.payments.filter(x => x.id !== id).concat(v)),
@@ -1138,7 +1138,7 @@ function adjustmentForm(id) {
 function batchForm() {
   const t = state.templates[0] || { place: '', start: '08:00', end: '16:00', breakMinutes: 0, overnight: false };
   modal(
-    '<h2>Plantilla de jornada</h2><p class="muted">Elegí solo los días que efectivamente trabajaste. No se reemplazan jornadas ya registradas.</p><form id="batchForm">' +
+    '<h2>Plantilla de jornada</h2><p class="muted">Seleccione solo los días efectivamente trabajados. No se reemplazan jornadas ya registradas.</p><form id="batchForm">' +
       field('Lugar / actividad', 'place', 'text', t.place, 'maxlength="200" required') +
       '<div class="two">' +
       field('Entrada', 'start', 'time', t.start, 'required') +
@@ -1197,7 +1197,7 @@ function batchForm() {
     e.preventDefault();
     try {
       const rs = rows();
-      if (!rs.length) throw Error('Elegí al menos un día.');
+      if (!rs.length) throw Error('Seleccione al menos un día.');
       rs.forEach(Core.validateRow);
       guardDates(rs.map(r => r.date));
       if (
@@ -1253,7 +1253,7 @@ function remindersForm() {
   const st = state.settings,
     days = st.reminderDays || [];
   modal(
-    '<h2>Recordatorios</h2><p class="muted">Un aviso para que no te olvides de cargar tu jornada. Android puede demorarlo unos minutos para ahorrar batería.</p><form id="reminderForm"><label class="check switch"><span><b>Recordarme cargar el día</b><small id="remNext"></small></span><input type="checkbox" role="switch" name="enabled" ' +
+    '<h2>Recordatorios</h2><p class="muted">Aviso diario para registrar la jornada. Android puede demorarlo unos minutos para ahorrar batería.</p><form id="reminderForm"><label class="check switch"><span><b>Recordarme cargar el día</b><small id="remNext"></small></span><input type="checkbox" role="switch" name="enabled" ' +
       (st.reminder ? 'checked' : '') +
       '></label><div id="remBody">' +
       field('Hora del aviso', 'time', 'time', st.reminderTime || '18:00', 'required') +
@@ -1283,7 +1283,7 @@ function remindersForm() {
       ]
         .map(([k, t, d]) => '<button type="button" class="mini" data-days="' + d.join(',') + '">' + t + '</button>')
         .join('') +
-      '</div></fieldset><div class="info">Consejo: poné la hora en que normalmente terminás de trabajar. Si ya cargaste el día, ignorá el aviso.</div></div>' +
+      '</div></fieldset><div class="info">Sugerencia: configure la hora habitual de fin de jornada. Si la jornada ya está cargada, el aviso puede ignorarse.</div></div>' +
       formEnd('Guardar recordatorio') +
       '</form>',
   );
@@ -1294,7 +1294,7 @@ function remindersForm() {
       ds = d.getAll('days').map(Number),
       n = nextReminder(d.get('time'), ds);
     $('remBody').classList.toggle('dim', !on);
-    $('remNext').textContent = !on ? 'Desactivado' : !ds.length ? 'Elegí al menos un día' : 'Próximo aviso: ' + n;
+    $('remNext').textContent = !on ? 'Desactivado' : !ds.length ? 'Seleccione al menos un día' : 'Próximo aviso: ' + n;
   }
   f.querySelectorAll('[data-time]').forEach(
     b =>
@@ -1320,7 +1320,7 @@ function remindersForm() {
       const d = new FormData(f),
         enabled = d.has('enabled'),
         days = d.getAll('days').map(Number).sort();
-      if (enabled && !days.length) throw Error('Elegí al menos un día.');
+      if (enabled && !days.length) throw Error('Seleccione al menos un día.');
       if (enabled && !window.Android) throw Error('Las notificaciones funcionan en la app de Android.');
       if (
         mutate(
@@ -1350,7 +1350,7 @@ async function featureToggle(b) {
     if (
       on &&
       !(await ask(
-        'Cuando cargues un domingo, sábado o feriado, la app te va a PREGUNTAR si lo pagan distinto. Nunca lo aplica sola. ¿Activar?',
+        'Al cargar un domingo, sábado o feriado, la app consultará si corresponde un pago distinto. Nunca se aplica automáticamente. ¿Activar?',
         { title: 'Pago especial', ok: 'Activar' },
       ))
     ) {
@@ -1359,14 +1359,14 @@ async function featureToggle(b) {
     }
     return mutate(
       () => (state.settings.specialPay.enabled = on),
-      on ? 'Pago especial: te vamos a preguntar.' : 'Pago especial desactivado.',
+      on ? 'Pago especial activado: se consultará en cada caso.' : 'Pago especial desactivado.',
     );
   }
   if (k === 'payday') {
     if (
       on &&
       !(await ask(
-        'Vas a ver un aviso en Quincena cuando llegue el día de cobro' +
+        'Se mostrará un aviso en la fecha de cobro' +
           (window.Android ? ' y una notificación del teléfono' : '') +
           '. ¿Activar?',
         { title: 'Aviso de día de cobro', ok: 'Activar' },
@@ -1450,13 +1450,13 @@ function specialForm() {
       '</div>',
     yrs = [...new Set(hol.map(h => h.date.slice(0, 4)))].sort();
   modal(
-    '<h2>Pago especial</h2><p class="muted">Cuando cargues uno de estos días, la app te muestra “¿Te lo pagan ×2?”. Vos confirmás; nunca se aplica solo.</p><form id="spForm">' +
+    '<h2>Pago especial</h2><p class="muted">Al cargar uno de estos días, la app consulta “¿Se paga ×2?”. Requiere confirmación; nunca se aplica automáticamente.</p><form id="spForm">' +
       row('sunday', 'Domingos') +
       row('saturday', 'Sábados') +
       row('holiday', 'Feriados') +
       '<h3>Feriados cargados</h3><p class="muted">Precargados los nacionales de Argentina ' +
       yrs.join(' y ') +
-      '. Revisalos: el gobierno puede mover fechas. Podés sumar los de tu provincia o convenio.</p><div id="holList" class="hol-list"></div><div class="two">' +
+      '. Conviene revisarlos: las fechas pueden cambiar. Se pueden agregar los provinciales o de convenio.</p><div id="holList" class="hol-list"></div><div class="two">' +
       field('Fecha', 'hdate', 'date', '', '') +
       field('Nombre', 'hname', 'text', '', 'maxlength="80" placeholder="Ej.: Día del Constructor"') +
       '</div><button type="button" id="holAdd">' +
@@ -1497,7 +1497,7 @@ function specialForm() {
     const f = $('spForm').elements,
       d = f.hdate.value,
       n = f.hname.value.trim() || 'Feriado';
-    if (!Core.validDate(d)) return formError('Elegí la fecha del feriado.');
+    if (!Core.validDate(d)) return formError('Elija la fecha del feriado.');
     if (hol.some(h => h.date === d)) return formError('Ese día ya está.');
     hol.push({ date: d, name: n });
     f.hdate.value = '';
@@ -1540,10 +1540,10 @@ function paydayForm() {
       v +
       '" aria-label="Día">';
   modal(
-    '<h2>Día de cobro</h2><p class="muted">¿Qué día te pagan cada quincena? Ese día vas a ver el aviso con lo que te deben.</p><form id="pdForm"><div class="step"><div class="step-h"><b>1ª</b>Quincena del 1 al 15</div><div class="pd-row">Te la pagan el día ' +
+    '<h2>Día de cobro</h2><p class="muted">Día de pago de cada quincena. En esa fecha se muestra un aviso con el saldo pendiente.</p><form id="pdForm"><div class="step"><div class="step-h"><b>1ª</b>Quincena del 1 al 15</div><div class="pd-row">Se paga el día ' +
       day('first', pd.first) +
       mo('firstMonth', pd.firstMonth) +
-      '</div></div><div class="step"><div class="step-h"><b>2ª</b>Quincena del 16 a fin de mes</div><div class="pd-row">Te la pagan el día ' +
+      '</div></div><div class="step"><div class="step-h"><b>2ª</b>Quincena del 16 a fin de mes</div><div class="pd-row">Se paga el día ' +
       day('second', pd.second) +
       mo('secondMonth', pd.secondMonth) +
       '</div></div><label class="check switch"><span><b>Notificación del teléfono</b><small>' +
@@ -1607,7 +1607,7 @@ function profileForm() {
     worked = state.rows.filter(r => r.status === 'Presente').sort((a, b) => a.date.localeCompare(b.date)),
     places = new Set(worked.map(r => r.place).filter(Boolean)).size;
   modal(
-    '<h2>Tu perfil</h2><p class="muted">Aparece en los recibos, PDF, Excel e imágenes que compartís.</p><form id="profileForm">' +
+    '<h2>Perfil</h2><p class="muted">Figura en los recibos, PDF, Excel e imágenes que se comparten.</p><form id="profileForm">' +
       field('Nombre y apellido', 'name', 'text', st.name || '', 'maxlength="80" autocomplete="name"') +
       field(
         'Puesto u oficio',
@@ -1618,7 +1618,7 @@ function profileForm() {
       ) +
       field('Empleador o empresa', 'employer', 'text', st.employer || '', 'maxlength="80"') +
       formEnd('Guardar perfil') +
-      '</form><h3>Tu historial</h3><div class="grid stats"><div class="metric"><small>Jornadas</small><b>' +
+      '</form><h3>Historial</h3><div class="grid stats"><div class="metric"><small>Jornadas</small><b>' +
       worked.length +
       '</b></div><div class="metric"><small>Lugares</small><b>' +
       places +
@@ -1642,7 +1642,7 @@ function aboutForm() {
   modal(
     '<h2>Acerca de Mi Quincena</h2><p class="muted">Versión ' +
       APP_VERSION +
-      '. Sin publicidad, sin analíticas, sin cuenta. Tus datos quedan en este teléfono.</p><h3>Rutina recomendada</h3><ol><li>Configurá tu tarifa y su fecha de vigencia.</li><li>Registrá cada día con el botón +: lugar, entrada, salida y si te pagan distinto (doble, ×1,5).</li><li>Cuando te pagan, cargá el cobro en Pagos.</li><li>Cerrá la quincena cuando esté revisada.</li><li>Exportá una copia de seguridad de vez en cuando.</li></ol><p class="muted">Un día sin registrar no es una falta. Cerrar una quincena bloquea cambios en jornadas y tarifas; podés seguir cargando cobros.</p><button type="button" class="wide" data-action="guide">' +
+      '. Sin publicidad, sin analíticas, sin cuenta. Los datos quedan en este teléfono.</p><h3>Rutina recomendada</h3><ol><li>Configurar la tarifa y su fecha de vigencia.</li><li>Registrar cada jornada con el botón +: obra, ingreso, egreso y pago especial si corresponde (doble, ×1,5).</li><li>Registrar cada cobro en Pagos.</li><li>Cerrar la quincena una vez revisada.</li><li>Exportar una copia de seguridad de vez en cuando.</li></ol><p class="muted">Un día sin registrar no es una falta. Cerrar una quincena bloquea cambios en jornadas y tarifas; se pueden seguir cargando cobros.</p><button type="button" class="wide" data-action="guide">' +
       icon('book') +
       ' Abrir la guía de uso</button>',
   );
@@ -1662,7 +1662,7 @@ function carryForm() {
       .map(k => ({ k, s: Core.summarize(state, k.slice(0, 7), k.slice(8)) }))
       .filter(x => x.s.balance > 0.004);
   modal(
-    '<h2>Saldo de quincenas anteriores</h2><p class="muted">Quincenas con importe generado que todavía no registraste como cobrado. Tocá una para ir a sus pagos.</p>' +
+    '<h2>Saldo de quincenas anteriores</h2><p class="muted">Quincenas con importe generado aún no registrado como cobrado. Seleccione una para ver sus pagos.</p>' +
       list
         .map(
           x =>

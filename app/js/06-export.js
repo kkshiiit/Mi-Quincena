@@ -19,8 +19,8 @@ function rangeLabel() {
 const SHARE_PRESETS = [
   [
     'claim',
-    'Reclamar lo que me deben',
-    'Pendiente, lo cobrado y el detalle por día',
+    'Saldo pendiente',
+    'Saldo, lo cobrado y el detalle por jornada',
     { pending: true, total: false, paid: true, detail: true },
   ],
   [
@@ -31,8 +31,8 @@ const SHARE_PRESETS = [
   ],
   [
     'hours',
-    'Solo horas, sin plata',
-    'Días, horarios y horas, sin importes',
+    'Solo horas, sin importes',
+    'Jornadas, horarios y horas',
     { pending: false, total: false, paid: false, detail: true },
   ],
 ];
@@ -98,7 +98,7 @@ function shareSheet() {
       (preset ? '' : ' (personalizado)') +
       '</summary><div class="switches">' +
       [
-        ['pending', s.balance < 0 ? 'Saldo a tu favor' : 'Pendiente de cobro', money(Math.abs(s.balance))],
+        ['pending', s.balance < 0 ? 'Saldo a favor del empleador' : 'Saldo pendiente', money(Math.abs(s.balance))],
         ['total', 'Generado total', money(s.total)],
         ['paid', 'Cobrado con porcentaje', money(s.paid) + ' · ' + pctOf(s) + ' %'],
         ['detail', 'Detalle por día', n + (n === 1 ? ' jornada' : ' jornadas')],
@@ -201,7 +201,7 @@ function exModel(o) {
           date: dateLabel(r.date),
           short: dateLabel(r.date).slice(0, 5),
           wd: dayName(r.date).replace('.', ''),
-          place: r.place || (r.status === 'Presente' ? 'Jornada' : r.status),
+          place: r.place || (r.status === 'Presente' ? 'Jornada' : r.status === 'Ausente' ? 'Inasistencia' : r.status),
           time: r.start ? r.start + '–' + r.end + (r.overnight ? ' (+1)' : '') : '',
           hours: r.start ? compactHours(c.hours) : '',
           extra: c.extra ? hm(c.extra) : '',
@@ -234,6 +234,14 @@ function exModel(o) {
   };
 }
 
+// Quincena a la que se imputó un cobro, como se muestra en la app: "1ª nov 2026".
+function payQLabel(d) {
+  return (
+    (+d.slice(8) <= 15 ? '1ª ' : '2ª ') +
+    new Date(d + 'T12:00:00').toLocaleDateString('es-AR', { month: 'short', year: 'numeric' }).replace('.', '')
+  );
+}
+
 function rateLine(x) {
   const r = x.rule;
   return r
@@ -247,48 +255,58 @@ function rateLine(x) {
     : 'Sin tarifa';
 }
 
+// Texto para enviar al empleador: tono formal, sin emojis, en tercera persona.
 function shareTextBody(o) {
   const x = exModel(o),
     s = x.s,
-    L = ['*' + x.part + ' de ' + x.month + '* (' + x.range + ')'];
-  if (x.name) L.push('👤 ' + x.name + (x.role ? ' — ' + x.role : ''));
+    L = ['*Resumen de jornadas*', x.part + ' de ' + x.month + ' (' + x.range + ')'];
+  if (x.name) L.push('Trabajador: ' + x.name + (x.role ? ' — ' + x.role : ''));
   L.push(
-    '🗓️ ' +
+    'Jornadas: ' +
       s.days +
-      (s.days === 1 ? ' día trabajado' : ' días trabajados') +
-      ' · ⏱️ ' +
+      ' · Horas: ' +
       compactHours(s.hours) +
       (s.extra ? ' (' + compactHours(s.extra) + ' extra)' : ''),
   );
   const sp = x.rows.filter(r => r.mult).length;
-  if (sp && !o.detail) L.push('⭐ ' + sp + (sp === 1 ? ' día con pago especial' : ' días con pago especial'));
+  if (sp && !o.detail) L.push(sp + (sp === 1 ? ' jornada con pago especial' : ' jornadas con pago especial'));
   if (x.mOn) L.push('');
   if (o.total) {
-    L.push('💰 *Generado:* ' + money(s.total));
-    for (const a of x.adjs) L.push('   ' + (a.amount < 0 ? '➖ ' : '➕ ') + a.note + ': ' + sMoney(a.amount));
+    L.push('Total generado: ' + money(s.total));
+    for (const a of x.adjs) L.push('   ' + a.note + ': ' + sMoney(a.amount));
   }
-  if (o.paid && (s.paid || o.total)) L.push('✅ *Cobrado:* ' + money(s.paid) + (o.total ? ' (' + x.pct + ' %)' : ''));
-  if (o.pending) L.push((s.balance < 0 ? '🟢 *A mi favor:* ' : '⏳ *Me deben:* ') + money(Math.abs(s.balance)));
+  if (o.paid && (s.paid || o.total)) L.push('Cobrado: ' + money(s.paid) + (o.total ? ' (' + x.pct + ' %)' : ''));
+  if (o.pending)
+    L.push(
+      '*' +
+        (s.balance < 0 ? 'Saldo a favor del empleador' : 'Saldo pendiente') +
+        ': ' +
+        money(Math.abs(s.balance)) +
+        '*',
+    );
   if (o.detail && x.rows.length) {
-    L.push('', '*Detalle*');
+    L.push('', '*Detalle de jornadas*');
     for (const r of x.rows)
       L.push(
         '• ' +
-          r.wd +
+          r.wd.charAt(0).toUpperCase() +
+          r.wd.slice(1) +
           ' ' +
           r.short +
           ' · ' +
-          (r.time ? r.place + ' · ' + r.time + ' (' + r.hours + ')' : r.r.status + (r.r.paid ? ' (pago)' : '')) +
-          (r.mult ? ' · ' + r.mult : '') +
-          (x.mOn && r.total != null ? ' → ' + money(r.total) : ''),
+          (r.time
+            ? r.place + ' · ' + r.time + ' (' + r.hours + ')'
+            : r.place + (r.r.paid ? ' (con goce de haberes)' : '')) +
+          (r.mult ? ' · pago ' + r.mult : '') +
+          (x.mOn && r.total != null ? ' · ' + money(r.total) : ''),
       );
   }
   if (o.paid && x.pays.length) {
     L.push('', '*Cobros*');
     for (const p of x.pays)
-      L.push('• ' + dateLabel(p.date).slice(0, 5) + ' · ' + (p.note || 'Cobro') + ' · ' + money(p.amount));
+      L.push('• ' + dateLabel(p.date).slice(0, 5) + ' · ' + (p.note || 'Pago') + ' · ' + money(p.amount));
   }
-  if (x.mOn && (s.missing || !state.rules.length)) L.push('', '⚠️ Cálculo parcial: faltan tarifas.');
+  if (x.mOn && (s.missing || !state.rules.length)) L.push('', 'Nota: cálculo parcial, faltan tarifas cargadas.');
   return L.join('\n');
 }
 
@@ -296,7 +314,7 @@ function shareTextOut(text) {
   if (window.Android) Android.shareText(text);
   else if (navigator.share)
     navigator.share({ text }).catch(e => {
-      if (e.name !== 'AbortError') toast('No se pudo compartir. Usá Copiar el texto.');
+      if (e.name !== 'AbortError') toast('No se pudo compartir. Use “Copiar el texto”.');
     });
   else {
     navigator.clipboard?.writeText(text);
@@ -323,7 +341,7 @@ function shareImage(o) {
         (o.total && x.adjs.length ? 60 : 0) +
         110 +
         60,
-      maxRows = Math.max(0, Math.floor((1920 - fixed - 70) / ROW)),
+      maxRows = Math.max(0, Math.floor((2400 - fixed - 70) / ROW)),
       shown = list.slice(-maxRows),
       H = Math.max(1350, fixed + (shown.length ? 70 + shown.length * ROW : 0)),
       c = document.createElement('canvas');
@@ -383,7 +401,7 @@ function shareImage(o) {
     if (o.pending) {
       g.fillStyle = '#4b5b66';
       font(600, 34);
-      g.fillText(s.balance < 0 ? 'Saldo a tu favor' : 'Pendiente de cobro', px, y);
+      g.fillText(s.balance < 0 ? 'Saldo a favor del empleador' : 'Saldo pendiente', px, y);
       y += 104;
       g.fillStyle = dark;
       font(800, 96);
@@ -446,7 +464,7 @@ function shareImage(o) {
     if (shown.length) {
       g.fillStyle = '#0f1e29';
       font(700, 32);
-      g.fillText(list.length > shown.length ? 'Últimas ' + shown.length + ' jornadas' : 'Jornadas', px, y);
+      g.fillText(list.length > shown.length ? 'Últimas ' + shown.length + ' jornadas' : 'Detalle de jornadas', px, y);
       y += 56;
       for (const r of shown) {
         g.fillStyle = '#eef3f2';
@@ -528,13 +546,13 @@ async function exportExcel(mode, o = shareOpts()) {
         'HORAS',
         'EXTRAS',
         'PAGO',
-        'NOTAS',
+        'OBSERVACIONES',
       ].concat(pay ? ['BASE', 'HORAS EXTRA $', 'TOTAL DEL DÍA'] : []),
       rows = [title, period, [], head];
     for (const { r, c } of x.rows) {
       const works = r.status === 'Presente',
         paysDay = works || r.paid,
-        notes = [r.overnight ? 'Sale al día siguiente' : '', r.note || ''].filter(Boolean).join(' · ');
+        notes = [r.overnight ? 'Turno noche: egreso al día siguiente' : '', r.note || ''].filter(Boolean).join(' · ');
       const row = [
         d(r.date),
         dayName(r.date).replace('.', ''),
@@ -560,12 +578,12 @@ async function exportExcel(mode, o = shareOpts()) {
       sum = i => ({ f: 'SUM(' + col(i) + first + ':' + col(i) + last + ')' });
     if (x.rows.length)
       rows.push(
-        ['TOTAL', '', s.days + (s.days === 1 ? ' día' : ' días'), '', '', '', sum(6), sum(7), '', ''].concat(
+        ['TOTAL', '', s.days + (s.days === 1 ? ' jornada' : ' jornadas'), '', '', '', sum(6), sum(7), '', ''].concat(
           pay ? [sum(10), sum(11), sum(12)] : [],
         ),
       );
     else rows.push(['No hay días registrados en este período.']);
-    const ws = sheet('Días', rows, [11, 5, 24, 13, 8, 8, 8, 8, 6, 30, 14, 14, 15]);
+    const ws = sheet('Jornadas', rows, [11, 5, 24, 13, 8, 8, 8, 8, 6, 30, 14, 14, 15]);
     ws['!merges'] = [
       { s: { r: 0, c: 0 }, e: { r: 0, c: 6 } },
       { s: { r: 1, c: 0 }, e: { r: 1, c: 6 } },
@@ -586,34 +604,34 @@ async function exportExcel(mode, o = shareOpts()) {
           liq.push([k, v]);
           if (f) z[liq.length] = f;
         };
-      add('Días trabajados', s.days);
+      add('Jornadas trabajadas', s.days);
       add('Horas trabajadas', s.hours / 24, HM);
       if (s.extra) add('Horas extra', s.extra / 24, HM);
       if (o.total) {
         add(x.monthly ? 'Base (con sueldo mensual)' : 'Base', s.base, MONEY);
         if (s.extraPay) add('Pago de horas extra', s.extraPay, MONEY);
-        if (s.adjustments) add('Ajustes (viáticos, adelantos…)', s.adjustments, MONEY);
+        if (s.adjustments) add('Ajustes', s.adjustments, MONEY);
         add('Total generado', s.total, MONEY);
       }
       if (o.paid) add('Cobrado', s.paid, MONEY);
       if (o.total && o.paid && s.total > 0) add('Cobrado (%)', x.pct / 100, '0%');
-      if (o.pending) add(s.balance < 0 ? 'Saldo a favor' : 'Me deben', Math.abs(s.balance), MONEY);
+      if (o.pending) add(s.balance < 0 ? 'Saldo a favor del empleador' : 'Saldo pendiente', Math.abs(s.balance), MONEY);
       add('Tarifa', rateLine(x));
       if (s.missing) add('Días sin tarifa cargada', s.missing);
-      const ls = sheet('Cuenta', liq, [30, 48]);
+      const ls = sheet('Liquidación', liq, [30, 48]);
       for (const r in z) ls['B' + r].z = z[r];
 
       // Cobros y ajustes: solo si hay.
       if (o.paid && x.pays.length) {
-        const pr = x.pays.map(p => [d(p.date), d(Core.allocatedDate(p)), p.note || 'Cobro', p.amount]),
+        const pr = x.pays.map(p => [d(p.date), payQLabel(Core.allocatedDate(p)), p.note || 'Cobro', p.amount]),
           cs = sheet(
             'Cobros',
-            [['FECHA DE COBRO', 'CUENTA PARA EL DÍA', 'DETALLE', 'IMPORTE']].concat(pr, [
+            [['FECHA DE COBRO', 'QUINCENA', 'DETALLE', 'IMPORTE']].concat(pr, [
               ['TOTAL', '', '', { f: 'SUM(D2:D' + (pr.length + 1) + ')' }],
             ]),
             [15, 18, 30, 16],
           );
-        for (const c of ['A', 'B']) fmt(cs, c, 2, pr.length + 1, DATE);
+        fmt(cs, 'A', 2, pr.length + 1, DATE);
         fmt(cs, 'D', 2, pr.length + 2, MONEY);
       }
       if (o.total && x.adjs.length) {
@@ -766,7 +784,8 @@ async function exportPdf(o = shareOpts()) {
     const cards = [];
     if (o.total) cards.push(['Generado', money(s.total)]);
     if (o.paid) cards.push(['Cobrado · ' + x.pct + ' %', money(s.paid)]);
-    if (o.pending) cards.push([s.balance < 0 ? 'A tu favor' : 'Pendiente', money(Math.abs(s.balance)), 1]);
+    if (o.pending)
+      cards.push([s.balance < 0 ? 'A favor del empleador' : 'Saldo pendiente', money(Math.abs(s.balance)), 1]);
     cards.push(['Jornadas · horas', s.days + ' · ' + compactHours(s.hours)]);
     const cw = (W - 2 * M - (cards.length - 1) * 4) / cards.length;
     cards.forEach(([l, v, hi], i) => {
@@ -818,7 +837,7 @@ async function exportPdf(o = shareOpts()) {
         doc.roundedRect(M, y - 5.5, W - 2 * M, 10, 2, 2, 'F');
         col(TEAL);
         fnt(1, 12);
-        T(s.balance < 0 ? 'Saldo a tu favor' : 'Pendiente de cobro', M + 3, y + 1.2);
+        T(s.balance < 0 ? 'Saldo a favor del empleador' : 'Saldo pendiente', M + 3, y + 1.2);
         T(money(Math.abs(s.balance)), W - M - 3, y + 1.2, { align: 'right' });
         y += 12;
       }
@@ -833,7 +852,7 @@ async function exportPdf(o = shareOpts()) {
       const cols = [
         ['Fecha', 20],
         ['Día', 11],
-        ['Lugar / actividad', x.mOn ? 50 : 72],
+        ['Obra / actividad', x.mOn ? 50 : 72],
         ['Horario', 27],
         ['Horas', 20],
         ['Extra', 17],
@@ -843,9 +862,15 @@ async function exportPdf(o = shareOpts()) {
         cols,
         x.rows.map(r => ({
           muted: r.r.status !== 'Presente',
-          cells: [r.date, r.wd, r.place, r.time || r.r.status, r.hours || '—', r.extra || '—', r.mult || '—'].concat(
-            x.mOn ? [r.total != null ? money(r.total) : '—'] : [],
-          ),
+          cells: [
+            r.date,
+            r.wd,
+            r.r.place || '',
+            r.time || r.place,
+            r.hours || '—',
+            r.extra || '—',
+            r.mult || '—',
+          ].concat(x.mOn ? [r.total != null ? money(r.total) : '—'] : []),
         })),
         {
           total: ['Total', '', s.days + ' jornadas', '', compactHours(s.hours), compactHours(s.extra), ''].concat(
@@ -871,21 +896,21 @@ async function exportPdf(o = shareOpts()) {
       table(
         [
           ['Fecha', 25],
-          ['Imputado a', 25],
+          ['Quincena', 25],
           ['Detalle', W - 2 * M - 85],
           ['Importe', 35, 'r'],
         ],
         x.pays.map(p => ({
-          cells: [dateLabel(p.date), dateLabel(Core.allocatedDate(p)), p.note || 'Cobro', money(p.amount)],
+          cells: [dateLabel(p.date), payQLabel(Core.allocatedDate(p)), p.note || 'Cobro', money(p.amount)],
         })),
         { total: ['Total', '', '', money(s.paid)] },
       );
     }
-    if (y + 16 > 282) {
+    if (y + 9 > 286) {
       doc.addPage();
       head();
     }
-    y = Math.min(280, y + 14);
+    y = Math.min(285, y + 9);
     doc.setDrawColor(150, 160, 165);
     doc.setLineWidth(0.3);
     doc.line(M, y, M + 70, y);
@@ -902,9 +927,9 @@ async function exportPdf(o = shareOpts()) {
       T(
         'Generado con Mi Quincena según los registros cargados por el usuario. No es un recibo de sueldo oficial.',
         M,
-        290,
+        293,
       );
-      T('Página ' + i + ' de ' + n, W - M, 290, { align: 'right' });
+      T('Página ' + i + ' de ' + n, W - M, 293, { align: 'right' });
     }
     download(x.file('pdf'), 'application/pdf', doc.output('datauristring').split(',')[1]);
   } catch (e) {

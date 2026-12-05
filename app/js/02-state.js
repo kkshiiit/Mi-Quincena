@@ -32,7 +32,7 @@ function prefsSet(k, v) {
 }
 
 function save() {
-  if (loadError) throw Error('No se pudo leer tu copia. Restaurá un respaldo antes de editar.');
+  if (loadError) throw Error('No se pudo leer la copia. Restaure un respaldo antes de editar.');
   Core.validateState(state);
   const raw = JSON.stringify(state);
   if (window.Android) {
@@ -69,7 +69,7 @@ function mutate(fn, message = 'Guardado. Totales actualizados.') {
     toast(message, true);
   } catch (e) {
     console.error(e);
-    toast('Se guardó, pero la pantalla no se pudo actualizar. Cerrá y abrí la app.');
+    toast('Se guardó, pero la pantalla no se pudo actualizar. Cierre y vuelva a abrir la app.');
   }
   return true;
 }
@@ -111,7 +111,7 @@ function selectedRows() {
 
 function guardDates(ds) {
   const locked = [...new Set(ds.map(Core.periodKey))].filter(k => state.closed.includes(k));
-  if (locked.length) throw Error('Período cerrado. Reabrilo desde Pagos antes de modificarlo.');
+  if (locked.length) throw Error('Período cerrado. Reábralo desde Pagos antes de modificarlo.');
 }
 
 function appearance() {

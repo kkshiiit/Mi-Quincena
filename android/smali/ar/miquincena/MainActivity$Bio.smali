@@ -25,7 +25,7 @@
     const-string v2, "Mi Quincena"
     invoke-virtual {v1, v2}, Landroid/hardware/biometrics/BiometricPrompt$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/hardware/biometrics/BiometricPrompt$Builder;
     move-result-object v1
-    const-string v2, "Desbloqueá con tu huella"
+    const-string v2, "Desbloquear con huella"
     invoke-virtual {v1, v2}, Landroid/hardware/biometrics/BiometricPrompt$Builder;->setSubtitle(Ljava/lang/CharSequence;)Landroid/hardware/biometrics/BiometricPrompt$Builder;
     move-result-object v1
     invoke-virtual {v0}, Lar/miquincena/MainActivity;->getMainExecutor()Ljava/util/concurrent/Executor;

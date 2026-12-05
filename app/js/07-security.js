@@ -11,7 +11,7 @@ function syncNative() {
         dates = {};
       if (on)
         for (const x of Core.paydays(pd, today(), 8))
-          dates[x.date] = 'Hoy deberían pagarte la ' + qLong(x.key) + '. Registrá el cobro en Mi Quincena.';
+          dates[x.date] = 'Hoy corresponde el pago de la ' + qLong(x.key) + '. Registre el cobro en Mi Quincena.';
       {
         const j = JSON.stringify({ enabled: on, hour: pd.hour, first: pd.first, second: pd.second, dates });
         if (prefsGet('payday-sent') !== j) {
@@ -60,20 +60,22 @@ function pinSetup(sw) {
   }
   sw.checked = false;
   modal(
-    '<h2>Crear PIN</h2><p class="muted">Se pide al abrir la app y al volver después de 1 minuto. Si te equivocás 5 veces, hay que esperar (30 s, 1 min, 2 min…). Si lo olvidás, hay que borrar los datos de la app: tené una copia de seguridad.</p><form id="pinForm"><label>PIN (4 a 8 números)<input name="a" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required autocomplete="off"></label><label>Repetí el PIN<input name="b" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required autocomplete="off"></label>' +
+    '<h2>Crear PIN</h2><p class="muted">Se pide al abrir la app y al volver después de 1 minuto. Tras 5 intentos fallidos hay que esperar (30 s, 1 min, 2 min…). Si se olvida, hay que borrar los datos de la app: conviene tener una copia de seguridad.</p><form id="pinForm"><label>PIN (4 a 8 números)<input name="a" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required autocomplete="off"></label><label>Repetí el PIN<input name="b" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required autocomplete="off"></label>' +
       formEnd('Activar bloqueo') +
       '</form>',
   );
   $('pinForm').onsubmit = async e => {
     e.preventDefault();
     const f = e.target.elements;
-    if (!/^\d{4,8}$/.test(f.a.value)) return formError('Usá de 4 a 8 números.');
+    if (!/^\d{4,8}$/.test(f.a.value)) return formError('Use de 4 a 8 números.');
     if (f.a.value !== f.b.value) return formError('Los PIN no coinciden.');
     await pinStore(f.a.value);
     prefsSet('pin-fails', '0');
     pinLockSet(0);
     closeModal();
-    toast(bioReady() ? 'PIN activado. Podés sumar la huella en Ajustes → Privacidad.' : 'Bloqueo con PIN activado.');
+    toast(
+      bioReady() ? 'PIN activado. La huella se puede agregar en Ajustes → Privacidad.' : 'Bloqueo con PIN activado.',
+    );
     render();
   };
 }
@@ -148,7 +150,7 @@ function pinUI(box, done, { bio = false } = {}) {
     inp.disabled = go.disabled = w > 0;
     tm.hidden = !w;
     if (w) {
-      tm.textContent = 'Demasiados intentos. Probá de nuevo en ' + mmss(w);
+      tm.textContent = 'Demasiados intentos. Intente de nuevo en ' + mmss(w);
       err.textContent = '';
     } else {
       clearInterval(iv);
@@ -214,8 +216,8 @@ window.onBio = (r, code) => {
     unlock();
     return;
   }
-  if (r === 'err' && (code === 7 || code === 9)) lockUI.msg('Demasiados intentos con huella. Usá tu PIN.');
-  else if (r === 'err' && code === 11) lockUI.msg('No hay huellas registradas en el teléfono. Usá tu PIN.');
+  if (r === 'err' && (code === 7 || code === 9)) lockUI.msg('Demasiados intentos con huella. Use el PIN.');
+  else if (r === 'err' && code === 11) lockUI.msg('No hay huellas registradas en el teléfono. Use el PIN.');
   lockUI.focus();
 };
 
@@ -246,8 +248,8 @@ function lockScreen() {
     '<div class="lock-box"><span class="logo">' +
     document.querySelector('.logo').innerHTML +
     '</span><h2>Mi Quincena</h2><p class="muted">' +
-    (bio ? 'Tocá el sensor o ingresá tu PIN' : 'Ingresá tu PIN') +
-    '</p><div class="pin-box"></div><small class="muted">¿Olvidaste el PIN? Solo se recupera borrando los datos de la app desde Ajustes de Android (perdés lo que no tenga copia).</small></div>';
+    (bio ? 'Toque el sensor o ingrese el PIN' : 'Ingrese el PIN') +
+    '</p><div class="pin-box"></div><small class="muted">¿PIN olvidado? Solo se recupera borrando los datos de la app desde Ajustes de Android (se pierde lo que no tenga copia).</small></div>';
   document.body.appendChild(d);
   lockUI = pinUI(d.querySelector('.pin-box'), unlock, { bio });
   if (bio && !pinWait())
@@ -259,7 +261,7 @@ function lockScreen() {
 }
 
 function pinVerify(title, done) {
-  modal('<h2>' + esc(title) + '</h2><p class="muted">Ingresá tu PIN actual.</p><div class="pin-box"></div>');
+  modal('<h2>' + esc(title) + '</h2><p class="muted">Ingrese el PIN actual.</p><div class="pin-box"></div>');
   pinUI($('modal').querySelector('.pin-box'), () => {
     closeModal();
     done();
@@ -268,7 +270,7 @@ function pinVerify(title, done) {
 
 // Cuánto tiempo fuera de la app se tolera sin volver a pedir el PIN (a elección del usuario).
 const LOCK_OPTS = [
-  [0, 'Siempre, apenas salís'],
+  [0, 'Siempre, al salir'],
   [60, 'Después de 1 minuto'],
   [120, 'Después de 2 minutos'],
   [300, 'Después de 5 minutos'],
