@@ -33,16 +33,14 @@ No internet, no account and no ads: your data stays on your phone.
 
 <p align="center"><img src="docs/img/capturas.png" alt="Screenshots: fortnight summary, log a workday, schedules, payments and share" width="100%"></p>
 
-<table><tr><td width="340"><img src="docs/img/demo.gif" alt="Demo: summary, logging a workday, schedules, payments and sharing" width="320"></td><td>
-
 ### Use
+
+<p align="center"><img src="docs/img/demo.gif" alt="Demo: summary, logging a workday, schedules, payments and sharing" width="300"></p>
 
 1. Tap **+** to log a workday: date, attendance, site, start and end time.
 2. The app works out hours, overtime and the amount with the rate in force that day.
 3. In **Pagos** (payments) you log every payment and see what is still owed for each fortnight.
 4. With **Compartir** (share) you send your employer a formal summary by WhatsApp, image, PDF with signatures or Excel.
-
-</td></tr></table>
 
 ## Who it is for
 

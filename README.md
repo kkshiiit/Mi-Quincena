@@ -30,16 +30,14 @@ Sin internet, sin cuenta y sin publicidad: tus datos quedan en el teléfono.
 
 <p align="center"><img src="docs/img/capturas.png" alt="Capturas: Resumen de quincena, Registrar jornada, Horarios, Pagos y Compartir" width="100%"></p>
 
-<table><tr><td width="340"><img src="docs/img/demo.gif" alt="Demostración: resumen, registro de una jornada, horarios, pagos y compartir" width="320"></td><td>
-
 ### Uso
+
+<p align="center"><img src="docs/img/demo.gif" alt="Demostración: resumen, registro de una jornada, horarios, pagos y compartir" width="300"></p>
 
 1. Con **+** anotás la jornada: fecha, asistencia, obra, ingreso y egreso.
 2. La app calcula horas, extras y el importe con la tarifa vigente.
 3. En **Pagos** anotás cada cobro y ves el saldo pendiente de cada quincena.
 4. Con **Compartir** le mandás a tu empleador un resumen formal por WhatsApp, imagen, PDF con firmas o Excel.
-
-</td></tr></table>
 
 ## Para quién es
 
