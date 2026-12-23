@@ -29,7 +29,17 @@ const VISTAS = [
 const REVISAR = MIN => {
   const out = [];
   const W = document.documentElement.clientWidth;
-  if (document.documentElement.scrollWidth > W + 1) out.push('la página se sale de la pantalla por el costado');
+  const enCarrusel = el => {
+    for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) {
+      const ox = getComputedStyle(e).overflowX;
+      if ((ox === 'auto' || ox === 'scroll' || ox === 'hidden') && e.scrollWidth > e.clientWidth + 1) return true;
+    }
+    return false;
+  };
+  if (document.documentElement.scrollWidth > W + 1) {
+    const culpable = [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > W + 1 && !enCarrusel(e)).pop();
+    out.push('la página se sale de la pantalla por el costado' + (culpable ? ' (por ' + culpable.tagName.toLowerCase() + '.' + String(culpable.className).split(' ')[0] + ' «' + culpable.textContent.trim().slice(0, 30) + '»)' : ''));
+  }
   const scope = document.querySelector('dialog[open]') || document.getElementById('lock') || document.body;
   const sel = 'button, a[href], input:not([type=hidden]), select, textarea, summary, [role=button], [role=tab], [role=switch], [role=link], [onclick], [tabindex]:not([tabindex="-1"])';
   const visto = new Set();
@@ -56,7 +66,8 @@ const REVISAR = MIN => {
     // Links en medio de un párrafo: no cuentan para Fitts (WCAG 2.5.8 los exceptúa).
     const enLinea = t.tagName === 'A' && cs.display === 'inline' && t.parentElement && [...t.parentElement.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
     if (!enLinea && (r.width + 0.5 < MIN || r.height + 0.5 < MIN)) out.push('[Fitts] ' + quien + ' mide ' + Math.round(r.width) + ' x ' + Math.round(r.height) + ', menos de ' + MIN + ' x ' + MIN);
-    if (r.left < -1 || r.right > W + 1) out.push(quien + ' se sale de la pantalla por el costado');
+    // En una fila que se desliza de costado (carrusel hecho a propósito) puede quedar cortado.
+    if ((r.left < -1 || r.right > W + 1) && !enCarrusel(t)) out.push(quien + ' se sale de la pantalla por el costado');
     if (t.matches('button, a, [role=button]') && !nombre(t) && !t.querySelector('img[alt]:not([alt=""])')) out.push('botón sin nombre para TalkBack (' + t.outerHTML.slice(0, 60) + ')');
   }
   for (const el of scope.querySelectorAll('*')) {
