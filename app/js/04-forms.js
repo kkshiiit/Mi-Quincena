@@ -227,7 +227,7 @@ async function editRow(date) {
       icon('copy') +
       ' Copiar última jornada</button>' +
       (!isNew
-        ? '<button type="button" id="duplicateRow">Duplicar</button><button type="button" id="deleteRow" class="danger">Eliminar</button>'
+        ? '<button type="button" id="duplicateRow">Duplicar</button><button type="button" id="deleteRow" class="danger">Borrar</button>'
         : '') +
       '</div></form>',
   );
@@ -409,8 +409,8 @@ async function editRow(date) {
         guardDates([date]);
         if (
           await ask('Se recalculan horas y pagos. Se puede deshacer.', {
-            title: '¿Eliminar este día?',
-            ok: 'Eliminar',
+            title: '¿Borrar este día?',
+            ok: 'Borrar',
             danger: true,
           })
         )
@@ -770,7 +770,7 @@ function ruleForm(from) {
       '</div></details><small id="ruleHelp"></small><div id="rulePreview" class="preview"></div>' +
       formEnd('Guardar tarifa') +
       (from
-        ? '<button type="button" class="danger" id="deleteRule">' + icon('trash') + ' Eliminar tarifa</button>'
+        ? '<button type="button" class="danger" id="deleteRule">' + icon('trash') + ' Borrar tarifa</button>'
         : '') +
       '</form>',
   );
@@ -892,8 +892,8 @@ function ruleForm(from) {
         guardRules(from);
         if (
           await ask('Los días que la usaban pasan a la tarifa anterior.', {
-            title: '¿Eliminar esta tarifa?',
-            ok: 'Eliminar',
+            title: '¿Borrar esta tarifa?',
+            ok: 'Borrar',
             danger: true,
           })
         )
@@ -993,7 +993,7 @@ function paymentForm(id, amount, key) {
       '<div class="preview" id="paymentPreview"></div>' +
       formEnd(id ? 'Guardar cambios' : 'Guardar cobro') +
       (id
-        ? '<button type="button" id="deletePayment" class="danger">' + icon('trash') + ' Eliminar cobro</button>'
+        ? '<button type="button" id="deletePayment" class="danger">' + icon('trash') + ' Borrar cobro</button>'
         : '') +
       '</form>',
   );
@@ -1068,8 +1068,8 @@ function paymentForm(id, amount, key) {
     $('deletePayment').onclick = async () => {
       if (
         await ask('Ese importe vuelve a quedar pendiente.', {
-          title: '¿Eliminar el cobro?',
-          ok: 'Eliminar',
+          title: '¿Borrar el cobro?',
+          ok: 'Borrar',
           danger: true,
         })
       )
@@ -1101,7 +1101,7 @@ function adjustmentForm(id) {
         'required maxlength="2000" placeholder="Ej.: Viáticos, Adelanto, Herramientas"',
       ) +
       formEnd('Guardar ajuste') +
-      (id ? '<button type="button" id="deleteAdjustment" class="danger">Eliminar ajuste</button>' : '') +
+      (id ? '<button type="button" id="deleteAdjustment" class="danger">Borrar ajuste</button>' : '') +
       '</form>',
   );
   $('adjustForm').onsubmit = e => {
@@ -1121,8 +1121,8 @@ function adjustmentForm(id) {
         guardDates([a.date]);
         if (
           await ask('Se recalcula lo generado de la quincena.', {
-            title: '¿Eliminar este ajuste?',
-            ok: 'Eliminar',
+            title: '¿Borrar este ajuste?',
+            ok: 'Borrar',
             danger: true,
           })
         )

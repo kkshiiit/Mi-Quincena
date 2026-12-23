@@ -92,7 +92,7 @@ function restorePreview(candidate, meta) {
       '" ' +
       (on ? 'checked' : '') +
       '></label>',
-    themes = { system: 'Sistema', light: 'Claro', dark: 'Oscuro', amoled: 'AMOLED' },
+    themes = { system: 'Auto', light: 'Claro', dark: 'Oscuro', amoled: 'AMOLED' },
     cs = c.settings;
   modal(
     '<h2>Restaurar copia</h2>' +
