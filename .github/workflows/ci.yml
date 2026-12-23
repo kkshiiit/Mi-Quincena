@@ -31,9 +31,6 @@ jobs:
           npm run test:contrast
       - name: Revisión de las leyes de UX (todas las pantallas, claro y oscuro, ver docs/LEYES-UX.md)
         run: npm run test:ux -- revision-ux
-      - name: Hoja de capturas en el registro (temporal)
-        if: always()
-        run: echo "HOJA-INICIO"; base64 -w0 revision-ux/hoja.jpg; echo; echo "HOJA-FIN"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

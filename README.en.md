@@ -10,7 +10,6 @@
 [![Latest release](https://img.shields.io/github/v/release/kkshiiit/Mi-Quincena?style=flat-square&color=d7263d)](https://github.com/kkshiiit/Mi-Quincena/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/kkshiiit/Mi-Quincena/total?style=flat-square&color=1b1b1b)](https://github.com/kkshiiit/Mi-Quincena/releases)
 [![Tests](https://img.shields.io/github/actions/workflow/status/kkshiiit/Mi-Quincena/ci.yml?branch=main&label=tests&style=flat-square)](https://github.com/kkshiiit/Mi-Quincena/actions/workflows/ci.yml)
-[![GPL-3.0 license](https://img.shields.io/badge/license-GPL--3.0-5c564d?style=flat-square)](LICENSE)
 [![Android 8+](https://img.shields.io/badge/Android-8%2B-3ddc84?style=flat-square&logo=android&logoColor=white)](#install)
 
 <a href="README.md">Español</a> · <b>English</b>
@@ -19,10 +18,6 @@
 No internet, no account and no ads: your data stays on your phone.
 
 <a href="https://github.com/kkshiiit/Mi-Quincena/releases/latest/download/Mi-Quincena.apk"><img src="https://img.shields.io/badge/Download_APK-Android-d7263d?style=for-the-badge&logo=android&logoColor=white" alt="Download the Mi Quincena APK" height="44"></a>
-&nbsp;
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/kkshiiit/Mi-Quincena"><img src="https://img.shields.io/badge/Auto_updates-Obtainium-152e4d?style=for-the-badge" alt="Add to Obtainium" height="44"></a>
-&nbsp;
-<a href="https://cafecito.app/kkshiiit"><img src="https://img.shields.io/badge/Buy_me_a_cafecito-%E2%98%95-ffc93c?style=for-the-badge" alt="Buy me a cafecito" height="44"></a>
 
 </div>
 
@@ -48,18 +43,30 @@ For you, if you are paid **by the day, by the hour or a monthly salary** and wan
 
 ## What it does
 
+**Log**
+
 | | |
 |---|---|
 | 🗓️ **Step-by-step workday log** | Date (Today/Yesterday), attendance, site with suggestions, start and end. |
 | 💰 **Double or special pay** | Normal, ×1.5, double or other. On Sundays and holidays it **asks** whether a different rate applies (it never applies one on its own). |
+| 📈 **Rates over time** | By day, hour or month. Raises by % or amount from a date; earlier days keep their value. |
+
+**Get paid and share**
+
+| | |
+|---|---|
 | 📊 **Fortnight summary** | Pending balance, earned, paid with %, hours and overtime. Reminders for payday and for unlogged days. |
 | 🧾 **Payments** | Every payment per fortnight (with each one's balance), adjustments (travel money, advances) and closing. |
 | 🏗️ **By site** | Days, hours and overtime at each site; sites with the most days and the most overtime. |
-| 📈 **Rates over time** | By day, hour or month. Raises by % or amount from a date; earlier days keep their value. |
 | 📤 **Share** | WhatsApp, image, PDF with signatures or Excel, in a formal tone for your employer. |
+
+**Keep your data safe**
+
+| | |
+|---|---|
 | 🔒 **Privacy** | PIN or fingerprint, hide from recent apps, no internet permission. |
 | 💾 **Data** | Full backups, automatic versions, Google Drive and Excel import. |
-| 🎨 **Look** | Light, dark, AMOLED or system, 8 accent colors, no animations. |
+| 🎨 **Look** | Auto, light, dark or AMOLED, 8 accent colors, no animations. |
 
 The full guide, with examples, is inside the app and in [docs/GUIA.md](docs/GUIA.md) (Spanish).
 
@@ -69,7 +76,9 @@ The full guide, with examples, is inside the app and in [docs/GUIA.md](docs/GUIA
 2. Open it on Android (8.0 or later) and allow installs from that source.
 3. **Google Play Protect may warn** that the app is unknown, because it is not on the Play Store yet. Tap "More details" and "Install anyway".
 
-**Automatic updates:** install [Obtainium](https://github.com/ImranR98/Obtainium) and use the *Auto updates* button above.
+**Automatic updates:** install [Obtainium](https://github.com/ImranR98/Obtainium) and tap this button:
+
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/kkshiiit/Mi-Quincena"><img src="https://img.shields.io/badge/Auto_updates-Obtainium-152e4d?style=for-the-badge" alt="Add to Obtainium" height="40"></a>
 
 > [!IMPORTANT]
 > **If you already have the app**, export a backup before updating: *Ajustes → Tus datos → Copias de seguridad → Exportar*. If Android asks you to uninstall (it happens when the APK signature changes), uninstall, install and restore the backup.
@@ -118,10 +127,13 @@ docs/          Guide, architecture, security, signing
 npm test               # calculations and bridge
 npm run test:ui        # interface
 npm run test:contrast  # contrast
+npm run test:ux        # Shitakoi UX laws: every screen, light and dark
 npm run serve          # localhost:8765
 bash scripts/fetch-tools.sh   # tools for the APK
 npm run build               # builds the APK
 ```
+
+Every visible change follows the [Shitakoi UX laws](docs/LEYES-UX.md) (Spanish): `npm run test:ux` screenshots every screen and dialog on a 360 px phone, light and dark, and fails if anything you tap is under 48 px, goes off screen or has no TalkBack name.
 
 Every change runs all tests on GitHub, and every new version on `main` publishes the APK to [Releases](https://github.com/kkshiiit/Mi-Quincena/releases) on its own.
 
