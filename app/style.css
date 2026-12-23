@@ -670,3 +670,6 @@ header button,header #today,.brand,.period .icon,.icon,.seg button,.link,.mini,.
 .accent-dot::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--c);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--hair)}
 .accent-dot:hover{background:transparent}
 .accent-dot[aria-pressed=true]::before{box-shadow:0 0 0 2px var(--c)}
+/* La etiqueta de una línea puede bajar de renglón; el importe queda entero (antes «Saldo pendiente» + importe se salía en 360 px). */
+.line>strong:first-child:not(:last-child){white-space:normal;min-width:0}
+.line>strong:last-child{flex:none}
