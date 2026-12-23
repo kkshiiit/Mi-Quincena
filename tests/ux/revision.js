@@ -37,8 +37,13 @@ const REVISAR = MIN => {
     return false;
   };
   if (document.documentElement.scrollWidth > W + 1) {
-    const culpable = [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > W + 1 && !enCarrusel(e)).pop();
-    out.push('la página se sale de la pantalla por el costado' + (culpable ? ' (por ' + culpable.tagName.toLowerCase() + '.' + String(culpable.className).split(' ')[0] + ' «' + culpable.textContent.trim().slice(0, 30) + '»)' : ''));
+    // Los que asoman primero: se salen pero su contenedor no.
+    const sale = e => e.getBoundingClientRect().right > W + 1;
+    const culpables = [...document.querySelectorAll('body *')]
+      .filter(e => sale(e) && !enCarrusel(e) && getComputedStyle(e).position !== 'fixed' && !(e.parentElement && sale(e.parentElement)))
+      .slice(0, 3)
+      .map(e => e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0] + ' «' + e.textContent.trim().slice(0, 30) + '» hasta ' + Math.round(e.getBoundingClientRect().right));
+    out.push('la página se sale de la pantalla por el costado (ancho ' + document.documentElement.scrollWidth + ')' + (culpables.length ? ': ' + culpables.join('; ') : ''));
   }
   const scope = document.querySelector('dialog[open]') || document.getElementById('lock') || document.body;
   const sel = 'button, a[href], input:not([type=hidden]), select, textarea, summary, [role=button], [role=tab], [role=switch], [role=link], [onclick], [tabindex]:not([tabindex="-1"])';
