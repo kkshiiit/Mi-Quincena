@@ -154,7 +154,7 @@ La lupa busca en todas las jornadas, cobros y ajustes, sin importar los acentos.
 
 ## 13. Apariencia
 
-Ajustes → Pantalla: tema Sistema, Claro, Oscuro o AMOLED (negro puro), 8 colores de acento, menos transparencia y sin animaciones.
+Ajustes → Pantalla: tema Auto, Claro, Oscuro o AMOLED (negro puro), 8 colores de acento, menos transparencia y sin animaciones.
 
 ## 14. Preguntas frecuentes
 
