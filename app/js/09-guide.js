@@ -98,7 +98,7 @@ function guideView() {
   sec(
     'apariencia',
     'Apariencia',
-    '<p>Ajustes → Pantalla: tema Sistema, Claro, Oscuro o AMOLED (negro puro), 8 colores de acento, menos transparencia y sin animaciones.</p>',
+    '<p>Ajustes → Pantalla: tema Auto, Claro, Oscuro o AMOLED (negro puro), 8 colores de acento, menos transparencia y sin animaciones.</p>',
   );
   sec(
     'faq',
