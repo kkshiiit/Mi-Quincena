@@ -24,6 +24,9 @@ const VISTAS = [
   ['dia-de-cobro', 'paydayForm()'], ['perfil', 'profileForm()'], ['acerca', 'aboutForm()'],
   ['buscar', 'openSearch();$("searchInput").value="obra";runSearch()'], ['bloqueo', 'lockScreen()'],
   ['confirmar', 'ask("Se recalculan horas.",{title:"¿Borrar?",ok:"Borrar",danger:true})'],
+  ['plantilla', 'batchForm()'], ['arrastre', 'carryForm()'], ['nube', 'cloudForm()'],
+  ['aumento', 'raiseForm(Core.ruleFor(state.rules, "2026-11-22"))'],
+  ['columnas', 'loadLib("xlsx.full.min.js").then(() => { const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["FECHA","DÍA","LUGAR","ENTRADA","SALIDA","ASISTENCIA","OBS"],["01/11/2026","sáb","Obra","08:00","17:00","P",""]]), "Hoja1"); mappingForm(XLSX.write(wb, { type: "base64", bookType: "xlsx" })); })'],
 ];
 
 const REVISAR = MIN => {
@@ -120,7 +123,7 @@ const REVISAR = MIN => {
         const l = $('lock');
         if (l) { l.remove(); locked = false; setInert(false); }
         scrollTo(0, 0);
-        eval(c);
+        return eval(c); // si abre algo que se carga aparte (como la hoja de columnas), se espera
       }, codigo);
       await p.waitForTimeout(80);
       const archivo = (tema === 'light' ? 'claro' : 'oscuro') + '-' + String(pantallas % VISTAS.length).padStart(2, '0') + '-' + nombre + '.png';
