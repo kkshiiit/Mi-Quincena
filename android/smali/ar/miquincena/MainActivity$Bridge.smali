@@ -15,7 +15,7 @@
 
 
 # static fields
-.field static darkColor:I = -0xf8f3ec
+.field static darkColor:I = -0xeaecee
 
 
 # instance fields
@@ -687,7 +687,7 @@
     goto :goto_0
 
     :cond_1
-    const v0, -0x16110a
+    const v0, -0x80e1b
 
     :goto_0
     iget-object v1, p0, Lar/miquincena/MainActivity$Bridge;->this$0:Lar/miquincena/MainActivity;
@@ -1724,7 +1724,7 @@
     .locals 1
 
     if-eqz p0, :no
-    const-string v0, "draft-row|welcome-v2|theme-cache|share-opts|last-backup|payday-sent|secure|pin|pin-fails|pin-lock|pin-until|bio|lock-after|away"
+    const-string v0, "draft-row|welcome-v2|theme-cache|share-opts|last-backup|payday-sent|secure|pin|pin-fails|pin-lock|pin-until|bio|lock-after|away|paleta-shitakoi"
     invoke-virtual {p0, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
     move-result v0
     return v0

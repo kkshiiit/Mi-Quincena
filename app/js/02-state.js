@@ -31,6 +31,18 @@ function prefsSet(k, v) {
   else localStorage.setItem('mq-' + k, v);
 }
 
+// Paleta de la familia Shitakoi: el turquesa era el color de fábrica, así que se pasa una sola vez
+// al rojo del sello. Quien después elija otro color en Ajustes lo conserva. No toca ningún dato.
+if (!loadError && !prefsGet('paleta-shitakoi')) {
+  try {
+    if (state.settings.accent === 'teal') {
+      state.settings.accent = 'sello';
+      save();
+    }
+    prefsSet('paleta-shitakoi', '1');
+  } catch (e) {}
+}
+
 function save() {
   if (loadError) throw Error('No se pudo leer la copia. Restaure un respaldo antes de editar.');
   Core.validateState(state);
@@ -122,7 +134,7 @@ function appearance() {
     root = document.documentElement;
   root.dataset.theme = dark ? 'dark' : 'light';
   root.classList.toggle('amoled', mode === 'amoled');
-  const ac = ACCENT[state.settings.accent] || ACCENT.teal;
+  const ac = ACCENT[state.settings.accent] || ACCENT.sello;
   if (window.__boot !== mode) {
     window.__boot = mode;
     try {
@@ -131,13 +143,13 @@ function appearance() {
   }
   root.style.setProperty('--accent', dark ? ac[3] : ac[1]);
   root.style.setProperty('--accent-2', dark ? ac[4] : ac[2]);
-  root.style.setProperty('--on-accent', dark ? '#0b1513' : '#ffffff');
+  root.style.setProperty('--on-accent', dark ? '#1b1b1b' : '#ffffff');
   document.body.classList.toggle('no-glass', !!state.settings.reduceTransparency);
   document.body.classList.toggle('reduce-motion', !!state.settings.reduceMotion);
   document.querySelector('meta[name=theme-color]').content =
-    mode === 'amoled' ? '#000000' : dark ? '#070c14' : '#e9eef6';
+    mode === 'amoled' ? '#000000' : dark ? '#151312' : '#f7f1e5';
   if (window.Android) {
-    if (Android.setDarkColor) Android.setDarkColor(mode === 'amoled' ? -16777216 : -16315372);
+    if (Android.setDarkColor) Android.setDarkColor(mode === 'amoled' ? -16777216 : -15396078);
     if (Android.setTheme) Android.setTheme(dark);
   }
 }

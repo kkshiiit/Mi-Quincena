@@ -60,6 +60,9 @@ const icon = k =>
   clone = x => JSON.parse(JSON.stringify(x));
 
 const ACCENT = {
+  // El primero es el de la familia Shitakoi (rojo del sello) y es el que viene de fábrica.
+  // [nombre, claro, claro 2, oscuro, oscuro 2]; el claro es el rojo oscurecido para que se lea en letra chica.
+  sello: ['Sello', '#B81D33', '#D7263D', '#FF616D', '#EF5260'],
   teal: ['Turquesa', '#0a6f66', '#14a294', '#6fe0d1', '#3fc1b2'],
   blue: ['Azul', '#1d5fd1', '#3b82f6', '#8ab4ff', '#5b93f5'],
   violet: ['Violeta', '#6741c9', '#8b5cf6', '#c3a9ff', '#a07cf5'],

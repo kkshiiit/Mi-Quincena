@@ -1,7 +1,7 @@
 // Captura 120 pantallas (6 temas × 20 vistas) para comparar antes/después de tocar estilos.
 // Uso: node tests/visual/capture.js <carpeta>   ·   python3 tests/visual/compare.py <antes> <después>
 const {chromium}=require('playwright'),fs=require('fs');(async()=>{const out=process.argv[2];fs.mkdirSync(out,{recursive:true});const b=await chromium.launch();
-const combos=[['light',0,'teal'],['light',1,'violet'],['dark',0,'teal'],['dark',1,'orange'],['amoled',0,'pink'],['amoled',1,'pink']];
+const combos=[['light',0,'sello'],['light',1,'violet'],['dark',0,'sello'],['dark',1,'orange'],['amoled',0,'pink'],['amoled',1,'pink']];
 const views=['go("summary")','go("hours")','go("pay")','go("settings")','window.scrollTo(0,900)','window.scrollTo(0,1800)','go("stats")','go("guide")','editRow("2026-11-22")','paymentForm()','ratesView()','ruleForm("2026-01-01")','remindersForm()','backupsForm()','shareSheet()','specialForm()','paydayForm()','profileForm()','openSearch();$("searchInput").value="obra";runSearch()','lockScreen()'];
 for(const [th,ng,ac] of combos){const p=await b.newPage({viewport:{width:390,height:844}});await p.clock.setFixedTime(new Date('2026-11-27T19:00:00'));await p.goto('file://'+require('path').resolve(__dirname,'../../app/index.html'));
 await p.evaluate(([th,ng,ac])=>{localStorage.clear();const mk=(d,pl,s,e,m)=>({date:d,place:pl,start:s,end:e,status:'Presente',note:'',breakMinutes:30,overnight:false,...(m?{multiplier:m}:{})});

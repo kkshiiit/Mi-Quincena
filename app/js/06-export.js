@@ -360,10 +360,10 @@ function shareImage(o) {
         return t + '…';
       },
       ac = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),
-      dark = '#0a5a53';
+      dark = '#8e1526';
     const bg = g.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#0a6f66');
-    bg.addColorStop(1, '#14a294');
+    bg.addColorStop(0, '#b81d33');
+    bg.addColorStop(1, '#d7263d');
     g.fillStyle = bg;
     g.fillRect(0, 0, W, H);
     g.fillStyle = 'rgba(255,255,255,.16)';
@@ -399,7 +399,7 @@ function shareImage(o) {
     g.fill();
     let y = cy + 90;
     if (o.pending) {
-      g.fillStyle = '#4b5b66';
+      g.fillStyle = '#5c524a';
       font(600, 34);
       g.fillText(s.balance < 0 ? 'Saldo a favor del empleador' : 'Saldo pendiente', px, y);
       y += 104;
@@ -409,11 +409,11 @@ function shareImage(o) {
       y += 50;
     }
     if (o.paid) {
-      g.fillStyle = '#e3e9ee';
+      g.fillStyle = '#ece3d6';
       rr(px, y, iw, 22, 11);
       g.fill();
       if (x.pct) {
-        g.fillStyle = '#14a294';
+        g.fillStyle = '#d7263d';
         rr(px, y, Math.max(22, (iw * x.pct) / 100), 22, 11);
         g.fill();
       }
@@ -425,17 +425,17 @@ function shareImage(o) {
     if (stats.length) {
       const colW = iw / stats.length;
       stats.forEach(([l, v], i) => {
-        g.fillStyle = '#4b5b66';
+        g.fillStyle = '#5c524a';
         font(600, 30);
         g.fillText(l, px + i * colW, y);
-        g.fillStyle = '#0f1e29';
+        g.fillStyle = '#1b1b1b';
         font(800, 46);
         g.fillText(fit(v, colW - 20), px + i * colW, y + 58);
       });
       y += 120;
     }
     if (o.total && x.adjs.length) {
-      g.fillStyle = '#4b5b66';
+      g.fillStyle = '#5c524a';
       font(500, 28);
       g.fillText(
         fit('Incluye adicionales: ' + x.adjs.map(a => a.note + ' ' + sMoney(a.amount)).join(' · '), iw),
@@ -444,7 +444,7 @@ function shareImage(o) {
       );
       y += 60;
     }
-    g.strokeStyle = '#e3e9ee';
+    g.strokeStyle = '#ece3d6';
     g.lineWidth = 3;
     g.beginPath();
     g.moveTo(px, y);
@@ -457,32 +457,32 @@ function shareImage(o) {
       ['Extras', s.extra ? compactHours(s.extra) : '0 h'],
     ].forEach(([l, v], i) => {
       const xx = px + (i * iw) / 3;
-      g.fillStyle = '#4b5b66';
+      g.fillStyle = '#5c524a';
       font(600, 30);
       g.fillText(l, xx, y);
-      g.fillStyle = '#0f1e29';
+      g.fillStyle = '#1b1b1b';
       font(800, 40);
       g.fillText(fit(v, iw / 3 - 16), xx, y + 54);
     });
     y += 130;
     if (shown.length) {
-      g.fillStyle = '#0f1e29';
+      g.fillStyle = '#1b1b1b';
       font(700, 32);
       g.fillText(list.length > shown.length ? 'Últimas ' + shown.length + ' jornadas' : 'Detalle de jornadas', px, y);
       y += 56;
       for (const r of shown) {
-        g.fillStyle = '#eef3f2';
+        g.fillStyle = '#f7f1e5';
         rr(px - 16, y - 38, iw + 32, ROW - 10, 18);
         g.fill();
-        g.fillStyle = '#0f1e29';
+        g.fillStyle = '#1b1b1b';
         font(700, 28);
         const yy = r.time ? y - 6 : y + 6;
         g.fillText(r.wd + ' ' + r.short, px, y + 6);
         font(500, 28);
-        g.fillStyle = '#33434e';
+        g.fillStyle = '#3b332d';
         g.fillText(fit(r.place, x.mOn ? iw - 420 : iw - 200), px + 150, yy);
         if (r.time) {
-          g.fillStyle = '#6b7b86';
+          g.fillStyle = '#6e6259';
           font(500, 22);
           g.fillText(r.time + ' · ' + r.hours + (r.extra ? ' · extra ' + r.extra : ''), px + 150, y + 22);
         }
@@ -493,7 +493,7 @@ function shareImage(o) {
           g.fillText(r.mult, px + iw - (x.mOn && r.total != null ? 230 : 0), y + 6);
         }
         if (x.mOn && r.total != null) {
-          g.fillStyle = '#0f1e29';
+          g.fillStyle = '#1b1b1b';
           font(700, 28);
           g.fillText(money(r.total), px + iw, y + 6);
         }
@@ -501,7 +501,7 @@ function shareImage(o) {
         y += ROW;
       }
     }
-    g.fillStyle = '#8a99a4';
+    g.fillStyle = '#8a7d72';
     font(500, 26);
     g.fillText('Emitido el ' + dateLabel(today()), px, cy + ch - 44);
     download(x.file('png'), 'image/png', c.toDataURL('image/png').split(',')[1]);
@@ -653,10 +653,10 @@ async function exportPdf(o = shareOpts()) {
       doc = new jsPDF({ unit: 'mm', format: 'a4' }),
       W = 210,
       M = 15,
-      TEAL = [11, 111, 102],
-      INK = [20, 35, 45],
-      MUTED = [95, 110, 120],
-      LINE = [222, 229, 234];
+      TEAL = [184, 29, 51], // rojo del sello de Shitakoi (oscurecido para letra chica)
+      INK = [27, 27, 27],
+      MUTED = [92, 82, 74],
+      LINE = [232, 224, 212];
     let y = 0;
     const A = t =>
         String(t ?? '')
@@ -711,7 +711,7 @@ async function exportPdf(o = shareOpts()) {
           T(tt, right ? xs[i] + widths[i] - 1.5 : xs[i] + 1.5, yy, right ? { align: 'right' } : undefined);
         };
         const hdr = () => {
-          doc.setFillColor(224, 241, 238);
+          doc.setFillColor(251, 233, 235);
           doc.rect(M, y - 4.6, W - 2 * M, 7, 'F');
           col(TEAL);
           cols.forEach((c, i) => cell(c[0], i, y, 1));
@@ -727,7 +727,7 @@ async function exportPdf(o = shareOpts()) {
             hdr();
           }
           if (ri % 2) {
-            doc.setFillColor(247, 250, 250);
+            doc.setFillColor(250, 246, 240);
             doc.rect(M, y - 4.4, W - 2 * M, 6.4, 'F');
           }
           col(r.muted ? MUTED : INK);
@@ -757,7 +757,7 @@ async function exportPdf(o = shareOpts()) {
       const cx = M + i * (cw + 4);
       if (hi) {
         doc.setFillColor(...TEAL);
-      } else doc.setFillColor(240, 245, 245);
+      } else doc.setFillColor(245, 240, 232);
       doc.roundedRect(cx, y, cw, 20, 3, 3, 'F');
       col(hi ? [220, 245, 240] : MUTED);
       fnt(0, 8);
@@ -798,7 +798,7 @@ async function exportPdf(o = shareOpts()) {
       if (o.pending) {
         ensure(12);
         y += 2;
-        doc.setFillColor(224, 241, 238);
+        doc.setFillColor(251, 233, 235);
         doc.roundedRect(M, y - 5.5, W - 2 * M, 10, 2, 2, 'F');
         col(TEAL);
         fnt(1, 12);
@@ -876,7 +876,7 @@ async function exportPdf(o = shareOpts()) {
       head();
     }
     y = Math.min(285, y + 9);
-    doc.setDrawColor(150, 160, 165);
+    doc.setDrawColor(165, 155, 145);
     doc.setLineWidth(0.3);
     doc.line(M, y, M + 70, y);
     doc.line(W - M - 70, y, W - M, y);

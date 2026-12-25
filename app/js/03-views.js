@@ -738,7 +738,7 @@ function settingsView() {
           '" aria-label="' +
           v[0] +
           '" aria-pressed="' +
-          ((st.accent || 'teal') === k) +
+          ((st.accent || 'sello') === k) +
           '" style="--c:' +
           v[2] +
           '"></button>',

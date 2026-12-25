@@ -1204,7 +1204,7 @@
 
     iget-object p1, p0, Lar/miquincena/MainActivity;->web:Landroid/webkit/WebView;
 
-    const v0, -0x16110a
+    const v0, -0x80e1b
 
     invoke-virtual {p1, v0}, Landroid/webkit/WebView;->setBackgroundColor(I)V
 
