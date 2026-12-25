@@ -120,7 +120,7 @@ function restorePreview(candidate, meta) {
       opt(
         'appearance',
         'Apariencia',
-        'Tema ' + (themes[cs.theme] || cs.theme) + ' · color ' + esc((ACCENT[cs.accent] || ACCENT.teal)[0]),
+        'Tema ' + (themes[cs.theme] || cs.theme) + ' · color ' + esc((ACCENT[cs.accent] || ACCENT.sello)[0]),
         0,
       ) +
       opt('reminders', 'Recordatorios', cs.reminder ? 'Activo · ' + esc(cs.reminderTime) : 'Desactivados', 0) +

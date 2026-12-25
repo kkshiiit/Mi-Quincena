@@ -1,6 +1,6 @@
 (function(root){
 'use strict';
-const ACCENTS=['teal','blue','violet','pink','orange','green','amber','red'];
+const ACCENTS=['sello','teal','blue','violet','pink','orange','green','amber','red'];
 const statuses=['','Presente','Ausente','Franco','Feriado','Licencia'];
 // Redondeo a centavos simétrico: -1,005 → -1,01 igual que 1,005 → 1,01.
 const round=n=>{const r=Math.sign(n)*Math.round((Math.abs(n)+Number.EPSILON)*100)/100;return r===0?0:r};
@@ -95,7 +95,7 @@ function validateState(s){
  if(s.templates!==undefined){if(!Array.isArray(s.templates)||s.templates.length>100)throw Error('Plantillas inválidas');for(const t of s.templates)validateRow({...t,date:'2026-01-01',note:'',status:'Presente'});}
  return s;
 }
-function migrate(s){validateState(s);const n=JSON.parse(JSON.stringify(s));n.version=2;n.settings=Object.assign({specialPay:{enabled:false,sunday:2,saturday:1,holiday:2},holidays:HOLIDAYS.map(h=>({...h})),checks:true,placeStats:true,payday:{enabled:false,notify:true,first:20,firstMonth:'same',second:5,secondMonth:'next',hour:9},theme:'system',accent:'teal',employer:'',job:'',reduceTransparency:false,reduceMotion:false,name:'',reminder:false,reminderTime:'18:00',reminderDays:[1,2,3,4,5]},n.settings||{});n.adjustments=n.adjustments||[];n.closed=n.closed||[];n.templates=n.templates||[];n.payments=n.payments.map(p=>({...p,allocatedDate:allocatedDate(p)}));return n;}
+function migrate(s){validateState(s);const n=JSON.parse(JSON.stringify(s));n.version=2;n.settings=Object.assign({specialPay:{enabled:false,sunday:2,saturday:1,holiday:2},holidays:HOLIDAYS.map(h=>({...h})),checks:true,placeStats:true,payday:{enabled:false,notify:true,first:20,firstMonth:'same',second:5,secondMonth:'next',hour:9},theme:'system',accent:'sello',employer:'',job:'',reduceTransparency:false,reduceMotion:false,name:'',reminder:false,reminderTime:'18:00',reminderDays:[1,2,3,4,5]},n.settings||{});n.adjustments=n.adjustments||[];n.closed=n.closed||[];n.templates=n.templates||[];n.payments=n.payments.map(p=>({...p,allocatedDate:allocatedDate(p)}));return n;}
 function periodKey(date){return date.slice(0,7)+':'+(+date.slice(8)<=15?'1':'2');}
 // Vigencias en orden con su fecha final (día anterior a la siguiente).
 function ruleRanges(rules){const l=[...rules].sort((a,b)=>a.from.localeCompare(b.from));return l.map((r,i)=>{let to='';if(l[i+1]){const d=new Date(l[i+1].from+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-1);to=d.toISOString().slice(0,10);}const prev=l[i-1];return {rule:r,to,change:prev&&prev.mode===r.mode&&prev.rate?round((r.rate/prev.rate-1)*100):null};});}

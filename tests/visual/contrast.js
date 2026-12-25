@@ -13,7 +13,7 @@ const AUDIT=()=>{const P=s=>{const m=s.match(/rgba?\(([^)]+)\)/);if(!m)return nu
   let col=P(cs.color);const bg=bgFor(el);if(col[3]<1)col=over(col,bg);const ratio=cr(col,bg),size=parseFloat(cs.fontSize),w=+cs.fontWeight,large=size>=24||(size>=18.66&&w>=700),need=large?3:4.5;
   if(ratio<need){const lab=el.tagName.toLowerCase()+(el.className&&typeof el.className==='string'?'.'+el.className.split(' ')[0]:'')+' ‹'+(el.parentElement?.className||el.parentElement?.tagName||'').toString().split(' ')[0]+'›';out.push({lab,txt:el.textContent.trim().slice(0,28),ratio:+ratio.toFixed(2),need})}}
  return out};
-(async()=>{const b=await chromium.launch();const ACC=['teal','blue','violet','pink','orange','green','amber','red'];const TH=[['light','light'],['dark','dark'],['amoled','dark'],['system','light'],['system','dark']];
+(async()=>{const b=await chromium.launch();const ACC=['sello','teal','blue','violet','pink','orange','green','amber','red'];const TH=[['light','light'],['dark','dark'],['amoled','dark'],['system','light'],['system','dark']];
  const res={};
  for(const [th,cs] of TH)for(const ng of [0,1]){const p=await b.newPage({viewport:{width:390,height:844},colorScheme:cs});await p.clock.setFixedTime(new Date('2026-11-27T19:00:00'));await p.goto('file://'+require('path').resolve(__dirname,'../../app/index.html'));
   for(const ac of ACC){await p.evaluate(([th,ng,ac])=>{localStorage.clear();const mk=(d,pl,m)=>({date:d,place:pl,start:'08:00',end:'18:00',status:'Presente',note:'',breakMinutes:0,overnight:false,...(m?{multiplier:m}:{})});
