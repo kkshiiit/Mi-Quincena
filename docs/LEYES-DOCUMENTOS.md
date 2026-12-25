@@ -66,7 +66,7 @@ Fuente: Edward Tufte, *The Visual Display of Quantitative Information* (proporci
 ### 7. Marca de la familia (Zajonc)
 - [ ] Paleta: papel `#F7F1E5`, tinta `#1B1B1B`, sello `#D7263D` (letra chica `#B81D33`). En documentos para imprimir, **fondo blanco o papel**, nunca un color fuerte de fondo en toda la hoja.
 - [ ] El **sello hanko** o el nombre de la app aparece **una vez**, chico, en el encabezado o el pie.
-- [ ] Cada documento dice al pie: **«Hecho con <App> · una app de Shitakoi 下恋»** (o solo «Hecho con <App>» si el carácter japonés no se puede dibujar en ese formato).
+- [ ] Cada documento dice al pie: **«Hecho con <App> · una app de Shitakoi 下恋»** (o sin el carácter japonés si ese formato no lo puede dibujar). En documentos que un negocio le da a sus clientes (presupuesto, recibo) va más chico y después de los datos del negocio: el protagonista es el negocio.
 - [ ] Las mismas palabras que en la app (Ajustes, Borrar, Guardar…).
 
 ### 8. Formato argentino de números, plata y fechas (Tesler)
@@ -106,10 +106,10 @@ Fuentes: ICAEW, «20 principles for good spreadsheet practice» (2024); Journal 
 ### 12. Texto para WhatsApp o para copiar
 - [ ] Primera línea: **qué es** en negrita de WhatsApp (`*Título*`).
 - [ ] **Un renglón vacío entre cada ítem** de una lista y entre secciones (pedido de kkshi: que no quede amontonado).
-- [ ] Viñetas simples: guion `-` o punto `•`. **Sin emojis** ni símbolos raros que en algunos Android salen como cuadraditos (✓ ➤ ⚠ ☐). Tampoco rayas largas `—` en el medio de datos: se usa `·` o `:`.
+- [ ] Si los ítems ya van separados por un renglón vacío, no hace falta viñeta. Si se usa, solo guion `-` o punto `•`. **Sin emojis** ni símbolos que en algunos Android salen como cuadraditos (✓ ➤ ⚠ ☐), y sin rayas largas `—` en medio de los datos: se usa `·` o `:`.
 - [ ] Cada dato con su etiqueta y su unidad: `Total: $ 70.000`, no `70000`.
 - [ ] Renglones cortos: que entren en una pantalla de celular sin cortarse feo (unos **40 caracteres** antes de la etiqueta y el dato).
-- [ ] Al final, una línea chica con la app: `_Hecho con <App>_`.
+- [ ] **Sin firma de la app al final:** el texto sale en nombre de la persona (a la jefa, al empleador, a un cliente, al corralón), así que termina con sus palabras (un saludo, «Gracias.», las redes del negocio). La marca de la app va en el pie de los PDF, Excel e imágenes, no en los mensajes.
 
 ---
 
@@ -132,7 +132,7 @@ Fuentes: ICAEW, «20 principles for good spreadsheet practice» (2024); Journal 
 - Que cada salida se genere sin errores con datos de prueba chicos y grandes.
 - PDF: metadatos (título, idioma), número de páginas, que ningún texto salga de los márgenes.
 - Excel: encabezado congelado, formatos de fecha y moneda, totales con fórmula.
-- Texto: renglón vacío entre ítems, sin emojis ni caracteres de la lista prohibida.
+- Texto: renglón vacío entre ítems, sin emojis ni símbolos de la lista prohibida.
 - Imagen: tamaño (1080 de ancho) y que se genere.
 
 **A mano (mirando las muestras como imagen):** jerarquía, alineación, que no haya cortes feos, que se entienda sin la app.

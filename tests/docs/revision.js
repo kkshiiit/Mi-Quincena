@@ -1,6 +1,6 @@
 // Revisión automática de las leyes de documentos de Shitakoi (docs/LEYES-DOCUMENTOS.md).
 // Genera las muestras (tests/docs/muestras.js) y revisa lo que se puede revisar solo:
-//  - Texto: renglón vacío entre ítems, sin emojis ni símbolos que salen como cuadraditos, firma al final.
+//  - Texto: renglón vacío entre ítems, sin emojis ni símbolos que salen como cuadraditos, sin firma de la app.
 //  - Imagen: 1080 de ancho y como mucho 1920 de alto.
 //  - PDF: hoja A4, título e idioma en los metadatos, «Página X de N».
 //  - Excel: hoja Resumen primero, encabezado congelado, totales con fórmula, fechas y plata con formato, propiedades.
@@ -13,7 +13,7 @@ const OUT = process.argv[2] || 'revision-docs';
 if (!process.env.SOLO_REVISAR)
   execFileSync(process.execPath, [path.join(__dirname, 'muestras.js'), OUT], { stdio: 'inherit' });
 
-const PROHIBIDOS = /[\u2713\u2714\u27a4\u26a0\u2610\u2611\u2014\u2212\u2022]|[\u{1F300}-\u{1FAFF}]/u;
+const PROHIBIDOS = /[\u2713\u2714\u27a4\u26a0\u2610\u2611\u2014\u2212]|[\u{1F300}-\u{1FAFF}]/u;
 const hallazgos = [];
 const mal = (f, t) => hallazgos.push(f + ': ' + t);
 
@@ -32,7 +32,7 @@ const mal = (f, t) => hallazgos.push(f + ': ' + t);
         if (/^\d\d\/\d\d · /.test(l) && L[i - 1] !== '')
           mal(f, 'falta el renglón vacío antes de «' + l.slice(0, 20) + '»');
       });
-      if (L[L.length - 1] !== '_Mi Quincena_') mal(f, 'no termina con la firma de la app');
+      if (/Mi Quincena_?$/.test(L[L.length - 1])) mal(f, 'el texto sale en nombre de la persona: no lleva la firma de la app');
     } else if (f.endsWith('.png')) {
       const b = fs.readFileSync(p),
         w = b.readUInt32BE(16),

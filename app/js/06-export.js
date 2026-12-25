@@ -287,7 +287,7 @@ const weekOf = d => {
 };
 
 // Texto para enviar al empleador: tono formal, sin emojis, en tercera persona.
-// Un renglón vacío entre cada ítem para que no quede amontonado en WhatsApp.
+// Un renglón vacío entre cada ítem para que no quede amontonado en WhatsApp. Sale en nombre de la persona: sin firma de la app.
 function shareTextBody(o) {
   const x = exModel(o),
     s = x.s,
@@ -334,7 +334,6 @@ function shareTextBody(o) {
       L.push('', dateLabel(p.date).slice(0, 5) + ' · ' + (p.note || 'Pago') + ' · ' + dMoney(p.amount));
   }
   if (x.mOn && (s.missing || !state.rules.length)) L.push('', 'Nota: cálculo parcial, faltan tarifas cargadas.');
-  L.push('', '_' + DOC.app + '_');
   return L.join('\n');
 }
 
