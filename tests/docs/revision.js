@@ -32,7 +32,8 @@ const mal = (f, t) => hallazgos.push(f + ': ' + t);
         if (/^\d\d\/\d\d · /.test(l) && L[i - 1] !== '')
           mal(f, 'falta el renglón vacío antes de «' + l.slice(0, 20) + '»');
       });
-      if (/Mi Quincena_?$/.test(L[L.length - 1])) mal(f, 'el texto sale en nombre de la persona: no lleva la firma de la app');
+      if (/Mi Quincena_?$/.test(L[L.length - 1]))
+        mal(f, 'el texto sale en nombre de la persona: no lleva la firma de la app');
     } else if (f.endsWith('.png')) {
       const b = fs.readFileSync(p),
         w = b.readUInt32BE(16),
