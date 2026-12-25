@@ -587,7 +587,7 @@ function shareImage(o) {
     font(500, 24);
     g.fillText('Emitido el ' + dateLabel(today()), px, cy + ch - 48);
     g.textAlign = 'right';
-    g.fillText(DOC.app + ' · Shitakoi', px + iw, cy + ch - 48);
+    g.fillText(DOC.firma, px + iw, cy + ch - 48);
     g.textAlign = 'left';
     download(x.file('png'), 'image/png', c.toDataURL('image/png').split(',')[1]);
   } catch (e) {
@@ -992,7 +992,14 @@ async function exportPdf(o = shareOpts()) {
           col(INK);
           y += 7;
         };
-        ensure(7 + 6.4 * Math.min(3, rows.length) + (opt.total ? 7 : 0));
+        // El título va con la tabla: si no entran el título, el encabezado y las primeras filas, pasan juntos a la hoja siguiente.
+        ensure((opt.title ? 6 : 0) + 7 + 6.4 * Math.min(3, rows.length) + (opt.total ? 7 : 0) + 8);
+        if (opt.title) {
+          fnt(1, 12);
+          col(INK);
+          T(opt.title, M, y);
+          y += 6;
+        }
         hdr();
         rows.forEach((r, ri) => {
           const nl = r.sep ? 1 : Math.max(...r.cells.map((t, i) => lines(t, i, r.bold).length)),
@@ -1148,7 +1155,6 @@ async function exportPdf(o = shareOpts()) {
       y += 9;
     }
     if (o.detail && x.rows.length) {
-      h2('Jornadas', 20);
       const money_ = x.mOn,
         fixed = 20 + 10 + 24 + 17 + 17 + 12 + (money_ ? 28 : 0),
         cols = [
@@ -1180,6 +1186,7 @@ async function exportPdf(o = shareOpts()) {
         });
       }
       table(cols, rows, {
+        title: 'Jornadas',
         total: [
           'Total',
           '',
@@ -1192,7 +1199,6 @@ async function exportPdf(o = shareOpts()) {
       });
     }
     if (o.total && x.adjs.length) {
-      h2('Adicionales', 20);
       table(
         [
           ['Fecha', 25],
@@ -1200,11 +1206,10 @@ async function exportPdf(o = shareOpts()) {
           ['Importe', 35, 'r'],
         ],
         x.adjs.map(a => ({ cells: [dateLabel(a.date), a.note, dMoney(a.amount)] })),
-        { total: ['Total', '', dMoney(s.adjustments)] },
+        { title: 'Adicionales', total: ['Total', '', dMoney(s.adjustments)] },
       );
     }
     if (o.paid && x.pays.length) {
-      h2('Cobros', 20);
       table(
         [
           ['Fecha', 25],
@@ -1215,7 +1220,7 @@ async function exportPdf(o = shareOpts()) {
         x.pays.map(p => ({
           cells: [dateLabel(p.date), payQLabel(Core.allocatedDate(p)), p.note || 'Cobro', dMoney(p.amount)],
         })),
-        { total: ['Total', '', '', dMoney(s.paid)] },
+        { title: 'Cobros', total: ['Total', '', '', dMoney(s.paid)] },
       );
     }
     // Firmas: entran enteras o pasan a la página siguiente.
