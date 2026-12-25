@@ -42,6 +42,7 @@ const fail = m => { console.error('✗ ' + m); process.exitCode = 1; };
       let b64;
       window.download = (n, m, d) => (b64 = d);
       await exportExcel('pay', { pending: true, total: true, paid: true, detail: true });
+      await loadLib('xlsx.full.min.js'); // el Excel se arma con ExcelJS y se vuelve a leer con SheetJS, como al importar
       const key = r => [r.date, r.place, r.start, r.end, r.status, r.note, r.breakMinutes || 0, !!r.overnight, !!r.paid, r.multiplier || 1].join('|');
       const want = selectedRows().filter(r => r.status).map(key).join('\n'),
         got = excelRows(b64).rows.map(key).join('\n');

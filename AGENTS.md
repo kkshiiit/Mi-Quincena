@@ -13,3 +13,13 @@ Esta app es parte de la familia Shitakoi 下恋. Toda pantalla, texto visible, R
 - En la PR, completá las casillas de la plantilla y poné capturas de antes y después.
 - No digas que algo está revisado si no miraste las capturas.
 <!-- leyes-ux:fin -->
+
+<!-- leyes-documentos:inicio -->
+## Leyes de documentos de Shitakoi (obligatorio)
+
+Todo lo que la app exporta o comparte (PDF, Excel, imágenes, texto para WhatsApp o para copiar) sigue [`docs/LEYES-DOCUMENTOS.md`](docs/LEYES-DOCUMENTOS.md): jerarquía, grilla, números a la derecha, letra legible, tablas que se escanean, gráficos simples (Tufte), marca de la familia, formato argentino, PDF A4 con metadatos y páginas, Excel con fórmulas y encabezado congelado, imagen de 1080 px y texto con un renglón vacío entre ítems y sin emojis.
+
+- Antes de tocar una salida, leé `docs/LEYES-DOCUMENTOS.md`.
+- Después de cada cambio, generá muestras reales y miralas **como imagen** (el PDF y el Excel pasados a PNG, el texto en una burbuja de chat). Repetí hasta que una vuelta entera no encuentre nada.
+- La revisión automática: `npm run test:docs (necesita playwright y Chromium; deja las muestras y revision-docs.txt)`. Tiene que quedar en verde.
+<!-- leyes-documentos:fin -->

@@ -37,7 +37,7 @@ Auditoría vigente: **diciembre de 2026 (3.11.1)**. Cómo reportar un problema: 
 | **Claves de firma** | Solo como secretos cifrados de GitHub; `.gitignore` excluye `*.jks`, `*.keystore`, `*.p12`, `.env`. |
 | **Acciones de GitHub** | Fijadas por SHA de commit y actualizadas por Dependabot; permisos mínimos (`contents: read`, salvo el Release); sin credenciales persistentes en el checkout. |
 | **Herramientas de compilación** | apktool y uber-apk-signer se descargan con verificación SHA-256 (`scripts/fetch-tools.sh`). |
-| **Librerías** | SheetJS 0.20.3 (Apache-2.0) y jsPDF 4.2.1 (MIT), empaquetadas en el APK y cargadas solo al exportar o importar. Sin CDN. |
+| **Librerías** | SheetJS 0.20.3 (Apache-2.0), ExcelJS 4.4.0 (MIT) y jsPDF 4.2.1 (MIT), empaquetadas en el APK y cargadas solo al exportar o importar. Sin CDN. |
 | **Pruebas automáticas** | Cálculos (3000 escenarios), versión, puente de preferencias, interfaz y contraste en cada cambio. |
 
 ## Pendiente o aceptado

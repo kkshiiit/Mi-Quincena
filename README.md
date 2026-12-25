@@ -156,7 +156,7 @@ Mi Quincena es una app de **Shitakoi 下恋**, apps chiquitas hechas con cuidado
 
 Software libre bajo la [GNU GPL v3.0](LICENSE): se puede usar, estudiar, modificar y compartir, siempre que lo distribuido también se publique con la misma licencia.
 
-Usa [SheetJS](https://sheetjs.com) (Apache-2.0) para Excel y [jsPDF](https://github.com/parallax/jsPDF) (MIT) para PDF.
+Usa [ExcelJS](https://github.com/exceljs/exceljs) (MIT) para crear el Excel, [SheetJS](https://sheetjs.com) (Apache-2.0) para importarlo y [jsPDF](https://github.com/parallax/jsPDF) (MIT) para PDF.
 
 ---
 
