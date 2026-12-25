@@ -6,7 +6,7 @@ Si la clave cambia, pide desinstalar, y eso borra los datos del teléfono.
 | Versión | Firmada con |
 |---|---|
 | 3.2.1 | **Clave propia** (`CN=Mi Quincena`, SHA-256 `95921c5d…c9dcf`) |
-| 3.3.0 → 3.9.6 | Clave de prueba (`CN=Android Debug`) |
+| 3.3.0 → 3.13.1 | Clave de prueba (`CN=Android Debug`, SHA-256 `1E:08:A9:03…`) |
 
 ## 1. Localizar la clave (recomendado)
 
@@ -49,5 +49,7 @@ Si se pierden, no se podrá volver a actualizar la app sin desinstalar.
 
 3. Borre `clave.txt` de la computadora.
 
-Desde ese momento, cada Release se firma con la clave propia y las notas ya no muestran el aviso de “clave de prueba”.
+Desde ese momento, cada Release se firma con la clave propia.
+
+> Sin la clave en los secretos, el flujo **Release** no publica nada: nunca vuelve a subir un APK con la clave de prueba.
 **Nunca** subas el `.jks` ni las contraseñas al repositorio: el `.gitignore` ya los excluye.

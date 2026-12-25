@@ -36,29 +36,39 @@ jobs:
       - name: Herramientas
         if: steps.ver.outputs.new == '1'
         run: bash scripts/fetch-tools.sh ~/tools
-      - name: Clave de firma (si está configurada)
+      # Las versiones se firman siempre con la clave propia de Mi Quincena, nunca con la de prueba:
+      # una firma distinta obliga a desinstalar y borra los datos. La clave no está en el repo.
+      # Si no hay clave en los secretos, acá no se publica nada: la versión se firma y se sube aparte.
+      - name: Clave de firma propia
+        id: firma
         if: steps.ver.outputs.new == '1'
         env:
           KS: ${{ secrets.MQ_KEYSTORE_B64 }}
         run: |
-          if [ -n "$KS" ]; then echo "$KS" | base64 -d > "$RUNNER_TEMP/release.jks"; echo "MQ_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"; echo "SIGNED=1" >> "$GITHUB_ENV"; fi
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "MQ_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Sin la clave propia en los secretos: no se publica (nunca con la clave de prueba). La versión se firma y se sube aparte."
+            echo "ok=0" >> "$GITHUB_OUTPUT"
+          fi
       - name: Compilar
-        if: steps.ver.outputs.new == '1'
+        if: steps.ver.outputs.new == '1' && steps.firma.outputs.ok == '1'
         env:
           MQ_KEY_ALIAS: ${{ secrets.MQ_KEY_ALIAS }}
           MQ_KEY_PASS: ${{ secrets.MQ_KEY_PASS }}
           MQ_STORE_PASS: ${{ secrets.MQ_STORE_PASS }}
         run: APKTOOL_JAR=$HOME/tools/apktool.jar SIGNER_JAR=$HOME/tools/signer.jar bash scripts/build.sh
       - name: Notas
-        if: steps.ver.outputs.new == '1'
+        if: steps.ver.outputs.new == '1' && steps.firma.outputs.ok == '1'
         env:
           TAG: ${{ steps.ver.outputs.tag }}
         run: |
           v="${TAG#v}"
           awk -v v="$v" '$0=="## "v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
-          if [ -z "$SIGNED" ]; then printf '\n> [!WARNING]\n> APK firmado con clave de prueba. Si la app ya está instalada, exporte una copia antes: Android puede pedir desinstalar.\n' >> notes.md; fi
       - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
-        if: steps.ver.outputs.new == '1'
+        if: steps.ver.outputs.new == '1' && steps.firma.outputs.ok == '1'
         with:
           tag_name: ${{ steps.ver.outputs.tag }}
           target_commitish: ${{ github.sha }}
