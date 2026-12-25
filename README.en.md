@@ -89,7 +89,7 @@ The full guide, with examples, is inside the app and in [docs/GUIA.md](docs/GUIA
 - **No accounts, ads or analytics.**
 - PIN stored with PBKDF2, fingerprint checked by Android, strict content security policy.
 
-Details in [docs/SEGURIDAD.md](docs/SEGURIDAD.md) (Spanish). To report a security problem, see [SECURITY.md](SECURITY.md).
+Details in [docs/SEGURIDAD.md](docs/SEGURIDAD.md) and the [privacy policy](docs/PRIVACIDAD.md) (Spanish). To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ## How it calculates
 
@@ -137,7 +137,7 @@ Every visible change follows the [Shitakoi UX laws](docs/LEYES-UX.md) (Spanish):
 
 Every change runs all tests on GitHub, and every new version on `main` publishes the APK to [Releases](https://github.com/kkshiiit/Mi-Quincena/releases) on its own.
 
-[Contributing](CONTRIBUTING.md) · [Architecture](docs/ARQUITECTURA.md) · [Security](docs/SEGURIDAD.md) · [Signing](docs/FIRMA.md) · [Changelog](CHANGELOG.md)
+[Contributing](CONTRIBUTING.md) · [Architecture](docs/ARQUITECTURA.md) · [Security](docs/SEGURIDAD.md) · [Privacy](docs/PRIVACIDAD.md) · [Signing](docs/FIRMA.md) · [Changelog](CHANGELOG.md)
 
 ## Author
 
