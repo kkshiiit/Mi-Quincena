@@ -17,7 +17,7 @@ En el almacenamiento privado de la app, en tu teléfono:
 - Lo que cargás: tu nombre (si lo ponés), empleador, obras o lugares, horarios, importes y cobros.
 - Tus ajustes y, si lo activás, el PIN. El PIN se guarda transformado (PBKDF2), nunca tal cual, y no viaja en las copias.
 
-La copia automática de Google está **apagada**: tus datos no se suben solos a ninguna nube.
+La copia automática de Android está **apagada**: tus datos no se suben solos a la nube, salvo que vincules un respaldo en Google Drive (ver abajo).
 
 ## Qué sale del teléfono
 
@@ -26,6 +26,7 @@ Solo lo que vos exportás o compartís, cuando lo pedís:
 - Excel, PDF, imagen o texto del resumen.
 - Copias de seguridad `.json`. Van **sin contraseña** y tienen tu nombre, empleador e importes: guardalas en un lugar privado.
 - «Copiar texto» deja el resumen en el portapapeles, donde otras apps lo pueden leer.
+- **Respaldo vinculado en Google Drive (opcional):** si en Ajustes > Tus datos > Google Drive vinculás un archivo, la app lo actualiza sola cada vez que guardás cambios y al abrirla. La subida la hace Drive (o la app de archivos que elijas), con tu cuenta. El archivo va **sin cifrar** y tiene tu nombre, empleador e importes. Desvinculalo desde ahí mismo para que deje de actualizarse.
 
 ## Permisos
 
