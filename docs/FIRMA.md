@@ -7,6 +7,9 @@ Si la clave cambia, pide desinstalar, y eso borra los datos del teléfono.
 |---|---|
 | 3.2.1 | **Clave propia** (`CN=Mi Quincena`, SHA-256 `95921c5d…c9dcf`) |
 | 3.3.0 → 3.13.1 | Clave de prueba (`CN=Android Debug`, SHA-256 `1E:08:A9:03…`) |
+| 3.14.0 en adelante | **Clave propia nueva** (`CN=Shitakoi, OU=Mi Quincena`, SHA-256 `2D:B7:E3:69:72:33:8F:2F:33:8C:8F:97:85:5F:F7:0F:B7:58:12:06:48:3E:C3:D2:45:75:26:A8:74:EB:ED:17`) |
+
+Para comprobar un APK: `apksigner verify --print-certs Mi-Quincena.apk` tiene que mostrar esa huella.
 
 ## 1. Localizar la clave (recomendado)
 
