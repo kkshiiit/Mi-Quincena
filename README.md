@@ -88,7 +88,7 @@ Próximamente también en F-Droid ([cómo se publica](docs/FDROID.md)).
 - **Sin cuentas, publicidad ni estadísticas.**
 - PIN guardado con PBKDF2, huella validada por Android, política de seguridad de contenido estricta.
 
-Detalle completo en [docs/SEGURIDAD.md](docs/SEGURIDAD.md). Para avisar de un problema de seguridad, mirá [SECURITY.md](SECURITY.md).
+Detalle completo en [docs/SEGURIDAD.md](docs/SEGURIDAD.md) y la [política de privacidad](docs/PRIVACIDAD.md). Para avisar de un problema de seguridad, mirá [SECURITY.md](SECURITY.md).
 
 ## Cómo calcula
 
@@ -136,7 +136,7 @@ Todo cambio visible sigue las [leyes de UX de Shitakoi](docs/LEYES-UX.md): `npm 
 
 Cada cambio corre todas las pruebas en GitHub, y cada versión nueva en `main` publica sola el APK en [Releases](https://github.com/kkshiiit/Mi-Quincena/releases).
 
-[Cómo colaborar](CONTRIBUTING.md) · [Arquitectura](docs/ARQUITECTURA.md) · [Seguridad](docs/SEGURIDAD.md) · [Firma](docs/FIRMA.md) · [Cambios](CHANGELOG.md)
+[Cómo colaborar](CONTRIBUTING.md) · [Arquitectura](docs/ARQUITECTURA.md) · [Seguridad](docs/SEGURIDAD.md) · [Privacidad](docs/PRIVACIDAD.md) · [Firma](docs/FIRMA.md) · [Cambios](CHANGELOG.md)
 
 ## Autor
 
