@@ -64,9 +64,9 @@ RepoType: git
 Repo: https://github.com/kkshiiit/Mi-Quincena.git
 
 Builds:
-  - versionName: 3.13.1
-    versionCode: 32
-    commit: v3.13.1
+  - versionName: 3.14.0
+    versionCode: 33
+    commit: v3.14.0
     sudo:
       - apt-get update
       - apt-get install -y apktool
@@ -81,8 +81,8 @@ Builds:
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[\d.]+$
 UpdateCheckData: android/apktool.yml|versionCode:\s(\d+)|.|versionName:\s(.*)
-CurrentVersion: 3.13.1
-CurrentVersionCode: 32
+CurrentVersion: 3.14.0
+CurrentVersionCode: 33
 ```
 
 Con `AutoUpdateMode` y `UpdateCheckMode`, cada versión nueva (etiqueta `vX.Y.Z`) se compila y publica sola, sin volver a pedir nada.
