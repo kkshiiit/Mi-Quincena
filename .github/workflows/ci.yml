@@ -29,6 +29,14 @@ jobs:
           npx playwright install --with-deps chromium
           npm run test:ui
           npm run test:contrast
+      - name: Revisión de las leyes de UX (todas las pantallas, claro y oscuro, ver docs/LEYES-UX.md)
+        run: npm run test:ux -- revision-ux
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: capturas-y-revision-ux
+          path: revision-ux
+          retention-days: 14
       - name: Herramientas de compilación
         run: bash scripts/fetch-tools.sh ~/tools
       - name: Compilar APK (clave de prueba)

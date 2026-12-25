@@ -711,7 +711,7 @@ function settingsView() {
     ) +
     '<section class="panel group look"><h2>Pantalla</h2><div class="seg-row" role="group" aria-label="Tema">' +
     [
-      ['system', 'Sistema'],
+      ['system', 'Auto'],
       ['light', 'Claro'],
       ['dark', 'Oscuro'],
       ['amoled', 'AMOLED'],
