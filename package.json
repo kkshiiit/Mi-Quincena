@@ -12,6 +12,7 @@
     "format": "npx prettier@3.10.2 --write \"app/js/*.js\"",
     "test:contrast": "node tests/visual/contrast.js",
     "test:ux": "node tests/ux/revision.js",
+    "test:docs": "node tests/docs/revision.js",
     "guia": "node scripts/guia-md.js",
     "tools": "bash scripts/fetch-tools.sh"
   }

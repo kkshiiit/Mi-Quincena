@@ -4,6 +4,8 @@ Esta guía es **ley** para todas las apps de Shitakoi, sus repositorios en GitHu
 
 Versión: 1 (23 de diciembre de 2026). La copia madre vive en la carpeta del proyecto `shitakoi/guia-ux/LEYES-UX.md`. Cada repo tiene una copia igual en `docs/LEYES-UX.md`. Si se cambia una, se cambian todas.
 
+Para todo lo que la app **exporta o comparte** (PDF, Excel, imágenes, texto para WhatsApp) vale además la guía hermana `LEYES-DOCUMENTOS.md`.
+
 ---
 
 ## Cómo se usa (el repaso)

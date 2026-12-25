@@ -38,7 +38,7 @@ I am the developer.
 F-Droid **compila la app desde el código** con sus propios servidores y la firma con **su clave**. Consecuencias:
 
 - Quien tenga instalado el APK de GitHub deberá exportar una copia, desinstalar e instalar el de F-Droid, porque las firmas son distintas.
-- Puede que pidan compilar desde el código las bibliotecas SheetJS y jsPDF, que en `app/` están minificadas.
+- Puede que pidan compilar desde el código las bibliotecas SheetJS, ExcelJS y jsPDF, que en `app/` están minificadas.
 
 Pasos desde el celular, en el navegador:
 

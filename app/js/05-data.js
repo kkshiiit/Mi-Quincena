@@ -317,7 +317,7 @@ function excelRows(b64, mapping) {
     errors = [],
     seen = new Set();
   for (const name of wb.SheetNames) {
-    if (['Cuenta', 'Liquidación', 'Tarifas', 'Cobros', 'Ajustes'].includes(name)) continue;
+    if (['Resumen', 'Cuenta', 'Liquidación', 'Tarifas', 'Cobros', 'Ajustes', 'Adicionales'].includes(name)) continue;
     const values = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, defval: null });
     let map = mapping || {
       date: 0,
