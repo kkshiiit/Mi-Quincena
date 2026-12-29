@@ -1,11 +1,13 @@
 # Cambios
 
 ## 3.14.0
-- **Firma propia (hay que desinstalar una sola vez):** desde esta versión la app se firma con la clave propia de Mi Quincena y no con la de prueba. Android pide desinstalar la versión anterior, y eso borra los datos. Antes de instalar, exporte una copia en _Ajustes → Tus datos → Copias de seguridad → Exportar copia completa_; después de instalar, cárguela con _Importar_ en esa misma pantalla. Las próximas versiones se instalan encima.
+- **Firma propia (hay que desinstalar una sola vez):** desde esta versión la app se firma con la clave propia de Mi Quincena y no con la de prueba. Android pide desinstalar la versión anterior, y eso borra los datos. Antes de instalar, exporte una copia en _Ajustes → Datos → Copias de seguridad → Exportar copia completa_; después de instalar, cárguela con _Restaurar archivo_ en esa misma pantalla. Las próximas versiones se instalan encima.
 - **Colores de la familia Shitakoi:** papel, tinta y sello rojo, en claro y oscuro, también en el PDF, la imagen para compartir y la barra de Android. El turquesa sigue disponible en _Color de acento_.
 - **Todo lo que se toca mide al menos 48 × 48:** botones, chips, colores, cerrar y buscar son más fáciles de tocar.
 - **Palabras de la familia:** _Borrar_ en lugar de _Eliminar_ y tema _Auto_ en lugar de _Sistema_.
 - **Correcciones:** en celulares de 360 px de ancho, el saldo pendiente de la liquidación ya no se sale de la pantalla. Ícono adaptable de Android con el sello más chico.
+- **Lo que se comparte, como se había acordado:** el Excel tiene tres hojas (Resumen, Jornadas y Cobros), y cada adicional figura por su nombre en el Resumen. El PDF y la imagen ya no muestran el porcentaje cobrado. En el texto, los adicionales figuran como _Incluye adicionales_. El pie dice _una app de Shitakoi 下恋_.
+- **Textos formales en la app:** copias de seguridad y resumen por obra sin voseo. La imagen ya no corta las horas extra de cada jornada.
 
 ## 3.13.1
 - **Limpieza de restos del descanso:** los días viejos o importados que tenían descanso ya no lo descuentan; se cuentan las horas completas de ingreso a egreso. Se quitó la columna "Descanso" de la importación manual y sus avisos.

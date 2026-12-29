@@ -21,5 +21,5 @@ Todo lo que la app exporta o comparte (PDF, Excel, imágenes, texto para WhatsAp
 
 - Antes de tocar una salida, leé `docs/LEYES-DOCUMENTOS.md`.
 - Después de cada cambio, generá muestras reales y miralas **como imagen** (el PDF y el Excel pasados a PNG, el texto en una burbuja de chat). Repetí hasta que una vuelta entera no encuentre nada.
-- La revisión automática: `npm run test:docs (necesita playwright y Chromium; deja las muestras y revision-docs.txt)`. Tiene que quedar en verde.
+- La revisión automática: `npm run test:docs` (necesita playwright y Chromium; deja las muestras y revision-docs.txt). Tiene que quedar en verde.
 <!-- leyes-documentos:fin -->

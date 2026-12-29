@@ -13,7 +13,7 @@ Para comprobar un APK: `apksigner verify --print-certs Mi-Quincena.apk` tiene qu
 
 ## 1. Localizar la clave (recomendado)
 
-Busque en la computadora o en Drive el archivo con el que se firmó la 3.2.1: termina en **`.jks`** o **`.keystore`**.
+Busque en la computadora o en Drive el archivo de la clave de Shitakoi (la que firma desde la 3.14.0): termina en **`.jks`** o **`.keystore`**.
 También se necesitan el **alias** y la o las **contraseñas**.
 
 Para comprobar que es la correcta (necesita Java):
@@ -22,13 +22,13 @@ Para comprobar que es la correcta (necesita Java):
 keytool -list -v -keystore clave.jks
 ```
 
-Tiene que mostrar `Propietario: CN=Mi Quincena` y la huella SHA-256 `95:92:1C:5D:…:9D:CF`.
+Tiene que mostrar `Propietario: CN=Shitakoi, OU=Mi Quincena` y la huella SHA-256 `2D:B7:E3:69:…:74:EB:ED:17`.
 
 ## 1-bis. Si no se encuentra: crear una nueva
 
 ```bash
 keytool -genkeypair -keystore mi-quincena.jks -storetype PKCS12 -alias miquincena \
-  -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Mi Quincena"
+  -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Shitakoi, OU=Mi Quincena"
 ```
 
 Guarde el archivo y la contraseña en **dos lugares seguros** (por ejemplo, un gestor de contraseñas y un pendrive).

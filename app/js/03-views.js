@@ -873,7 +873,7 @@ function statsView() {
   return (
     '<button class="link back" data-go="summary">' +
     icon('left') +
-    ' Quincena</button><p class="lead">Misma empresa, distintas obras: dónde estuviste, cuántas horas y cuántas extras hiciste en cada una.</p><div class="chips toc">' +
+    ' Quincena</button><p class="lead">Misma empresa, distintas obras: días, horas y horas extra registrados en cada obra.</p><div class="chips toc">' +
     [
       ['q', 'Quincena'],
       ['month', 'Mes'],
@@ -917,8 +917,8 @@ function statsView() {
         '</section>' +
         '<div class="insights">' +
         [
-          most && ['Donde más fuiste', most.place, most.days + (most.days === 1 ? ' día' : ' días')],
-          ext && ext.extra > 0 && ['Donde más extras hiciste', ext.place, compactHours(ext.extra)],
+          most && ['Obra con más días', most.place, most.days + (most.days === 1 ? ' día' : ' días')],
+          ext && ext.extra > 0 && ['Obra con más horas extra', ext.place, compactHours(ext.extra)],
           long && list.length > 1 && ['Jornadas más largas', long.place, compactHours(long.avgHours) + ' por día'],
         ]
           .filter(Boolean)
