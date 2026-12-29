@@ -20,7 +20,7 @@ function dataSummary() {
       ? '<button type="button" class="warn backup-warn" data-action="backup">' +
         icon('undo') +
         '<span><b>' +
-        (days === null ? 'Nunca exportaste una copia' : 'Última copia hace ' + days + ' días') +
+        (days === null ? 'No hay copias exportadas' : 'Última copia hace ' + days + ' días') +
         '</b><small>Guardar una copia ahora en Archivos o Drive.</small></span></button>'
       : last
         ? '<p class="ok-line">' + icon('check') + ' Última copia exportada ' + rel(last) + '</p>'

@@ -103,7 +103,7 @@ strong{font-weight:660}
 header{position:sticky;top:0;z-index:5;height:72px;max-width:1056px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:10px}
 header::before{content:"";position:absolute;inset:8px 12px;z-index:-1;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--spec),var(--drop);border:1px solid var(--line)}
 header button{min-height:44px;box-shadow:none;background:transparent;border-color:transparent}
-header #today{min-height:36px;padding:6px 14px;background:var(--tint);color:var(--accent);font-size:14px;font-weight:700}
+header #today{min-height:48px;padding:6px 14px;background:var(--tint);color:var(--accent);font-size:14px;font-weight:700}
 .brand{color:var(--ink);text-decoration:none;display:flex;gap:10px;align-items:center;margin-right:auto;padding-left:6px}
 .brand strong{font-size:17px;letter-spacing:-.02em}
 .logo{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;overflow:hidden;background:#152e4d;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 10px -6px rgba(0,0,0,.3)}

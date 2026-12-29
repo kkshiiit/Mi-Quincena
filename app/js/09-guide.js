@@ -31,7 +31,7 @@ function guideView() {
     'Tarifas y aumentos',
     '<p>Cada tarifa rige <b>desde su fecha</b> hasta el día anterior a la siguiente. Ante un aumento <b>no se debe editar la tarifa anterior</b>: se usa <b>Registrar aumento</b>, con el porcentaje o el nuevo importe y la fecha de vigencia. Las jornadas anteriores conservan su valor.</p><ul><li><b>Por día:</b> importe fijo por jornada.</li><li><b>Por hora:</b> horas normales × valor hora.</li><li><b>Mensual:</b> se distribuye por días del mes o por mitades en cada quincena.</li><li><b>Hora extra:</b> importe fijo, o <b>recargo %</b> sobre el valor hora (50 % = la hora extra vale 1,5 horas).</li></ul><p>El historial muestra para cada tarifa su vigencia, el porcentaje de aumento respecto de la anterior y cuántas jornadas la usan.</p>' +
       ex(
-        'Tarifa de $50.000 por día con un aumento del 10 % desde el 16/11: Registrar aumento → 10 % → 16/11. Rige $55.000 desde el 16/11 y $50.000 antes.',
+        'Tarifa de $ 50.000 por día con un aumento del 10 % desde el 16/11: Registrar aumento → 10 % → 16/11. Rige $ 55.000 desde el 16/11 y $ 50.000 antes.',
       ),
   );
   sec(

@@ -34,6 +34,18 @@ Sin internet, sin cuenta y sin publicidad: tus datos quedan en el teléfono.
 3. En **Pagos** anotás cada cobro y ves el saldo pendiente de cada quincena.
 4. Con **Compartir** le mandás a tu empleador un resumen formal por WhatsApp, imagen, PDF con firmas o Excel.
 
+## Contenido
+
+- [Para quién es](#para-quién-es)
+- [Qué hace](#qué-hace)
+- [Instalar](#instalar)
+- [Privacidad](#privacidad)
+- [Cómo calcula](#cómo-calcula)
+- [Para desarrollar](#para-desarrollar)
+- [Apoyar](#apoyar)
+- [Autor](#autor)
+- [Licencia](#licencia)
+
 ## Para quién es
 
 Para vos, si cobrás **por día, por hora o con sueldo mensual** y querés saber exactamente cuánto te corresponde cada quincena: trabajo en obra, changas, turnos rotativos o empleo informal. Si trabajás en distintas obras, la app te detalla lo trabajado en cada una.
@@ -80,7 +92,7 @@ La guía completa, con ejemplos, está dentro de la app y en [docs/GUIA.md](docs
 Próximamente también en F-Droid ([cómo se publica](docs/FDROID.md)).
 
 > [!IMPORTANT]
-> **Si ya tenés la app**, exportá una copia antes de actualizar: *Ajustes → Tus datos → Copias de seguridad → Exportar*. Si Android pide desinstalar (pasa cuando cambia la firma del APK), desinstalá, instalá y restaurá la copia.
+> **Si ya tenés la app**, exportá una copia antes de actualizar: *Ajustes → Datos → Copias de seguridad → Exportar copia completa*. Si Android pide desinstalar (pasa cuando cambia la firma del APK), desinstalá, instalá y cargá la copia con *Restaurar archivo*.
 
 ## Privacidad
 

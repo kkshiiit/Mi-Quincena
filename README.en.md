@@ -37,6 +37,18 @@ No internet, no account and no ads: your data stays on your phone.
 3. In **Pagos** (payments) you log every payment and see what is still owed for each fortnight.
 4. With **Compartir** (share) you send your employer a formal summary by WhatsApp, image, PDF with signatures or Excel.
 
+## Contents
+
+- [Who it is for](#who-it-is-for)
+- [What it does](#what-it-does)
+- [Install](#install)
+- [Privacy](#privacy)
+- [How it calculates](#how-it-calculates)
+- [For developers](#for-developers)
+- [Support](#support)
+- [Author](#author)
+- [License](#license)
+
 ## Who it is for
 
 For you, if you are paid **by the day, by the hour or a monthly salary** and want to know exactly what you are owed each fortnight: construction work, odd jobs, rotating shifts or informal jobs. If you work at several sites, the app breaks down the work at each one.
@@ -81,7 +93,7 @@ The full guide, with examples, is inside the app and in [docs/GUIA.md](docs/GUIA
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/kkshiiit/Mi-Quincena"><img src="https://img.shields.io/badge/Auto_updates-Obtainium-152e4d?style=for-the-badge" alt="Add to Obtainium" height="40"></a>
 
 > [!IMPORTANT]
-> **If you already have the app**, export a backup before updating: *Ajustes → Tus datos → Copias de seguridad → Exportar*. If Android asks you to uninstall (it happens when the APK signature changes), uninstall, install and restore the backup.
+> **If you already have the app**, export a backup before updating: *Ajustes → Datos → Copias de seguridad → Exportar copia completa*. If Android asks you to uninstall (it happens when the APK signature changes), uninstall, install and load the backup with *Restaurar archivo*.
 
 ## Privacy
 

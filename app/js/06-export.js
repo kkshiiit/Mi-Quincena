@@ -259,7 +259,7 @@ function rateLine(x) {
 // Todo lo que sale de la app usa el mismo modelo (exModel) y estas piezas comunes.
 const DOC = {
   app: 'Mi Quincena',
-  firma: 'Hecho con Mi Quincena · una app de Shitakoi',
+  firma: 'Hecho con Mi Quincena · una app de Shitakoi 下恋',
   aviso: 'Según los registros cargados por la persona. No es un recibo de sueldo oficial.',
   papel: '#F7F1E5',
   tinta: '#1B1B1B',
@@ -305,6 +305,7 @@ function shareTextBody(o) {
   if (x.mOn) L.push('');
   if (o.total) {
     L.push('Total generado: ' + dMoney(s.total));
+    if (x.adjs.length) L.push('   Incluye adicionales:');
     for (const a of x.adjs) L.push('   ' + a.note + ': ' + dMoney(a.amount));
   }
   if (o.paid && (s.paid || o.total)) L.push('Cobrado: ' + dMoney(s.paid));
@@ -434,23 +435,6 @@ function shareImage(o) {
         put(fit(dMoney(Math.abs(s.balance)), iw), px, y);
         y += 60;
       }
-      if (o.paid) {
-        // Barra de lo cobrado con su número escrito (el color no es la única pista).
-        if (draw) {
-          g.fillStyle = '#ECE3D6';
-          rr(px, y, iw, 20, 10);
-          g.fill();
-          if (x.pct) {
-            g.fillStyle = DOC.sello;
-            rr(px, y, Math.max(20, (iw * x.pct) / 100), 20, 10);
-            g.fill();
-          }
-        }
-        g.fillStyle = DOC.suave;
-        font(500, 26);
-        put('Cobrado el ' + x.pct + ' % de lo generado', px, y + 58);
-        y += 96;
-      }
       const stats = [];
       if (o.total) stats.push(['Generado', dMoney(s.total)]);
       if (o.paid) stats.push(['Cobrado', dMoney(s.paid)]);
@@ -546,9 +530,17 @@ function shareImage(o) {
         g.fillText(fit(r.place, iw - 170 - right), px + 160, r.time ? y - 6 : y + 6);
         if (r.time) {
           g.fillStyle = DOC.suave;
-          font(500, 24);
+          // Con extras, letra un poco menor para que el renglón entre completo.
+          font(500, r.extra ? 21 : 24);
           g.fillText(
-            fit(r.time + ' · ' + r.hours + (r.extra ? ' · extra ' + r.extra : ''), iw - 170 - right),
+            fit(
+              r.time +
+                ' · ' +
+                (r.extra
+                  ? (r.hours + ' · +' + r.extra).replace(/ h /g, ' h ').replace(/ min/g, ' m') + ' extra'
+                  : r.hours),
+              iw - 170 - right,
+            ),
             px + 160,
             y + 26,
           );
@@ -743,27 +735,8 @@ async function exportExcel(mode, o = shareOpts()) {
       jw.autoFilter = { from: { row: 4, column: 1 }, to: { row: last, column: cols.length } };
     } else jw.getCell('A5').value = 'No hay días registrados en este período.';
 
-    // Adicionales y cobros: cada uno en su hoja, solo si hay.
-    let adjTot = null,
-      payTot = null;
-    if (pay && o.total && x.adjs.length) {
-      const aw = newSheet('Adicionales', 4);
-      aw.columns = [{ width: 12 }, { width: 36 }, { width: 16 }];
-      aw.getRow(4).values = ['Fecha', 'Concepto', 'Importe'];
-      styleHead(aw, 4, 3, i => i === 3);
-      x.adjs.forEach((a, i) => {
-        const row = aw.getRow(5 + i);
-        row.values = [d(a.date), a.note || 'Adicional', a.amount];
-        row.getCell(1).numFmt = DATE;
-        row.getCell(3).numFmt = MONEY;
-      });
-      adjTot = 5 + x.adjs.length;
-      const row = aw.getRow(adjTot);
-      row.getCell(1).value = 'Total';
-      row.getCell(3).value = f('SUM(C5:C' + (adjTot - 1) + ')', s.adjustments);
-      row.getCell(3).numFmt = MONEY;
-      styleTotal(aw, adjTot, 3);
-    }
+    // Cobros en su hoja, solo si hay (los adicionales van en el Resumen).
+    let payTot = null;
     if (pay && o.paid && x.pays.length) {
       const cw = newSheet('Cobros', 4);
       cw.columns = [{ width: 15 }, { width: 14 }, { width: 32 }, { width: 16 }];
@@ -819,8 +792,9 @@ async function exportExcel(mode, o = shareOpts()) {
     if (pay && o.total) {
       add('base', x.monthly ? 'Base (con sueldo mensual)' : 'Base', s.base, MONEY);
       add('xp', 'Pago de horas extra', s.extraPay, MONEY);
-      add('adj', 'Adicionales', adjTot ? f('Adicionales!C' + adjTot, s.adjustments) : s.adjustments, MONEY);
-      add('total', 'Total generado', f('SUM(B' + at.base + ':B' + at.adj + ')', s.total), MONEY, 1);
+      // Cada adicional con su nombre, dentro del Resumen (sin hoja aparte).
+      x.adjs.forEach((a, i) => add('adj' + i, a.note || 'Adicional', a.amount, MONEY));
+      add('total', 'Total generado', f('SUM(B' + at.base + ':B' + (rr - 1) + ')', s.total), MONEY, 1);
     }
     if (pay && o.paid) add('paid', 'Cobrado', payTot ? f('Cobros!D' + payTot, s.paid) : s.paid, MONEY);
     if (pay && o.pending) {
@@ -1070,20 +1044,7 @@ async function exportPdf(o = shareOpts()) {
       fitT(v, cx + 4, y + 15, cw - 8, 1, cards.length > 3 ? 12 : 13);
     });
     y += 26;
-    if (o.paid && (o.total || o.pending) && s.total > 0) {
-      // Cuánto se cobró de lo generado, con el número escrito al lado de la barra.
-      const bw = W - 2 * M - 46;
-      doc.setFillColor(236, 227, 214);
-      doc.roundedRect(M, y, bw, 3, 1.5, 1.5, 'F');
-      if (x.pct) {
-        doc.setFillColor(...SELLO);
-        doc.roundedRect(M, y, Math.max(3, (bw * x.pct) / 100), 3, 1.5, 1.5, 'F');
-      }
-      col(MUTED);
-      fnt(0, 8.5);
-      T('Cobrado el ' + x.pct + ' %', W - M, y + 2.6, { align: 'right' });
-      y += 11;
-    } else y += 4;
+    y += 4;
     // Horas por semana: barras horizontales desde cero, con su valor escrito (solo si hay 2 semanas o más).
     const weeks = [];
     if (o.detail)
