@@ -46,7 +46,7 @@ Auditoría vigente: **diciembre de 2026 (3.11.1)**. Cómo reportar un problema: 
 2. **Copias .json sin contraseña.** Mejora propuesta: exportar con contraseña.
 3. **Archivos exportados en la caché.** Quedan hasta que Android la limpia. Mejora propuesta: borrarlos al abrir la app.
 4. **`style-src 'unsafe-inline'`** en la CSP, necesario para los colores de acento por variable. Riesgo bajo: no permite ejecutar código.
-5. **APK firmado con clave de prueba** hasta cargar la clave propia ([FIRMA.md](FIRMA.md)).
+5. **Versiones 3.3.0 a 3.13.1 firmadas con clave de prueba.** Desde la 3.14.0 el APK se firma con la clave propia ([FIRMA.md](FIRMA.md)); pasar a ella exige desinstalar una sola vez.
 
 ## Historial de auditorías
 
