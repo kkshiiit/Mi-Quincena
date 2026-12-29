@@ -533,7 +533,14 @@ function shareImage(o) {
           // Con extras, letra un poco menor para que el renglón entre completo.
           font(500, r.extra ? 21 : 24);
           g.fillText(
-            fit(r.time + ' · ' + (r.extra ? (r.hours + ' · +' + r.extra).replace(/ h /g, ' h ').replace(/ min/g, ' m') + ' extra' : r.hours), iw - 170 - right),
+            fit(
+              r.time +
+                ' · ' +
+                (r.extra
+                  ? (r.hours + ' · +' + r.extra).replace(/ h /g, ' h ').replace(/ min/g, ' m') + ' extra'
+                  : r.hours),
+              iw - 170 - right,
+            ),
             px + 160,
             y + 26,
           );
