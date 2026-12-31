@@ -28,7 +28,7 @@ def foto(n):
     f = OUT / (n + '.png')
     f.write_bytes(adb('exec-out', 'screencap', '-p', bin=True))
     j = OUT / (n + '.jpg')
-    subprocess.run(['convert', str(f), '-resize', '540x', '-quality', '72', str(j)], check=False)
+    subprocess.run(['convert', str(f), '-resize', '810x', '-quality', '80', str(j)], check=False)
     if j.exists():
         b = base64.b64encode(j.read_bytes()).decode()
         for i in range(0, len(b), 4000):
@@ -178,9 +178,14 @@ for vuelta in ('abierta', 'cerrada'):
         time.sleep(3)
     a_los_widgets()
     if tocar('Registrar jornada'):
-        time.sleep(7)
+        abrio = False
+        for _ in range(12):
+            time.sleep(2)
+            if buscar(r'^(Asistencia|Guardar día)'):
+                abrio = True
+                break
         foto('07-boton-' + vuelta)
-        if not buscar(r'^(Asistencia|Guardar jornada|Guardar)'):
+        if not abrio:
             fallos.append('el botón del widget no abrió la jornada (app %s)' % vuelta)
     sh('input keyevent BACK')
 # Pasa un día: el widget cambia solo.
