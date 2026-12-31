@@ -1,10 +1,14 @@
 // Revisión automática de las leyes de UX de Shitakoi (docs/LEYES-UX.md).
-// Recorre todas las pantallas y diálogos en un teléfono de 360 x 800, en claro y oscuro,
-// saca una captura de cada una y revisa:
+// Recorre todas las pantallas y diálogos en un teléfono de 360 x 800, en claro y oscuro, con la letra del
+// teléfono al 130, 150 y 200 %, y con datos difíciles (montos de millones, nombres y lugares larguísimos).
+// Saca una captura de cada una y revisa:
 //  - Fitts: todo lo que se toca mide 48 x 48 o más (los links dentro de un párrafo no cuentan).
 //  - Nada se sale de la pantalla por el costado.
 //  - Textos cortados con «…» que no se pueden leer enteros.
 //  - Cada botón o link tiene un nombre para TalkBack.
+//  - Ningún importe se parte en dos renglones: «$ 18.211.85» y abajo «4,40» se lee como otra cifra.
+//  - Ningún texto pisa a otro ni se sale de su botón.
+//  - La barra de abajo está siempre entera a la vista.
 // Deja las capturas y revision-ux.txt en la carpeta de salida y termina con error si hay hallazgos.
 // Uso: node tests/ux/revision.js <carpeta>   (requiere el paquete "playwright")
 const { chromium } = require('playwright');
@@ -13,6 +17,17 @@ const path = require('path');
 const OUT = process.argv[2] || 'revision-ux';
 const MIN = 48;
 fs.mkdirSync(OUT, { recursive: true });
+
+// letra: tamaño de letra del teléfono. Android agranda el texto de la app en ese porcentaje; acá se imita con text-size-adjust.
+const PASADAS = [
+  { nombre: 'claro', tema: 'light' },
+  { nombre: 'oscuro', tema: 'dark' },
+  { nombre: 'dificil', tema: 'light', dificil: true },
+  { nombre: 'angosto', tema: 'light', ancho: 320, letra: 115 },
+  { nombre: 'letra130', tema: 'light', letra: 130, dificil: true },
+  { nombre: 'letra150', tema: 'dark', letra: 150 },
+  { nombre: 'letra200', tema: 'light', letra: 200, dificil: true },
+];
 
 const VISTAS = [
   ['resumen', 'go("summary")'], ['horas', 'go("hours")'], ['cobros', 'go("pay")'],
@@ -48,12 +63,13 @@ const REVISAR = MIN => {
       .map(e => e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0] + ' «' + e.textContent.trim().slice(0, 30) + '» hasta ' + Math.round(e.getBoundingClientRect().right));
     out.push('la página se sale de la pantalla por el costado (ancho ' + document.documentElement.scrollWidth + ')' + (culpables.length ? ': ' + culpables.join('; ') : ''));
   }
-  const scope = document.querySelector('dialog[open]') || document.getElementById('lock') || document.body;
+  const scope = document.querySelector('dialog[open]') || document.getElementById('lock') || document.querySelector('#search:not([hidden])') || document.body;
   const sel = 'button, a[href], input:not([type=hidden]), select, textarea, summary, [role=button], [role=tab], [role=switch], [role=link], [onclick], [tabindex]:not([tabindex="-1"])';
   const visto = new Set();
   const nombre = el => (el.getAttribute('aria-label') || el.textContent || el.getAttribute('title') || el.value || el.placeholder || el.name || '').trim().replace(/\s+/g, ' ').slice(0, 40);
   const visible = el => {
-    if (el.closest('[hidden], [inert]')) return false;
+    // checkVisibility descarta lo que está dentro de un <details> cerrado.
+    if (el.closest('[hidden], [inert]') || !el.checkVisibility()) return false;
     for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
       const cs = getComputedStyle(e);
       if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) return false;
@@ -83,6 +99,59 @@ const REVISAR = MIN => {
     if (cs.textOverflow === 'ellipsis' && el.scrollWidth > el.clientWidth + 1 && visible(el) && !el.title)
       out.push('texto cortado con «…» sin forma de leerlo entero: «' + el.textContent.trim().slice(0, 40) + '»');
   }
+  // Renglones reales de cada texto a la vista.
+  const capa = el => {
+    for (let e = el; e && e !== document.body; e = e.parentElement) if (/fixed|sticky/.test(getComputedStyle(e).position)) return e;
+    return scope;
+  };
+  const textos = [];
+  const w = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) {
+    const n = w.currentNode, el = n.parentElement, s = n.data;
+    if (!s.trim() || !el || el.closest('script, style, select, option, svg, .sr-only') || !visible(el)) continue;
+    const rango = document.createRange();
+    rango.selectNodeContents(n);
+    // Lo que quedó fuera de una lista que se desliza no se ve: se recorta a lo visible.
+    let techo = -Infinity, piso = Infinity;
+    for (let e = el; e && e !== scope; e = e.parentElement)
+      if (/auto|scroll|hidden/.test(getComputedStyle(e).overflowY)) {
+        const b = e.getBoundingClientRect();
+        techo = Math.max(techo, b.top);
+        piso = Math.min(piso, b.bottom);
+      }
+    const cajas = [...rango.getClientRects()].filter(c => c.width > 1 && c.height > 1 && c.top >= techo - 1 && c.bottom <= piso + 1);
+    for (const m of s.matchAll(/[-−]?\$\s?\d[\d.]*(,\d+)?/g)) {
+      rango.setStart(n, m.index);
+      rango.setEnd(n, m.index + m[0].length);
+      const altos = [...rango.getClientRects()].filter(c => c.width > 1).map(c => c.top);
+      if (altos.length && Math.max(...altos) - Math.min(...altos) > 4) out.push('importe partido en dos renglones: «' + m[0] + '»');
+    }
+    const boton = el.closest('button, .pill, .chip');
+    if (boton && !enCarrusel(boton)) {
+      const b = boton.getBoundingClientRect();
+      if (cajas.some(c => c.left < b.left - 1 || c.right > b.right + 1)) out.push('el texto «' + s.trim().slice(0, 40) + '» se sale de su botón');
+    }
+    const tarjeta = el.closest('.hero, .panel, .metric, .carry, .rate-hero, .preview, .step, dialog');
+    if (tarjeta && !enCarrusel(el)) {
+      const b = tarjeta.getBoundingClientRect();
+      if (cajas.some(c => c.right > b.right - 6)) out.push('el texto «' + s.trim().slice(0, 40) + '» llega al borde de su tarjeta');
+    }
+    if (!enCarrusel(el)) textos.push({ s: s.trim().slice(0, 30), cajas, capa: capa(el) });
+  }
+  for (let i = 0; i < textos.length; i++)
+    for (let j = i + 1; j < textos.length; j++) {
+      if (textos[i].capa !== textos[j].capa) continue;
+      const pisa = textos[i].cajas.some(a => textos[j].cajas.some(b => {
+        const alto = Math.min(a.height, b.height);
+        return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > alto * 0.45;
+      }));
+      if (pisa) out.push('se pisan «' + textos[i].s + '» y «' + textos[j].s + '»');
+    }
+  const nav = document.querySelector('body > nav');
+  if (scope === document.body && nav && visible(nav)) {
+    const n = nav.getBoundingClientRect(), v = visualViewport;
+    if (n.left < 0 || n.right > v.width + 1 || n.bottom > v.height + 1) out.push('la barra de abajo no se ve entera');
+  }
   return out;
 };
 
@@ -90,11 +159,20 @@ const REVISAR = MIN => {
   const browser = await chromium.launch();
   const hallazgos = new Map();
   let pantallas = 0;
-  for (const tema of ['light', 'dark']) {
-    const p = await browser.newPage({ viewport: { width: 360, height: 800 }, colorScheme: tema, hasTouch: true, isMobile: true });
+  for (const { nombre: pasada, tema, letra = 100, ancho = 360, dificil = false } of PASADAS) {
+    const p = await browser.newPage({ viewport: { width: ancho, height: 800 }, colorScheme: tema, hasTouch: true, isMobile: true });
     await p.clock.setFixedTime(new Date('2026-11-27T19:00:00'));
+    if (letra !== 100)
+      await p.addInitScript(l => {
+        const poner = () => {
+          const s = document.createElement('style');
+          s.textContent = 'html{-webkit-text-size-adjust:' + l + '%!important;text-size-adjust:' + l + '%!important}';
+          document.documentElement.append(s);
+        };
+        document.documentElement ? poner() : new MutationObserver((_, o) => { if (document.documentElement) { o.disconnect(); poner(); } }).observe(document, { childList: true });
+      }, letra);
     await p.goto('file://' + path.resolve(__dirname, '../../app/index.html'));
-    await p.evaluate(tema => {
+    await p.evaluate(({ tema, dificil }) => {
       localStorage.clear();
       const mk = (d, pl, s, e, m) => ({ date: d, place: pl, start: s, end: e, status: 'Presente', note: '', breakMinutes: 30, overnight: false, ...(m ? { multiplier: m } : {}) });
       state.rules = [{ from: '2026-01-01', mode: 'day', rate: 48000, extra: 0, extraCalc: 'percent', extraPct: 50, hours: 8, calculationVersion: 2 }, { from: '2026-11-16', mode: 'day', rate: 52800, extra: 0, extraCalc: 'percent', extraPct: 50, hours: 8, calculationVersion: 2 }];
@@ -110,12 +188,20 @@ const REVISAR = MIN => {
       Object.assign(state.settings, { theme: tema, reduceMotion: true, name: 'Ana Pérez', job: 'Albañil' });
       state.settings.payday.enabled = true;
       state.settings.specialPay.enabled = true;
+      if (dificil) {
+        const lugares = ['Jo', 'Ampliación Hospital Municipal María de los Ángeles Etcheverry-Goñi', '下恋 Depósito_Intermodal_Zárate-Brazo-Largo_Km_104.500'];
+        state.rows.forEach((x, i) => { if (x.place) x.place = lugares[i % 3]; });
+        state.rules.forEach(x => { x.rate = 1284500.75; });
+        state.payments[0].amount = 8400000.5;
+        state.adjustments[0].amount = -1200000;
+        Object.assign(state.settings, { name: 'María de los Ángeles Etcheverry-Goñi de la Fuente', job: 'Oficial especializada en encofrados y hormigón' });
+      }
       save();
       prefsSet('pin', 'x$y');
       $('month').value = '2026-11';
       $('part').value = '2';
       render();
-    }, tema);
+    }, { tema, dificil });
     for (const [nombre, codigo] of VISTAS) {
       await p.evaluate(c => {
         document.querySelectorAll('dialog[open]').forEach(d => d.close());
@@ -129,7 +215,7 @@ const REVISAR = MIN => {
         eval(c);
       }, codigo);
       await p.waitForTimeout(80);
-      const archivo = (tema === 'light' ? 'claro' : 'oscuro') + '-' + String(pantallas % VISTAS.length).padStart(2, '0') + '-' + nombre + '.png';
+      const archivo = pasada + '-' + String(pantallas % VISTAS.length).padStart(2, '0') + '-' + nombre + '.png';
       await p.screenshot({ path: path.join(OUT, archivo), animations: 'disabled', caret: 'hide' });
       pantallas++;
       for (const h of await p.evaluate(REVISAR, MIN)) {

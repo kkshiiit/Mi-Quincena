@@ -100,7 +100,11 @@ function render() {
     (month().slice(0, 4) === cur.slice(0, 4)
       ? d.toLocaleDateString('es-AR', { month: 'long' })
       : d.toLocaleDateString('es-AR', { month: 'short', year: 'numeric' }).replace('.', '')) +
-    (part() === '1' ? ' · 1 al 15' : part() === '2' ? ' · 16 al ' + Core.dates(month()).length : '');
+    (part() === '1'
+      ? '\u00a0· 1\u00a0al\u00a015'
+      : part() === '2'
+        ? '\u00a0· 16\u00a0al\u00a0' + Core.dates(month()).length
+        : '');
   document.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-pressed', b.dataset.part === part()));
   $('today').hidden = month() === cur.slice(0, 7) && part() === (+cur.slice(8) <= 15 ? '1' : '2');
   $('periodBar').hidden = ['settings', 'guide', 'stats'].includes(tabName);

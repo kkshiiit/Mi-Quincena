@@ -1642,8 +1642,24 @@ function aboutForm() {
       APP_VERSION +
       '. Sin publicidad, sin analíticas, sin cuenta. Los datos quedan en este teléfono.</p><p><strong>Una app de Shitakoi 下恋</strong></p><h3>Rutina recomendada</h3><ol><li>Configurar la tarifa y su fecha de vigencia.</li><li>Registrar cada jornada con el botón +: obra, ingreso, egreso y pago especial si corresponde (doble, ×1,5).</li><li>Registrar cada cobro en Pagos.</li><li>Cerrar la quincena una vez revisada.</li><li>Exportar una copia de seguridad de vez en cuando.</li></ol><p class="muted">Un día sin registrar no es una falta. Cerrar una quincena bloquea cambios en jornadas y tarifas; se pueden seguir cargando cobros.</p><button type="button" class="wide" data-action="guide">' +
       icon('book') +
-      ' Abrir la guía de uso</button>',
+      ' Abrir la guía de uso</button><h3>Licencias</h3><p class="muted">Mi Quincena es software libre. Estas son su licencia y las de las librerías que incluye.</p><div id="licencias" class="licencias"></div>',
   );
+  loadLib('licencias.js').then(() => {
+    const caja = $('licencias');
+    if (caja)
+      caja.innerHTML = LICENCIAS.map(
+        x =>
+          '<details><summary>' +
+          esc(x.n) +
+          ' · ' +
+          esc(x.l) +
+          '</summary><p class="muted">' +
+          esc(x.u) +
+          '</p><pre>' +
+          esc(x.t) +
+          '</pre></details>',
+      ).join('');
+  });
 }
 
 function carryForm() {

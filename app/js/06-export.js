@@ -368,7 +368,7 @@ function shareImage(o) {
       cy = 360,
       list = o.detail ? x.rows : [];
     const tools = g => {
-      const font = (w, size) => (g.font = w + ' ' + size + 'px ' + F),
+      const font = (w, size) => (g.font = w + ' ' + size / LETRA_LIENZO + 'px ' + F),
         rr = (x0, y0, w, h, r) => {
           g.beginPath();
           g.roundRect ? g.roundRect(x0, y0, w, h, r) : g.rect(x0, y0, w, h);

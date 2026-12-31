@@ -13,6 +13,58 @@ const $ = id => document.getElementById(id),
     new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 }).format(n),
   hrs = n => Math.floor(Math.round(n * 60) / 60) + ' h ' + String(Math.round(n * 60) % 60).padStart(2, '0') + ' min';
 
+// Letra del teléfono: Android agranda todo el texto de la app en ese porcentaje, también el que no tiene lugar para
+// crecer. Se mide una vez (con otro tamaño, Android vuelve a abrir la app) y style.css acomoda cada pantalla con
+// --letra, .letra-g (desde 120 %) y .letra-xg (desde 160 %).
+const LETRA = (() => {
+  const s = document.createElement('div');
+  s.style.cssText = 'position:absolute;visibility:hidden;font:100px/1 sans-serif';
+  s.textContent = '0';
+  document.body.append(s);
+  const n = Math.min(4, Math.max(1, s.offsetHeight / 100 || 1));
+  s.remove();
+  const r = document.documentElement;
+  r.style.setProperty('--letra', n);
+  r.classList.toggle('letra-g', n >= 1.2);
+  r.classList.toggle('letra-xg', n >= 1.6);
+  return n;
+})();
+
+// La imagen para compartir se dibuja en un lienzo de medida fija. Si Android también agranda esa letra, se compensa
+// para que la imagen salga igual en todos los teléfonos. Devuelve 1 cuando no hace falta.
+const LETRA_LIENZO = (() => {
+  if (LETRA === 1) return 1;
+  const s = document.createElement('span'),
+    g = document.createElement('canvas').getContext('2d');
+  s.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:100px/1 sans-serif';
+  s.textContent = g ? 'Mi Quincena 0123456789' : '';
+  document.body.append(s);
+  const normal = s.getBoundingClientRect().width / LETRA;
+  s.remove();
+  if (!g || !normal) return 1;
+  g.font = '100px sans-serif';
+  const n = g.measureText('Mi Quincena 0123456789').width / normal;
+  return n > 1.05 ? n : 1;
+})();
+
+// Un importe nunca se parte en dos renglones: si no entra, se achica hasta entrar.
+const IMPORTES =
+  '.amount,.breakdown strong,.rate-hero>strong,.rate-facts b,.rate-top strong,.metric b,.hero-stats b,.preview strong,.letra-g .line>strong:last-child';
+
+function ajustarImportes() {
+  for (const el of document.querySelectorAll(IMPORTES)) {
+    el.style.removeProperty('--ajuste');
+    for (let i = 0, a = 1; i < 4 && el.clientWidth && el.scrollWidth > el.clientWidth + 1; i++) {
+      a *= (el.clientWidth / el.scrollWidth) * 0.99;
+      el.style.setProperty('--ajuste', a.toFixed(3));
+    }
+  }
+}
+
+new MutationObserver(ajustarImportes).observe(document.body, { childList: true, subtree: true });
+addEventListener('resize', ajustarImportes);
+document.addEventListener('toggle', ajustarImportes, true);
+
 const compactHours = n => {
   const m = Math.round(n * 60);
   return Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') + ' min' : '');
