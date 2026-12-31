@@ -117,9 +117,7 @@ Exact to the cent, with the rate in force on each date, and checked with a test 
 
 ## Support
 
-Mi Quincena is **free, ad-free and open source**, and I make it in my spare time. If it helps you, you can buy me a cafecito:
-
-<a href="https://cafecito.app/kkshiiit"><img src="https://img.shields.io/badge/Buy_me_a_cafecito-%E2%98%95-ffc93c?style=for-the-badge" alt="Buy me a cafecito" height="40"></a>
+Mi Quincena is **free, ad-free and open source**, and I make it in my spare time.
 
 A ⭐ on the repo helps too.
 

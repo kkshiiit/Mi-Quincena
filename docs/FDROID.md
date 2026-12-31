@@ -56,7 +56,6 @@ AuthorName: kkshiiit
 SourceCode: https://github.com/kkshiiit/Mi-Quincena
 IssueTracker: https://github.com/kkshiiit/Mi-Quincena/issues
 Changelog: https://github.com/kkshiiit/Mi-Quincena/blob/main/CHANGELOG.md
-Donate: https://cafecito.app/kkshiiit
 
 AutoName: Mi Quincena
 

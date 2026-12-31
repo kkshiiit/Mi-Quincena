@@ -116,11 +116,9 @@ Todo al centavo, con la tarifa vigente en cada fecha, y verificado con una prueb
 
 ## Apoyar
 
-Mi Quincena es **gratis, sin publicidad y de código abierto**, y la hago en mi tiempo libre. Si te sirve, podés invitar un cafecito:
+Mi Quincena es **gratis, sin publicidad y de código abierto**, y la hago en mi tiempo libre.
 
-<a href="https://cafecito.app/kkshiiit"><img src="https://img.shields.io/badge/Invitar_un_cafecito-%E2%98%95-ffc93c?style=for-the-badge" alt="Invitar un cafecito" height="40"></a>
-
-También ayuda dejar una ⭐ en el repositorio y recomendar la app a alguien que cobre por quincena.
+Si te sirve, ayuda dejar una ⭐ en el repositorio y recomendar la app a alguien que cobre por quincena.
 
 ## Para desarrollar
 
