@@ -4,6 +4,7 @@
 - **Sello Shitakoi en toda la app:** el logo de adentro, la bienvenida, el PDF, la imagen para compartir y la pantalla de arranque usan el mismo sello rojo que el ícono. Antes seguía el dibujo anterior con fondo azul.
 - **Una app de Shitakoi 下恋:** ahora figura en la bienvenida y en _Acerca de_.
 - **Restaurar copia, completo:** nueva opción _Pago especial y avisos_. Antes esos ajustes estaban en la copia pero no se restauraban.
+- **PDF:** el pie decía _Shitakoi N`K_ porque la letra del PDF no tiene caracteres japoneses; ahora dice _una app de Shitakoi_. Las firmas quedan en la misma hoja cuando entran, en lugar de pasar solas a una segunda. Lo cobrado en cero ya no figura como _-$ 0,00_.
 - **Promedios corregidos:** _Promedio por quincena_ y _Valor promedio de la hora_ ya no cuentan como $ 0 las quincenas sin tarifa cargada.
 
 ## 3.14.0

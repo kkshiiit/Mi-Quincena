@@ -509,7 +509,8 @@ function payView(s) {
       .join('') +
     '<div class="line sub"><strong>Generado</strong><strong>' +
     money(s.total) +
-    '</strong></div><div class="line"><span>Cobrado</span><strong class="neg">− ' +
+    '</strong></div><div class="line"><span>Cobrado</span><strong class="neg">' +
+    (s.paid ? '− ' : '') +
     money(s.paid) +
     '</strong></div><div class="line total"><strong>' +
     (s.balance < 0 ? 'A favor del empleador' : 'Saldo pendiente') +

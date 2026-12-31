@@ -270,7 +270,8 @@ const DOC = {
 };
 // Plata para texto y documentos: con signo menos común (el «−» largo no está en todas las letras).
 // Entre «$» y el número queda un espacio que no se corta, así nunca queda «$» solo al final del renglón.
-const dMoney = n => (n < 0 ? '-' + money(-n) : money(n)).replace(/ /g, '\u00a0');
+// «n || 0» saca el cero negativo, que salía como «-$ 0,00».
+const dMoney = n => (n < 0 ? '-' + money(-n) : money(n || 0)).replace(/ /g, '\u00a0');
 // Horas para tablas: 9:00, 10:30, 238:30 (más angosto y parejo que «10 h 30 min»).
 const hClock = n => {
   const m = Math.round((n || 0) * 60);
@@ -1184,9 +1185,14 @@ async function exportPdf(o = shareOpts()) {
         { title: 'Cobros', total: ['Total', '', '', dMoney(s.paid)] },
       );
     }
-    // Firmas: entran enteras o pasan a la página siguiente.
-    if (y + 22 > BOTTOM) page();
-    y += 16;
+    // Firmas: entran enteras o pasan a la página siguiente. Si queda poco lugar se acercan a la tabla
+    // (10 mm como mínimo), para no dejar una hoja casi vacía solo con las firmas.
+    let gap = Math.min(16, BOTTOM - y);
+    if (gap < 10) {
+      page();
+      gap = 16;
+    }
+    y += gap;
     doc.setDrawColor(165, 155, 145);
     doc.setLineWidth(0.3);
     doc.line(M, y, M + 70, y);
@@ -1203,7 +1209,8 @@ async function exportPdf(o = shareOpts()) {
       doc.line(M, 286, W - M, 286);
       fnt(0, 7.5);
       col(MUTED);
-      T(DOC.firma + '. ' + DOC.aviso, M, 291, { maxWidth: W - 2 * M - 28 });
+      // La letra del PDF no tiene caracteres japoneses: 下恋 salía como «N`K».
+      T(DOC.firma.replace(/ 下恋$/, '') + '. ' + DOC.aviso, M, 291, { maxWidth: W - 2 * M - 28 });
       T('Página ' + i + ' de ' + n, W - M, 291, { align: 'right' });
     }
     download(x.file('pdf'), 'application/pdf', doc.output('datauristring').split(',')[1]);

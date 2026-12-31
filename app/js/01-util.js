@@ -123,7 +123,7 @@ const hm = n => {
     const m = Math.round(n * 60);
     return m < 60 ? m + ' min' : compactHours(n);
   },
-  sMoney = n => (n < 0 ? '− ' + money(-n) : money(n)),
+  sMoney = n => (n < 0 ? '− ' + money(-n) : money(n || 0)),
   slug = t =>
     Core.norm(t)
       .replace(/[^a-z0-9]+/g, '-')

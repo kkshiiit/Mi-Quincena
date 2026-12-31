@@ -45,6 +45,7 @@ const mal = (f, t) => hallazgos.push(f + ': ' + t);
       if (!/\/MediaBox \[0 0 595\.2\d* 841\.8\d*\]/.test(t)) mal(f, 'la hoja no es A4');
       if (!/\/Title \(/.test(t)) mal(f, 'no tiene título en los metadatos');
       if (!/\/Lang \(es-AR\)/.test(t)) mal(f, 'no dice el idioma (es-AR)');
+      if (!t.includes('una app de Shitakoi. ')) mal(f, 'el pie no dice «una app de Shitakoi.» (¿caracteres japoneses?)');
       const pages = (t.match(/\/Type \/Page\b/g) || []).length;
       for (let i = 1; i <= pages; i++)
         if (
