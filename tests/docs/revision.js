@@ -20,7 +20,7 @@ const mal = (f, t) => hallazgos.push(f + ': ' + t);
 (async () => {
   for (const f of fs.readdirSync(OUT).sort()) {
     const p = path.join(OUT, f);
-    if (f === 'nombres.txt') continue;
+    if (f === 'nombres.txt' || f === 'revision-docs.txt') continue;
     if (f.endsWith('.txt')) {
       const t = fs.readFileSync(p, 'utf8'),
         L = t.split('\n');

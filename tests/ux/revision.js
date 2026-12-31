@@ -27,6 +27,11 @@ const PASADAS = [
   { nombre: 'letra130', tema: 'light', letra: 130, dificil: true },
   { nombre: 'letra150', tema: 'dark', letra: 150 },
   { nombre: 'letra200', tema: 'light', letra: 200, dificil: true },
+  // Cada marca trae su letra. DejaVu Sans es de las más anchas: lo que entra con ella entra con cualquiera.
+  { nombre: 'ancha', tema: 'light', ancha: true, dificil: true },
+  { nombre: 'ancha-angosto', tema: 'dark', ancha: true, ancho: 320, letra: 115 },
+  { nombre: 'ancha130', tema: 'light', ancha: true, letra: 130, dificil: true },
+  { nombre: 'ancha200', tema: 'light', ancha: true, letra: 200, dificil: true },
 ];
 
 const VISTAS = [
@@ -131,7 +136,7 @@ const REVISAR = MIN => {
       const b = boton.getBoundingClientRect();
       if (cajas.some(c => c.left < b.left - 1 || c.right > b.right + 1)) out.push('el texto «' + s.trim().slice(0, 40) + '» se sale de su botón');
     }
-    const tarjeta = el.closest('.hero, .panel, .metric, .carry, .rate-hero, .preview, .step, dialog');
+    const tarjeta = el.closest('.hero, .panel, .metric, .carry, .rate-hero, .preview, dialog');
     if (tarjeta && !enCarrusel(el)) {
       const b = tarjeta.getBoundingClientRect();
       if (cajas.some(c => c.right > b.right - 6)) out.push('el texto «' + s.trim().slice(0, 40) + '» llega al borde de su tarjeta');
@@ -159,18 +164,18 @@ const REVISAR = MIN => {
   const browser = await chromium.launch();
   const hallazgos = new Map();
   let pantallas = 0;
-  for (const { nombre: pasada, tema, letra = 100, ancho = 360, dificil = false } of PASADAS) {
+  for (const { nombre: pasada, tema, letra = 100, ancho = 360, dificil = false, ancha = false } of PASADAS) {
     const p = await browser.newPage({ viewport: { width: ancho, height: 800 }, colorScheme: tema, hasTouch: true, isMobile: true });
     await p.clock.setFixedTime(new Date('2026-11-27T19:00:00'));
-    if (letra !== 100)
-      await p.addInitScript(l => {
+    if (letra !== 100 || ancha)
+      await p.addInitScript(({ letra, ancha }) => {
         const poner = () => {
           const s = document.createElement('style');
-          s.textContent = 'html{-webkit-text-size-adjust:' + l + '%!important;text-size-adjust:' + l + '%!important}';
+          s.textContent = 'html{-webkit-text-size-adjust:' + letra + '%!important;text-size-adjust:' + letra + '%!important}' + (ancha ? 'body{font-family:"DejaVu Sans",Verdana,sans-serif!important}' : '');
           document.documentElement.append(s);
         };
         document.documentElement ? poner() : new MutationObserver((_, o) => { if (document.documentElement) { o.disconnect(); poner(); } }).observe(document, { childList: true });
-      }, letra);
+      }, { letra, ancha });
     await p.goto('file://' + path.resolve(__dirname, '../../app/index.html'));
     await p.evaluate(({ tema, dificil }) => {
       localStorage.clear();

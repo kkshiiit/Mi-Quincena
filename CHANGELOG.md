@@ -6,7 +6,7 @@
 - **Restaurar copia, completo:** nueva opción _Pago especial y avisos_. Antes esos ajustes estaban en la copia pero no se restauraban.
 - **PDF:** el pie decía _Shitakoi N`K_ porque la letra del PDF no tiene caracteres japoneses; ahora dice _una app de Shitakoi_. Las firmas quedan en la misma hoja cuando entran, en lugar de pasar solas a una segunda. Lo cobrado en cero ya no figura como _-$ 0,00_.
 - **Promedios corregidos:** _Promedio por quincena_ y _Valor promedio de la hora_ ya no cuentan como $ 0 las quincenas sin tarifa cargada.
-- **Letra grande del teléfono:** con la letra agrandada, los nombres de la barra de abajo ya no se pisan y la barra no se sale de la pantalla. Probado al 115, 130, 150 y 200 %.
+- **Letra grande del teléfono:** con la letra agrandada, los nombres de la barra de abajo ya no se pisan y la barra no se sale de la pantalla. Probado al 115, 130, 150 y 200 %, también con letras más anchas que la de fábrica.
 - **Importes enteros:** un importe ya no se parte en dos renglones; si no entra, se achica.
 - **Nombres largos de obra:** ya no empujan la pantalla hacia el costado.
 - **Licencias:** _Ajustes → Acerca de_ muestra la licencia de la app y las de las librerías que incluye.

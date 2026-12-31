@@ -59,6 +59,13 @@ function ajustarImportes() {
       el.style.setProperty('--ajuste', a.toFixed(3));
     }
   }
+  // Barra de abajo: con una letra ancha, los cinco nombres se achican juntos hasta que entra el más largo.
+  const nav = document.querySelector('nav');
+  nav.style.removeProperty('--ajuste');
+  const sobra = Math.max(
+    ...[...nav.querySelectorAll('b')].map(b => (b.offsetWidth + 2) / (b.parentElement.clientWidth || 999)),
+  );
+  if (sobra > 1) nav.style.setProperty('--ajuste', (1 / sobra).toFixed(3));
 }
 
 new MutationObserver(ajustarImportes).observe(document.body, { childList: true, subtree: true });
