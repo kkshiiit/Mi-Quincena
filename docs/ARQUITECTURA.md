@@ -49,6 +49,9 @@ La parte nativa expone el objeto `window.Android` (`MainActivity$Bridge`):
 | `setTheme(oscuro)` / `setDarkColor(color)` | Colores de las barras del sistema (negro puro en AMOLED). |
 | `setPayday(json)` | Fechas de cobro (sin importes) para la notificación del día de cobro; pide permiso de notificaciones. |
 | `bioAvailable()` / `bioAuth()` | Huella con `BiometricPrompt`; responde por `window.onBio('ok'|'pin'|'err', código)`. |
+| `setWidget(json)` | Deja escrito qué muestran los widgets: opciones, colores y un cuadro por día (hoy y los próximos 60), con los textos ya armados. Con _Ocultar importes_, los montos no salen de la app. |
+| `pinWidget(tamaño)` / `widgetInfo()` | Pide a la pantalla principal que agregue un widget (`'ok'` o `'no'`); colores del fondo de pantalla para la vista previa. |
+| `launchAction()` | `'new'` si la app se abrió con el botón de un widget. Se lee una sola vez. |
 | `clock()` | `{e, boot}`: milisegundos desde el encendido y número de encendido, para la espera del PIN a prueba de cambios de hora. |
 | `setSecure(on)` | Activa o quita `FLAG_SECURE` (oculta en recientes, bloquea capturas). |
 | `preference(k)` / `preferenceSave(k, v)` | Preferencias pequeñas del teléfono (PIN, huella, opciones de compartir…). Solo claves de la lista `Bridge.allowed`; `tests/bridge.test.js` verifica que coincida con las que usa la app. |
@@ -68,7 +71,14 @@ Es un proyecto de [apktool](https://apktool.org): manifiesto, recursos y código
 - **`MainActivity$Bridge.smali`:** campo `darkColor` y método `setDarkColor`.
 - **`ReminderService.smali`:** `checkPayday` (notificación del día de cobro, una vez por día; usa las fechas que prepara la app y, si no hay, calcula por regla con `first`/`second`) y `paydayOn` (programa el trabajo periódico aunque el recordatorio diario esté apagado).
 - **`MainActivity$Secure.smali` / `MainActivity$AskNotify.smali`:** ejecutan en el hilo de la interfaz `FLAG_SECURE` y el pedido de permiso de notificaciones.
-- **`MainActivity.smali` → `onBackPressed`:** el botón Atrás cierra la búsqueda o el diálogo abierto, o vuelve a Quincena.
+- **`MainActivity.smali` → `onBackPressed`:** el botón Atrás llama a `atras()` (`app/js/10-main.js`), que cierra lo que esté abierto o vuelve a la pantalla anterior.
+- **`MainActivity.smali` → `onNewIntent`:** un toque en el widget con la app ya abierta.
+
+### Widgets
+
+`nativo/ar/miquincena/QuincenaWidget.java` dibuja los cuatro tamaños (`res/layout/widget_*.xml`). No calcula nada: elige el cuadro de hoy entre los que dejó la app (`app/js/09-widgets.js`) y, pasada la medianoche, pasa al siguiente con una alarma que no despierta el teléfono. Es la única parte nativa con fuente en Java; después de tocarla, `scripts/nativo.sh` la pasa a `android/smali`, que es lo que se compila.
+
+`tests/android/prueba.py` instala la app en un emulador, agrega los widgets, toca su botón y pasa un día (workflow _Android_).
 
 La compilación copia `app/` a `assets/` y firma el APK (ver `scripts/build.sh`).
 

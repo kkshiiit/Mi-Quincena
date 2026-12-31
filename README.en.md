@@ -26,11 +26,11 @@ No internet, no account and no ads: your data stays on your phone.
 > [!NOTE]
 > The app is in Spanish (Argentina). "Quincena" means fortnight: many workers in Argentina are paid twice a month.
 
-<p align="center"><img src="docs/img/capturas.png" alt="Screenshots: fortnight summary, log a workday, schedules, payments and share" width="100%"></p>
+<p align="center"><img src="docs/img/capturas.png" alt="Screenshots: home, log a workday, schedule calendar, payments and widgets" width="100%"></p>
 
 ### Use
 
-<p align="center"><img src="docs/img/demo.gif" alt="Demo: summary, logging a workday, schedules, payments and sharing" width="300"></p>
+<p align="center"><img src="docs/img/demo.gif" alt="Demo: home, logging a workday, schedules, payments and sharing" width="300"></p>
 
 1. Tap **+** to log a workday: date, attendance, site, start and end time.
 2. The app works out hours, overtime and the amount with the rate in force that day.
@@ -67,9 +67,11 @@ For you, if you are paid **by the day, by the hour or a monthly salary** and wan
 
 | | |
 |---|---|
-| 📊 **Fortnight summary** | Pending balance, earned, paid with %, hours and overtime. Reminders for payday and for unlogged days. |
+| 📊 **Home** | Pending balance and when it is paid, the days of the fortnight with the ones left to log, and a chart of the latest fortnights. |
+| 📱 **Widgets** | Four sizes for the home screen, with a button to log the day. Style, opacity and contents with a live preview; amounts can be hidden. |
+| 📅 **Schedule** | The month as a calendar or the fortnight as a list, with attendance filters. |
 | 🧾 **Payments** | Every payment per fortnight (with each one's balance), adjustments (travel money, advances) and closing. |
-| 🏗️ **By site** | Days, hours and overtime at each site; sites with the most days and the most overtime. |
+| 🏗️ **History** | Average per fortnight and per hour, and totals by site: days, hours and overtime. |
 | 📤 **Share** | WhatsApp, image, PDF with signatures or Excel, in a formal tone for your employer. |
 
 **Keep your data safe**

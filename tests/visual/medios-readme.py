@@ -30,9 +30,9 @@ for y in range(H):
         px[x, y] = c
 dib = ImageDraw.Draw(fondo)
 f = ImageFont.truetype(FUENTE, 26)
-titulos = ['Resumen de quincena', 'Registrar jornada', 'Horarios', 'Pagos', 'Compartir']
+titulos = ['Inicio', 'Registrar jornada', 'Horarios', 'Pagos', 'Widgets']
 ancho = 290
-for i, (nombre, t) in enumerate(zip(['c1-resumen', 'c2-jornada', 'c3-horarios', 'c4-pagos', 'c5-compartir'], titulos)):
+for i, (nombre, t) in enumerate(zip(['c1-resumen', 'c2-jornada', 'c3-horarios', 'c4-pagos', 'c5-widgets'], titulos)):
     im = Image.open(os.path.join(d, nombre + '.png')).convert('RGB')
     im = im.resize((ancho, int(im.height * ancho / im.width)), Image.LANCZOS)
     im = redondear(im, 26)
@@ -41,6 +41,11 @@ for i, (nombre, t) in enumerate(zip(['c1-resumen', 'c2-jornada', 'c3-horarios', 
     dib.text((x + (ancho - tw) / 2, 28), t, font=f, fill=(243, 236, 224))
     fondo.paste(im, (x, 86), im)
 fondo.save(os.path.join(raiz, 'docs/img/capturas.png'), optimize=True)
+
+# Las mismas cinco, enteras, para la ficha de la tienda
+for i, nombre in enumerate(['c1-resumen', 'c2-jornada', 'c3-horarios', 'c4-pagos', 'c5-widgets'], 1):
+    im = Image.open(os.path.join(d, nombre + '.png')).convert('RGB')
+    im.save(os.path.join(raiz, 'fastlane/metadata/android/es-AR/images/phoneScreenshots', '%d.png' % i), optimize=True)
 
 # GIF corto: 320 de ancho, cada cuadro un rato quieto
 cuadros = sorted(n for n in os.listdir(d) if n.startswith('g') and n.endswith('.png'))
@@ -53,7 +58,7 @@ pal = [im.quantize(colors=128, method=Image.MEDIANCUT, dither=Image.NONE) for im
 pal[0].save(os.path.join(raiz, 'docs/img/demo.gif'), save_all=True, append_images=pal[1:], duration=330, loop=0, optimize=True)
 print('listo:', len(cuadros), 'cuadros')
 
-# Teléfono de los banners (claro y oscuro): la pantalla de Resumen nueva, inclinada como antes
+# Teléfono de los banners (claro y oscuro): la pantalla de Inicio, inclinada como antes
 pant = Image.open(os.path.join(d, 'c1-resumen.png')).convert('RGB')
 pant = pant.resize((280, int(pant.height * 280 / pant.width)), Image.LANCZOS).crop((0, 0, 280, 560))
 pant = redondear(pant, 32)

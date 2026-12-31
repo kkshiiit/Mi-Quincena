@@ -9,13 +9,18 @@ function guideView() {
   sec(
     'inicio',
     'Primeros pasos',
-    '<ol><li><b>Cargar la tarifa</b>: Ajustes → Pagos → Tarifas. Sin tarifa se cuentan las horas, pero no los importes.</li><li><b>Registrar cada jornada</b> con el botón <b>+</b>: asistencia, obra, ingreso y egreso.</li><li><b>Registrar cada cobro</b> en Pagos.</li><li>En <b>Quincena</b> se ven el total generado, lo cobrado y el saldo pendiente.</li><li>Activar un <b>recordatorio</b> y exportar una <b>copia de seguridad</b> periódicamente.</li></ol>',
+    '<ol><li><b>Cargar la tarifa</b>: Ajustes → Pagos → Tarifas. Sin tarifa se cuentan las horas, pero no los importes.</li><li><b>Registrar cada jornada</b> con el botón <b>+</b>: asistencia, obra, ingreso y egreso.</li><li><b>Registrar cada cobro</b> en Pagos.</li><li>En <b>Inicio</b> se ven el saldo pendiente y cuándo se cobra, los días de la quincena y las últimas quincenas.</li><li>Activar un <b>recordatorio</b> y exportar una <b>copia de seguridad</b> periódicamente.</li></ol>',
   );
   sec(
     'dias',
     'Registrar una jornada',
     '<p>Con el botón <b>+</b> se abre un formulario por pasos:</p><ol><li><b>Fecha:</b> <b>Hoy</b>, <b>Ayer</b> u otra fecha. Debajo se indica el día de la semana y si es feriado.</li><li><b>Asistencia:</b> Presente, Ausente, Franco, Feriado o Licencia.</li><li><b>Obra:</b> se sugieren las obras ya usadas para no escribirlas de nuevo.</li><li><b>Horario:</b> hora de ingreso y de egreso. Si el egreso es posterior a la medianoche, se calcula correctamente.</li><li><b>Pago de la jornada:</b> Normal, ×1,5, Doble u Otro.</li></ol><p>Al pie se muestran las horas, las extras y el importe de la jornada. <b>Copiar última jornada</b> copia la obra y el horario de la última jornada trabajada.</p>' +
       ex('Ingreso 22:00 y egreso 06:00 → 8 h.'),
+  );
+  sec(
+    'horarios',
+    'Horarios: calendario y lista',
+    '<ul><li><b>Calendario:</b> el mes entero. En color, lo trabajado; con borde punteado, lo que falta registrar. Al tocar un día se ve su jornada y se puede corregir.</li><li><b>Lista:</b> los días de la quincena uno debajo del otro, con filtros por asistencia y la planilla como tabla.</li></ul><p>La app recuerda cuál de los dos se usó la última vez.</p>',
   );
   sec(
     'doble',
@@ -59,7 +64,7 @@ function guideView() {
   sec(
     'periodos',
     'Quincenas y períodos',
-    '<ul><li>‹ › cambian de quincena. Tocando el nombre se elige el mes.</li><li><b>1ª</b> = 1 al 15 · <b>2ª</b> = 16 a fin de mes · <b>Mes</b> = completo.</li><li><b>Hoy</b> vuelve a la quincena actual.</li></ul>',
+    '<p><b>Inicio</b> muestra siempre la quincena actual. Al empezar una nueva, sigue mostrando la anterior hasta que se cobre o se registre la primera jornada.</p><p>En <b>Horarios</b> y <b>Pagos</b> se elige el período:</p><ul><li>‹ › cambian de quincena, o de mes en el calendario. Tocando el nombre se elige el mes.</li><li><b>1ª</b> = 1 al 15 · <b>2ª</b> = 16 a fin de mes · <b>Mes</b> = completo.</li><li><b>Hoy</b> vuelve a la quincena actual.</li></ul>',
   );
   sec(
     'pagos',
@@ -71,7 +76,7 @@ function guideView() {
   sec(
     'funciones',
     'Opciones de Ajustes',
-    '<p>Ajustes está organizado por tema: <b>Pagos</b> (tarifas, pago especial, día de cobro), <b>Avisos</b> (recordatorio, control de errores), <b>Privacidad</b> (PIN, huella, ocultar en recientes), <b>Pantalla</b>, <b>Datos</b> y <b>Ayuda</b>. Cada opción se activa por separado:</p><ul><li><b>Pago especial en domingos y feriados:</b> al cargar uno de esos días se consulta “¿Se paga ×2?”. Requiere confirmación; nunca se aplica automáticamente. En Configurar se elige el multiplicador y se revisa la lista de feriados (vienen cargados los nacionales; se pueden agregar los provinciales o de convenio).</li><li><b>Control de errores de carga:</b> antes de guardar advierte si la jornada supera las 14 h, dura menos de 1 h, no tiene obra o tiene fecha futura; en Quincena se listan los días pasados sin registrar.</li><li><b>Aviso de día de cobro:</b> se indica el día de pago de cada quincena (por ejemplo, la 1ª el 20 y la 2ª el 5 del mes siguiente). En esa fecha se muestra un aviso con el saldo pendiente y, en Android, una notificación (sin importes).</li><li><b>Resumen por obra:</b> jornadas, horas y extras de cada obra. “Ver por obra” permite elegir quincena, mes, 3 meses, año o todo.</li><li><b>Ocultar en apps recientes:</b> oculta la app en recientes y bloquea las capturas de pantalla.</li><li><b>Bloqueo con PIN:</b> pide un PIN al abrir la app y al volver a ella. En “Pedir el PIN al volver” se elige si se pide siempre o tras 1, 2, 5 o 15 minutos; al reiniciar el teléfono se pide siempre. Se puede agregar la huella. El PIN no se incluye en las copias.</li></ul>',
+    '<p>Ajustes está organizado por tema: <b>Pagos</b> (tarifas, pago especial, día de cobro), <b>Avisos</b> (recordatorio, control de errores), <b>Privacidad</b> (PIN, huella, ocultar en recientes), <b>Pantalla</b>, <b>Datos</b> y <b>Ayuda</b>. Cada opción se activa por separado:</p><ul><li><b>Pago especial en domingos y feriados:</b> al cargar uno de esos días se consulta “¿Se paga ×2?”. Requiere confirmación; nunca se aplica automáticamente. En Configurar se elige el multiplicador y se revisa la lista de feriados (vienen cargados los nacionales; se pueden agregar los provinciales o de convenio).</li><li><b>Control de errores de carga:</b> antes de guardar advierte si la jornada supera las 14 h, dura menos de 1 h, no tiene obra o tiene fecha futura; en Inicio y en el calendario se marcan los días pasados sin registrar.</li><li><b>Aviso de día de cobro:</b> se indica el día de pago de cada quincena (por ejemplo, la 1ª el 20 y la 2ª el 5 del mes siguiente). En esa fecha se muestra un aviso con el saldo pendiente y, en Android, una notificación (sin importes).</li><li><b>Resumen por obra:</b> jornadas, horas y extras de cada obra. “Ver por obra” permite elegir quincena, mes, 3 meses, año o todo.</li><li><b>Ocultar en apps recientes:</b> oculta la app en recientes y bloquea las capturas de pantalla.</li><li><b>Bloqueo con PIN:</b> pide un PIN al abrir la app y al volver a ella. En “Pedir el PIN al volver” se elige si se pide siempre o tras 1, 2, 5 o 15 minutos; al reiniciar el teléfono se pide siempre. Se puede agregar la huella. El PIN no se incluye en las copias.</li></ul>',
   );
   sec(
     'recordatorios',
@@ -86,7 +91,7 @@ function guideView() {
   sec(
     'compartir',
     'Compartir la quincena',
-    '<p>En Quincena → <b>Compartir quincena</b>:</p><ol><li><b>Período:</b> quincena actual, anterior o mes completo.</li><li><b>Contenido:</b> “Saldo pendiente” (saldo, cobrado y detalle), “Resumen completo” o “Solo horas, sin importes”. En “Elegir a mano” se activa o desactiva cada parte.</li><li><b>Formato:</b> texto para WhatsApp, imagen, PDF (con líneas de firma) o Excel.</li></ol><p>Todo lo que se comparte usa un lenguaje formal, pensado para enviar al empleador.</p>' +
+    '<p>En Pagos → <b>Compartir</b>:</p><ol><li><b>Período:</b> quincena actual, anterior o mes completo.</li><li><b>Contenido:</b> “Saldo pendiente” (saldo, cobrado y detalle), “Resumen completo” o “Solo horas, sin importes”. En “Elegir a mano” se activa o desactiva cada parte.</li><li><b>Formato:</b> texto para WhatsApp, imagen, PDF (con líneas de firma) o Excel.</li></ol><p>Todo lo que se comparte usa un lenguaje formal, pensado para enviar al empleador.</p>' +
       ex('Para informar el saldo pendiente: elegir “Saldo pendiente” y el formato WhatsApp o PDF.'),
   );
   sec(
@@ -99,6 +104,11 @@ function guideView() {
     'apariencia',
     'Apariencia',
     '<p>Ajustes → Pantalla: tema Auto, Claro, Oscuro o AMOLED (negro puro), 8 colores de acento, menos transparencia y sin animaciones.</p>',
+  );
+  sec(
+    'widgets',
+    'Widgets en la pantalla principal',
+    '<p>Muestran la quincena sin abrir la app y traen un botón para registrar la jornada del día.</p><ol><li>Ajustes → Pantalla → <b>Widgets</b>.</li><li>Elegir <b>tamaño</b>, <b>estilo</b>, qué mostrar y la opacidad. La vista previa cambia al momento.</li><li>Tocar <b>Agregar a la pantalla</b>.</li></ol><p>También se agregan manteniendo apretado un lugar vacío de la pantalla principal → Widgets → Mi Quincena. El estilo y lo que se muestra valen para todos los widgets.</p><ul><li><b>Ocultar importes:</b> tapa la plata. Con PIN activo viene prendido, porque el widget se ve sin desbloquear la app.</li><li><b>Teléfono:</b> usa los colores del fondo de pantalla (Android 12 o más nuevo).</li></ul>',
   );
   sec(
     'faq',

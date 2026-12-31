@@ -23,11 +23,11 @@ Sin internet, sin cuenta y sin publicidad: tus datos quedan en el teléfono.
 
 ---
 
-<p align="center"><img src="docs/img/capturas.png" alt="Capturas: Resumen de quincena, Registrar jornada, Horarios, Pagos y Compartir" width="100%"></p>
+<p align="center"><img src="docs/img/capturas.png" alt="Capturas: Inicio, Registrar jornada, Horarios en calendario, Pagos y Widgets" width="100%"></p>
 
 ### Uso
 
-<p align="center"><img src="docs/img/demo.gif" alt="Demostración: resumen, registro de una jornada, horarios, pagos y compartir" width="300"></p>
+<p align="center"><img src="docs/img/demo.gif" alt="Demostración: inicio, registro de una jornada, horarios, pagos y compartir" width="300"></p>
 
 1. Con **+** anotás la jornada: fecha, asistencia, obra, ingreso y egreso.
 2. La app calcula horas, extras y el importe con la tarifa vigente.
@@ -64,9 +64,11 @@ Para vos, si cobrás **por día, por hora o con sueldo mensual** y querés saber
 
 | | |
 |---|---|
-| 📊 **Resumen de quincena** | Saldo pendiente, lo generado, lo cobrado con %, horas y extras. Avisos de día de cobro y de días sin registrar. |
+| 📊 **Inicio** | El saldo pendiente y cuándo se cobra, los días de la quincena con los que faltan registrar y las últimas quincenas en un gráfico. |
+| 📱 **Widgets** | Cuatro tamaños para la pantalla principal, con botón para registrar la jornada. Estilo, opacidad y qué mostrar, con vista previa en vivo; los importes se pueden ocultar. |
+| 📅 **Horarios** | El mes en calendario o la quincena en lista, con filtros por asistencia. |
 | 🧾 **Pagos** | Registro de cada cobro por quincena (con el saldo de cada una), ajustes (viáticos, adelantos) y cierre. |
-| 🏗️ **Por obra** | Días, horas y extras en cada obra; obras con más jornadas y con más horas extra. |
+| 🏗️ **Historial** | Promedio por quincena y por hora, y el resumen por obra: días, horas y extras. |
 | 📤 **Compartir** | WhatsApp, imagen, PDF con firmas o Excel, en tono formal para enviar al empleador. Atajos: *Saldo pendiente*, *Resumen completo* o *Solo horas*. |
 
 **Cuidar tus datos**

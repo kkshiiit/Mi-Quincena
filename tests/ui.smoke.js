@@ -93,6 +93,30 @@ const fail = m => { console.error('✗ ' + m); process.exitCode = 1; };
       prefsSet('lock-after', ''); window.Android = keep; return r;
     });
     if (away.join() !== 'false,true,true,true') fail('desbloqueo rápido: ' + away);
+    // Quincena en foco: al empezar una nueva sigue la anterior mientras se deba y no haya nada cargado.
+    const foco = await p.evaluate(() => {
+      const keep = state, fila = d => ({ date: d, place: 'Obra', start: '08:00', end: '16:00', status: 'Presente', note: '', breakMinutes: 0, overnight: false });
+      state = Core.migrate({ version: 1, rows: [fila('2026-12-16'), fila('2026-12-30')], rules: [{ from: '2026-01-01', mode: 'day', rate: 50000, extra: 0, extraCalc: 'percent', extraPct: 50, hours: 8, calculationVersion: 2 }], payments: [] });
+      state.settings.payday = { ...state.settings.payday, enabled: true, second: 5, secondMonth: 'next' };
+      const c = { ...widgetCfg(), hide: false }, r = [];
+      r.push(quincenaEnFoco('2026-12-31'), quincenaEnFoco('2027-01-02'));
+      const w = d => { const q = widgetCuadro(d, c); return [q.corto.replace(/\s/g, ' '), q.cobro, q.largo, q.dias.length, q.jornadas].join('/'); };
+      r.push(w('2026-12-31'), w('2027-01-04'), w('2027-01-05'), w('2027-01-06'));
+      state.payments = [{ id: 'x', date: '2027-01-05', allocatedDate: '2026-12-16', amount: 100000, note: '' }];
+      r.push(quincenaEnFoco('2027-01-06'));
+      const tapado = JSON.stringify(widgetCuadro('2026-12-31', { ...c, hide: true }));
+      r.push(/\d\.\d{3}/.test(tapado) ? 'muestra importes' : 'tapado');
+      state = keep;
+      return r;
+    });
+    const espera = ['2026-12:2', '2026-12:2', '$ 100.000/Cobro: 5/1/Saldo pendiente · cobro 5/1/16/2', '$ 100.000/Cobro: mañana/Saldo pendiente · cobro mañana/16/2', '$ 100.000/Cobro: hoy/Saldo pendiente · cobro hoy/16/2', '$ 100.000/Cobro atrasado/Saldo pendiente · cobro atrasado/16/2', '2027-01:1', 'tapado'];
+    if (foco.join('|') !== espera.join('|')) fail('quincena en foco o widget:\n' + foco.join('\n'));
+    // Atrás: cierra lo abierto, vuelve un paso y recién en Inicio deja salir.
+    const vuelta = await p.evaluate(() => {
+      const r = [];
+      go('widgets'); r.push(atras(), tabName); r.push(atras(), tabName); editRow(today()); return new Promise(ok => setTimeout(() => { r.push(atras(), $('dialog').open, atras()); ok(r.join()); }, 60));
+    });
+    if (vuelta !== 'true,settings,true,summary,true,false,false') fail('botón Atrás: ' + vuelta);
     if (errs.length) fail(width + 'px errores: ' + errs.join(' | '));
     await p.close();
   }

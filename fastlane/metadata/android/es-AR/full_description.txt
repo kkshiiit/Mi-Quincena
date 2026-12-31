@@ -5,7 +5,9 @@
 <li>Horas extra, pago ×1,5, doble u otro; consulta en domingos y feriados.</li>
 <li>Tarifas por día, hora o mes, con aumentos desde una fecha.</li>
 <li>Cobros por quincena, ajustes (viáticos, adelantos) y cierre.</li>
-<li>Resumen por obra.</li>
+<li>Inicio con el saldo, los días de la quincena y las últimas quincenas.</li>
+<li>Widgets de cuatro tamaños para la pantalla principal.</li>
+<li>Horarios en calendario o en lista, y resumen por obra.</li>
 <li>Exportación en texto para WhatsApp, imagen, PDF con firmas y Excel, en tono formal para enviar al empleador.</li>
 <li>PIN o huella, copias de seguridad e importación de Excel.</li>
 <li>Tema claro, oscuro o AMOLED.</li>

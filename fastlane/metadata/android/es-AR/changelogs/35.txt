@@ -1,0 +1,5 @@
+- Inicio nuevo: el saldo y cuándo se cobra, los días de la quincena y las últimas quincenas.
+- Widgets de cuatro tamaños para la pantalla principal, con botón para registrar la jornada.
+- Ajustes de los widgets con vista previa en vivo. Los importes se pueden ocultar.
+- Horarios en calendario o en lista.
+- Historial con promedios y resumen por obra.

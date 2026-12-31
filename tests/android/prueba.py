@@ -93,6 +93,17 @@ def datos():
                 settings=dict(name='Ana Pérez', job='Albañil', theme='dark', payday=dict(enabled=True, notify=False, first=20, firstMonth='same', second=5, secondMonth='next', hour=9)))
 
 
+def a_los_widgets():
+    """La página de la pantalla principal donde quedaron los widgets."""
+    sh('input keyevent HOME')
+    time.sleep(2)
+    for _ in range(4):
+        if buscar('Registrar jornada'):
+            return
+        sh('input swipe %d %d %d %d 200' % (ANCHO * 9 // 10, ALTO // 2, ANCHO // 10, ALTO // 2))
+        time.sleep(2)
+
+
 def cerrada():
     log = adb('logcat', '-d', '-b', 'crash')
     if PKG in log:
@@ -119,8 +130,16 @@ adb('push', f.name, '/data/data/%s/files/state.json' % PKG)
 sh('chown $(stat -c %%u:%%g /data/data/%s) /data/data/%s/files/state.json; restorecon /data/data/%s/files/state.json' % (PKG, PKG, PKG))
 sh('logcat -c')
 sh('am start -W -n %s/.MainActivity' % PKG)
-time.sleep(8)
+for _ in range(20):
+    if buscar('Hola, Ana'):
+        break
+    time.sleep(2)
+time.sleep(2)
 foto('02-inicio')
+sh('input swipe %d %d %d %d 300' % (ANCHO // 2, ALTO * 7 // 10, ANCHO // 2, ALTO * 3 // 10))
+time.sleep(2)
+foto('02-inicio-abajo')
+sh('input swipe %d %d %d %d 300' % (ANCHO // 2, ALTO * 3 // 10, ANCHO // 2, ALTO * 8 // 10))
 if not buscar('Hola, Ana'):
     fallos.append('Inicio no saluda con el nombre')
 tocar(r'^Horarios$')
@@ -157,8 +176,7 @@ for vuelta in ('abierta', 'cerrada'):
         sh('input keyevent HOME')
         sh('am kill ' + PKG)
         time.sleep(3)
-    sh('input keyevent HOME')
-    time.sleep(2)
+    a_los_widgets()
     if tocar('Registrar jornada'):
         time.sleep(7)
         foto('07-boton-' + vuelta)
@@ -171,9 +189,7 @@ m = dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=1)
 sh('date -u ' + m.strftime('%m%d%H%M%Y.%S'))
 sh('am broadcast -a android.intent.action.TIME_SET -n %s/.WidgetAncho' % PKG)
 time.sleep(3)
-sh('input keyevent HOME')
-sh('input keyevent HOME')
-time.sleep(2)
+a_los_widgets()
 foto('08-otro-dia')
 cerrada()
 print('Android: ' + ('sin hallazgos.' if not fallos else '%d hallazgos\n- ' % len(fallos) + '\n- '.join(fallos)))
