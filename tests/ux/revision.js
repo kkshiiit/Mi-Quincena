@@ -35,9 +35,10 @@ const PASADAS = [
 ];
 
 const VISTAS = [
-  ['resumen', 'go("summary")'], ['horas', 'go("hours")'], ['cobros', 'go("pay")'],
+  ['inicio', 'go("summary")'], ['inicio-medio', 'go("summary");scrollTo(0,520)'], ['horas', 'prefsSet("horas-modo","lista");go("hours")'], ['calendario', 'prefsSet("horas-modo","calendario");calDia="2026-11-24";go("hours")'], ['calendario-dia', 'calDia="2026-11-22";go("hours");scrollTo(0,400)'], ['cobros', 'go("pay")'],
   ['ajustes', 'go("settings")'], ['ajustes-medio', 'go("settings");scrollTo(0,900)'], ['ajustes-abajo', 'go("settings");scrollTo(0,1800)'],
-  ['estadisticas', 'go("stats")'], ['guia', 'go("guide")'],
+  ['historial', 'go("stats")'], ['cobros-abajo', 'go("pay");scrollTo(0,1200)'],
+  ...['mini', 'chico', 'ancho', 'grande'].map((t, i) => ['widget-' + t, 'widgetGuardarPrueba("' + t + '","' + ['papel', 'sello', 'tinta', 'fondo'][i] + '");go("widgets")' + (i > 1 ? ';scrollTo(0,400)' : '')]), ['guia', 'go("guide")'],
   ['dia', 'editRow("2026-11-22")'], ['cobro', 'paymentForm()'], ['ajuste-plata', 'adjustmentForm()'],
   ['tarifas', 'ratesView()'], ['tarifa', 'ruleForm("2026-01-01")'], ['recordatorios', 'remindersForm()'],
   ['copias', 'backupsForm()'], ['compartir', 'shareSheet()'], ['especial', 'specialForm()'],
@@ -94,7 +95,9 @@ const REVISAR = MIN => {
     const quien = t.tagName.toLowerCase() + ' «' + (nombre(t) || '(sin nombre)') + '»';
     // Links en medio de un párrafo: no cuentan para Fitts (WCAG 2.5.8 los exceptúa).
     const enLinea = t.tagName === 'A' && cs.display === 'inline' && t.parentElement && [...t.parentElement.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
-    if (!enLinea && (r.width + 0.5 < MIN || r.height + 0.5 < MIN)) out.push('[Fitts] ' + quien + ' mide ' + Math.round(r.width) + ' x ' + Math.round(r.height) + ', menos de ' + MIN + ' x ' + MIN);
+    // Un calendario son 7 columnas: en un teléfono de 320 px no entran 48 por día. Ahí alcanza con 42 (WCAG pide 24).
+    const ancho = t.dataset.cal && W < 340 ? 42 : MIN;
+    if (!enLinea && (r.width + 0.5 < ancho || r.height + 0.5 < MIN)) out.push('[Fitts] ' + quien + ' mide ' + Math.round(r.width) + ' x ' + Math.round(r.height) + ', menos de ' + MIN + ' x ' + MIN);
     // En una fila que se desliza de costado (carrusel hecho a propósito) puede quedar cortado.
     if ((r.left < -1 || r.right > W + 1) && !enCarrusel(t)) out.push(quien + ' se sale de la pantalla por el costado');
     if (t.matches('button, a, [role=button]') && !nombre(t) && !t.querySelector('img[alt]:not([alt=""])')) out.push('botón sin nombre para TalkBack (' + t.outerHTML.slice(0, 60) + ')');
@@ -203,6 +206,7 @@ const REVISAR = MIN => {
       }
       save();
       prefsSet('pin', 'x$y');
+      window.widgetGuardarPrueba = (size, look) => prefsSet('widget-cfg', JSON.stringify({ size, look, hide: false }));
       $('month').value = '2026-11';
       $('part').value = '2';
       render();

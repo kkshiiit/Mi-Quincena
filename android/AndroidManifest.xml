@@ -12,5 +12,31 @@
         </activity>
         <provider android:authorities="ar.miquincena.files" android:exported="false" android:grantUriPermissions="true" android:name=".ExportProvider"/>
         <service android:exported="false" android:name=".ReminderService" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <receiver android:exported="false" android:label="Mi Quincena 4 × 1" android:name=".WidgetMini">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_mini"/>
+        </receiver>
+        <receiver android:exported="false" android:label="Mi Quincena 2 × 2" android:name=".WidgetChico">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_chico"/>
+        </receiver>
+        <receiver android:exported="false" android:label="Mi Quincena 4 × 2" android:name=".WidgetAncho">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_ancho"/>
+        </receiver>
+        <receiver android:exported="false" android:label="Mi Quincena 4 × 4" android:name=".WidgetGrande">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_grande"/>
+        </receiver>
     </application>
 </manifest>

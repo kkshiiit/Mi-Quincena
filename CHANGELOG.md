@@ -1,5 +1,14 @@
 # Cambios
 
+## 3.15.0
+- **Inicio nuevo, con la quincena de un vistazo:** el saldo con su fecha de cobro, los días de la quincena con los que faltan registrar y las últimas quincenas en un gráfico. Reemplaza a la pestaña _Quincena_.
+- **Widgets para la pantalla principal del teléfono:** cuatro tamaños (4 × 1, 2 × 2, 4 × 2 y 4 × 4), con botón para registrar la jornada sin buscar la app. Pasan solos de día y de quincena.
+- **Widgets a gusto:** en _Ajustes → Pantalla → Widgets_ se elige el estilo, qué mostrar, la opacidad y si se ocultan los importes, con una vista previa que cambia al momento. Con PIN activo, los importes salen ocultos de entrada.
+- **Horarios en calendario:** el mes entero con lo trabajado y lo que falta; al tocar un día se ve su jornada. La lista de siempre está al lado, en _Lista_.
+- **Historial:** promedio por quincena y por hora, y el resumen por obra, en una sola pantalla.
+- **Pagos:** la lista de las últimas quincenas con su saldo, y _Compartir_ junto a las otras acciones.
+- **Botón Atrás:** desde la guía y los widgets vuelve a _Ajustes_.
+
 ## 3.14.1
 - **Sello Shitakoi en toda la app:** el logo de adentro, la bienvenida, el PDF, la imagen para compartir y la pantalla de arranque usan el mismo sello rojo que el ícono. Antes seguía el dibujo anterior con fondo azul.
 - **Una app de Shitakoi 下恋:** ahora figura en la bienvenida y en _Acerca de_.

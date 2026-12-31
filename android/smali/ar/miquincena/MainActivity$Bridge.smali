@@ -1718,13 +1718,57 @@
     return-object v3
 .end method
 
+# Widgets de la pantalla principal: ver nativo/ar/miquincena/QuincenaWidget.java.
+.method public setWidget(Ljava/lang/String;)V
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lar/miquincena/MainActivity$Bridge;->this$0:Lar/miquincena/MainActivity;
+    invoke-static {v0, p1}, Lar/miquincena/QuincenaWidget;->guardar(Landroid/content/Context;Ljava/lang/String;)V
+    return-void
+.end method
+
+.method public pinWidget(Ljava/lang/String;)Ljava/lang/String;
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lar/miquincena/MainActivity$Bridge;->this$0:Lar/miquincena/MainActivity;
+    invoke-static {v0, p1}, Lar/miquincena/QuincenaWidget;->agregar(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+.end method
+
+.method public widgetInfo()Ljava/lang/String;
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lar/miquincena/MainActivity$Bridge;->this$0:Lar/miquincena/MainActivity;
+    invoke-static {v0}, Lar/miquincena/QuincenaWidget;->info(Landroid/content/Context;)Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+.end method
+
+.method public launchAction()Ljava/lang/String;
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lar/miquincena/MainActivity$Bridge;->this$0:Lar/miquincena/MainActivity;
+    invoke-static {v0}, Lar/miquincena/QuincenaWidget;->accion(Landroid/app/Activity;)Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+.end method
+
 # Preferencias pequeñas que la interfaz puede leer y escribir. Cualquier otra clave se ignora.
 # tests/bridge.test.js verifica que toda clave usada en app/ esté en esta lista.
 .method static allowed(Ljava/lang/String;)Z
     .locals 1
 
     if-eqz p0, :no
-    const-string v0, "draft-row|welcome-v2|theme-cache|share-opts|last-backup|payday-sent|secure|pin|pin-fails|pin-lock|pin-until|bio|lock-after|away|paleta-shitakoi"
+    const-string v0, "draft-row|welcome-v2|theme-cache|share-opts|last-backup|payday-sent|secure|pin|pin-fails|pin-lock|pin-until|bio|lock-after|away|paleta-shitakoi|widget-cfg|horas-modo"
     invoke-virtual {p0, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
     move-result v0
     return v0

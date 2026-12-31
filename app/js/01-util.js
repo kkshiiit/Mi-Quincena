@@ -1,7 +1,7 @@
 // Utilidades: formato, íconos, fechas, colores de acento, carga diferida de librerías y descargas.
 'use strict';
 
-const APP_VERSION = '3.14.1';
+const APP_VERSION = '3.15.0';
 
 const $ = id => document.getElementById(id),
   esc = s =>
@@ -49,7 +49,7 @@ const LETRA_LIENZO = (() => {
 
 // Un importe nunca se parte en dos renglones: si no entra, se achica hasta entrar.
 const IMPORTES =
-  '.amount,.breakdown strong,.rate-hero>strong,.rate-facts b,.rate-top strong,.metric b,.hero-stats b,.preview strong,.letra-g .line>strong:last-child';
+  '.amount,.barras b,.cobrado,.breakdown strong,.rate-hero>strong,.rate-facts b,.rate-top strong,.metric b,.hero-stats b,.preview strong,.letra-g .line>strong:last-child';
 
 function ajustarImportes() {
   for (const el of document.querySelectorAll(IMPORTES)) {
@@ -87,7 +87,8 @@ const paths = {
   left: 'M15 5l-7 7 7 7',
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21a8 8 0 0 1 16 0',
   adjust: 'M4 7h10 M18 7h2 M4 17h4 M12 17h8 M16 5v4 M10 15v4',
-  summary: 'M3 5h18v14H3z M3 10h18 M8 14h3',
+  summary: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
+  widget: 'M4 4h7v7H4z M13 4h7v7h-7z M4 13h16v7H4z',
   hours: 'M12 8v4l3 2 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
   pay: 'M5 3h14v18l-3-2-4 2-4-2-3 2z M9 8h6 M9 12h6',
   settings: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1z',

@@ -14,7 +14,7 @@ const fail = m => { console.error('✗ ' + m); process.exitCode = 1; };
     await p.goto(URL);
     await p.evaluate(() => { state.rules = [{ from: '2026-01-01', mode: 'day', rate: 50000, extra: 0, extraCalc: 'percent', extraPct: 50, hours: 8, calculationVersion: 2 }]; save(); });
     const overflow = tag => p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth).then(o => o && fail(width + 'px desborde en ' + tag));
-    for (const t of ['summary', 'hours', 'pay', 'settings', 'stats', 'guide']) { await p.evaluate(t => go(t), t); await overflow(t); }
+    for (const t of ['summary', 'hours', 'pay', 'settings', 'stats', 'guide', 'widgets']) { await p.evaluate(t => go(t), t); await overflow(t); }
     for (const f of ['editRow(today())', 'paymentForm()', 'adjustmentForm()', 'ratesView()', 'ruleForm()', 'remindersForm()', 'backupsForm()', 'profileForm()', 'specialForm()', 'paydayForm()', 'shareSheet()', 'aboutForm()']) {
       await p.evaluate(f => { if ($('dialog').open) $('dialog').close(); eval(f); }, f);
       const ov = await p.evaluate(() => { const d = $('dialog'); if (d.scrollWidth <= d.clientWidth + 1) return ''; const r = d.getBoundingClientRect().right; const el = [...d.querySelectorAll('*')].find(e => e.getBoundingClientRect().right > r + 1); return el ? el.tagName + '.' + el.className + ' «' + el.textContent.trim().slice(0, 30) + '»' : '?'; });

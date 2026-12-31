@@ -1,4 +1,4 @@
-// Pantallas principales (Quincena, Horarios, Pagos, Ajustes, Por obra) y el enlace de eventos.
+// Pantallas principales (Horarios, Pagos, Ajustes, Historial) y el enlace de eventos. Inicio está en 03-inicio.js.
 'use strict';
 
 // "Presente" es lo normal: como en un resumen bancario, solo se marca lo que se sale de lo común.
@@ -86,12 +86,13 @@ function render() {
     b.setAttribute('aria-current', on ? 'page' : 'false');
   });
   $('title').textContent = {
-    summary: 'Resumen de quincena',
+    summary: 'Inicio',
     hours: 'Horarios',
     pay: 'Pagos',
     settings: 'Ajustes',
     guide: 'Guía de uso',
-    stats: 'Por obra',
+    stats: 'Historial',
+    widgets: 'Widgets',
   }[tabName];
   const d = new Date(month() + '-02T12:00:00'),
     cur = today();
@@ -105,13 +106,40 @@ function render() {
       : part() === '2'
         ? '\u00a0· 16\u00a0al\u00a0' + Core.dates(month()).length
         : '');
+  // En el calendario el período es el mes entero.
+  const cal = enCalendario();
+  $('partSeg').hidden = cal;
+  if (cal) {
+    const m = summaryMes();
+    $('periodTitle').textContent = d
+      .toLocaleDateString('es-AR', { month: 'long', year: 'numeric' })
+      .replace(/^./, x => x.toUpperCase());
+    $('periodSub').textContent =
+      m.days +
+      (m.days === 1 ? ' jornada' : ' jornadas') +
+      ' · ' +
+      horasCortas(m.hours) +
+      (m.extra ? ' · ' + horasCortas(m.extra) + ' extra' : '');
+  }
   document.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-pressed', b.dataset.part === part()));
-  $('today').hidden = month() === cur.slice(0, 7) && part() === (+cur.slice(8) <= 15 ? '1' : '2');
-  $('periodBar').hidden = ['settings', 'guide', 'stats'].includes(tabName);
+  // En Inicio, la barra de arriba saluda y dice qué día es; en las demás, el nombre de la app.
+  const nombre = (state.settings.name || '').trim().split(/\s+/)[0];
+  document.body.classList.toggle('en-inicio', tabName === 'summary');
+  $('brandTitle').textContent = tabName === 'summary' && nombre ? 'Hola, ' + nombre : 'Mi Quincena';
+  $('brandSub').hidden = tabName !== 'summary';
+  const fecha = new Date(cur + 'T12:00:00').toLocaleDateString('es-AR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  });
+  $('brandSub').textContent = fecha[0].toUpperCase() + fecha.slice(1).replace(',', '');
+  $('today').hidden = month() === cur.slice(0, 7) && (cal || part() === (+cur.slice(8) <= 15 ? '1' : '2'));
+  $('periodBar').hidden = !['hours', 'pay'].includes(tabName);
+  if ($('periodBar').hidden) $('today').hidden = true;
   $('content').innerHTML =
-    (['guide', 'stats'].includes(tabName) ? '' : warn(s)) +
+    (['hours', 'pay', 'settings'].includes(tabName) ? warn(s) : '') +
     (tabName === 'summary'
-      ? summaryView(s)
+      ? inicioView()
       : tabName === 'hours'
         ? hoursView()
         : tabName === 'pay'
@@ -120,9 +148,15 @@ function render() {
             ? guideView()
             : tabName === 'stats'
               ? statsView()
-              : settingsView());
+              : tabName === 'widgets'
+                ? widgetsView()
+                : settingsView());
   bind();
+  widgetsBind();
+  enviarWidget();
 }
+
+const summaryMes = () => Core.summarize(state, month(), 'all');
 
 function shift(n) {
   let m = month(),
@@ -132,7 +166,7 @@ function shift(n) {
       const x = new Date(yy, mm - 1, 1);
       return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0');
     };
-  if (p === 'all') m = mk(y, mo + n);
+  if (p === 'all' || enCalendario()) m = mk(y, mo + n);
   else {
     const k = (p === '1' ? 0 : 1) + n;
     m = mk(y, mo + Math.floor(k / 2));
@@ -141,105 +175,6 @@ function shift(n) {
   $('month').value = m;
   $('part').value = p;
   render();
-}
-
-function carryView() {
-  if (!state.rules.length) return '';
-  const c = Core.carryOver(state, part() === 'all' ? month() + ':1' : currentKey()),
-    due = paydayDue();
-  // Si el aviso de cobro atrasado ya muestra esa misma deuda, no se repite.
-  if (due && c.periods === 1 && Math.abs(c.total - due.b) < 0.01) return '';
-  if (due && c.periods > 1) {
-    c.total = Core.round(c.total - due.b);
-    c.periods--;
-  }
-  return c.periods
-    ? '<button class="carry" data-action="carry">' +
-        icon('pay') +
-        '<span><strong>' +
-        money(c.total) +
-        (due ? ' pendiente de otras quincenas' : ' pendiente de antes') +
-        '</strong><small>' +
-        c.periods +
-        (c.periods > 1 ? ' quincenas anteriores con saldo sin cobrar' : ' quincena anterior con saldo sin cobrar') +
-        '</small></span>' +
-        icon('arrow') +
-        '</button>'
-    : '';
-}
-
-function chartView() {
-  if (!state.rules.length) return '';
-  const h = Core.history(state, currentKey(), 6),
-    max = Math.max(1, ...h.map(x => Math.max(x.total, x.paid))),
-    W = 320,
-    H = 140,
-    bw = W / h.length,
-    y = v => H - (v / max) * H;
-  const label = k =>
-    new Date(k.slice(0, 7) + '-02T12:00:00').toLocaleDateString('es-AR', { month: 'short' }).replace('.', '') +
-    ' ' +
-    k.slice(8) +
-    'ª';
-  const bars = h
-    .map((x, i) => {
-      const x0 = i * bw + bw * 0.18,
-        w = bw * 0.3;
-      return (
-        '<rect class="b-gen" x="' +
-        x0.toFixed(1) +
-        '" y="' +
-        y(x.total).toFixed(1) +
-        '" width="' +
-        w.toFixed(1) +
-        '" height="' +
-        (H - y(x.total)).toFixed(1) +
-        '" rx="4"><title>' +
-        label(x.key) +
-        ': generado ' +
-        money(x.total) +
-        '</title></rect><rect class="b-paid" x="' +
-        (x0 + w + 2).toFixed(1) +
-        '" y="' +
-        y(x.paid).toFixed(1) +
-        '" width="' +
-        w.toFixed(1) +
-        '" height="' +
-        (H - y(x.paid)).toFixed(1) +
-        '" rx="4"><title>' +
-        label(x.key) +
-        ': cobrado ' +
-        money(x.paid) +
-        '</title></rect><text x="' +
-        (i * bw + bw / 2).toFixed(1) +
-        '" y="' +
-        (H + 16) +
-        '" text-anchor="middle">' +
-        label(x.key) +
-        '</text>'
-      );
-    })
-    .join('');
-  // Una quincena sin tarifa o sin días tiene importe 0: no cuenta para los promedios.
-  const paidFor = h.filter(x => x.total > 0),
-    sumHours = h.reduce((n, x) => n + x.hours, 0),
-    avgHours = paidFor.reduce((n, x) => n + x.hours, 0),
-    sumTotal = paidFor.reduce((n, x) => n + x.total, 0);
-  return (
-    '<section class="panel chart-panel"><h2>Últimas 6 quincenas</h2><div class="legend"><span class="k-gen">Generado</span><span class="k-paid">Cobrado</span></div><svg class="chart" viewBox="0 0 ' +
-    W +
-    ' ' +
-    (H + 22) +
-    '" role="img" aria-label="Generado y cobrado de las últimas 6 quincenas">' +
-    bars +
-    '</svg><div class="line"><span>Promedio por quincena</span><strong>' +
-    (paidFor.length ? money(Core.round(sumTotal / paidFor.length)) : '—') +
-    '</strong></div><div class="line"><span>Horas en 6 quincenas</span><strong>' +
-    compactHours(sumHours) +
-    '</strong></div><div class="line"><span>Valor promedio de la hora</span><strong>' +
-    (avgHours ? money(Core.round(sumTotal / avgHours)) : '—') +
-    '</strong></div></section>'
-  );
 }
 
 // Quincena con cobro vencido y saldo pendiente (la más reciente), o null.
@@ -262,119 +197,94 @@ function paydayDue() {
       .pop() || null
   );
 }
-function paydayBanner() {
-  const pd = state.settings.payday;
-  if (!pd || !pd.enabled) return '';
-  const t = today(),
-    from = new Date();
-  from.setDate(from.getDate() - 45);
-  const f = [
-      from.getFullYear(),
-      String(from.getMonth() + 1).padStart(2, '0'),
-      String(from.getDate()).padStart(2, '0'),
-    ].join('-'),
-    due = Core.paydays(pd, f, 6)
-      .filter(x => x.date <= t)
-      .map(x => ({ ...x, b: Core.summarize(state, x.key.slice(0, 7), x.key.slice(8)).balance }))
-      .filter(x => x.b > 0.004)
-      .pop();
-  if (!due) {
-    const nx = Core.paydays(pd, t, 1)[0];
-    return nx
-      ? '<div class="note-line">' +
-          icon('bell') +
-          ' Próximo cobro: ' +
-          (nx.date === t ? 'hoy' : dateLabel(nx.date).slice(0, 5)) +
-          ' · ' +
-          qLong(nx.key) +
-          '</div>'
-      : '';
-  }
-  return (
-    '<button class="carry pay-due" data-paydue="' +
-    due.key +
-    '">' +
-    icon('pay') +
-    '<span><strong>' +
-    (due.date === t ? 'Hoy es día de cobro' : 'Cobro atrasado desde el ' + dateLabel(due.date).slice(0, 5)) +
-    '</strong><small>' +
-    esc(qLong(due.key)) +
-    ' · saldo ' +
-    money(due.b) +
-    '. Registrar el cobro.</small></span>' +
-    icon('arrow') +
-    '</button>'
-  );
-}
+let hoursFilter = 'all',
+  calDia = '';
 
-function missingBanner() {
-  if (!state.settings.checks) return '';
-  const ms = Core.missingDays(state, month(), part(), today());
-  return ms.length
-    ? '<button class="carry miss" data-go-missing>' +
-        icon('hours') +
-        '<span><strong>' +
-        ms.length +
-        (ms.length === 1 ? ' día pasado sin registrar' : ' días pasados sin registrar') +
-        '</strong><small>' +
-        ms
-          .slice(0, 6)
-          .map(d => dayName(d).replace('.', '') + ' ' + d.slice(8))
-          .join(', ') +
-        (ms.length > 6 ? '…' : '') +
-        '. Completar.</small></span>' +
-        icon('arrow') +
-        '</button>'
-    : '';
-}
+// Horarios se ve como calendario del mes o como la lista de la quincena. Queda como se dejó la última vez.
+const enCalendario = () => tabName === 'hours' && prefsGet('horas-modo') !== 'lista';
 
-function summaryView(s) {
-  const rows = selectedRows()
-      .filter(r => r.status)
-      .reverse()
-      .slice(0, 4),
-    pct = s.total > 0 ? Math.min(100, Math.round((s.paid / s.total) * 100)) : 0;
+function calendarioView() {
+  const hoy = today(),
+    ds = Core.dates(month()),
+    por = new Map(state.rows.map(r => [r.date, r])),
+    faltan = new Set(state.settings.checks ? Core.missingDays(state, month(), 'all', hoy) : []),
+    conDatos = ds.filter(d => por.get(d)?.status);
+  if (!ds.includes(calDia)) calDia = ds.includes(hoy) ? hoy : conDatos[conDatos.length - 1] || ds[0];
+  const r = por.get(calDia) || blank(calDia),
+    c = Core.calc(r, state.rules),
+    feriado = Core.holidayOf(state.settings, calDia),
+    tipo = d => (por.get(d)?.status === 'Presente' ? 't' : por.get(d)?.status ? 'o' : faltan.has(d) ? 'f' : 'l'),
+    dice = d => {
+      const x = por.get(d);
+      return x?.status === 'Presente'
+        ? 'trabajado' + (x.place ? ', ' + x.place : '')
+        : x?.status || (faltan.has(d) ? 'sin registrar' : 'sin datos');
+    },
+    fecha = new Date(calDia + 'T12:00:00')
+      .toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric' })
+      .replace(',', ''),
+    corrido = (new Date(ds[0] + 'T12:00:00').getDay() + 6) % 7;
   return (
-    paydayBanner() +
-    missingBanner() +
-    carryView() +
-    '<div class="dashboard"><div><section class="hero"><div class="hero-label">' +
-    (s.balance < 0 ? 'Saldo a favor del empleador' : 'Saldo pendiente') +
-    '</div><div class="amount">' +
-    (state.rules.length ? money(Math.abs(s.balance)) : 'Sin tarifa') +
-    '</div><div class="progress" role="progressbar" aria-label="Parte cobrada de lo generado" aria-valuenow="' +
-    pct +
-    '" aria-valuemin="0" aria-valuemax="100"><i style="width:' +
-    pct +
-    '%"></i></div><div class="breakdown"><div><small>Generado</small><strong>' +
-    money(s.total) +
-    '</strong></div><div><small>Cobrado · ' +
-    pct +
-    '%</small><strong>' +
-    money(s.paid) +
-    '</strong></div></div><div class="hero-stats"><div><small>Jornadas</small><b>' +
-    s.days +
-    '</b></div><div><small>Horas</small><b>' +
-    compactHours(s.hours) +
-    '</b></div><div><small>Extras</small><b>' +
-    compactHours(s.extra) +
-    '</b></div></div><button type="button" class="share-btn" data-action="share">' +
-    icon('share') +
-    ' Compartir quincena</button></section></div><section class="panel recent"><div class="panel-head"><h2>Últimos registros</h2>' +
-    (rows.length ? '<button class="link" data-go="hours">Ver todos ' + icon('arrow') + '</button>' : '') +
+    '<section class="panel cal"><div class="cal-dias">' +
+    ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(x => '<small aria-hidden="true">' + x + '</small>').join('') +
+    '<i style="grid-column:span ' +
+    (corrido || 7) +
+    '"' +
+    (corrido ? '' : ' hidden') +
+    '></i>' +
+    ds
+      .map(
+        d =>
+          '<button type="button" class="c-' +
+          tipo(d) +
+          '" data-cal="' +
+          d +
+          '" aria-pressed="' +
+          (d === calDia) +
+          '"' +
+          (d === hoy ? ' aria-current="date"' : '') +
+          ' aria-label="' +
+          +d.slice(8) +
+          ' de ' +
+          mesDe(d, true) +
+          ', ' +
+          esc(dice(d)) +
+          '"><span>' +
+          +d.slice(8) +
+          '</span></button>',
+      )
+      .join('') +
+    '</div><div class="cal-pie"><span><i class="c-t"></i>Trabajado</span><span><i class="c-f"></i>Sin registrar</span><span><i></i>Franco, feriado o sin datos</span></div></section>' +
+    '<section class="panel dia-sel" aria-live="polite"><div class="panel-head"><h2>' +
+    fecha[0].toUpperCase() +
+    fecha.slice(1) +
+    '</h2>' +
+    ((r.status === 'Presente' || r.paid) && c.configured ? '<strong>' + money(c.total) + '</strong>' : '') +
     '</div>' +
-    (rows.length
-      ? rowCards(rows)
-      : '<div class="empty">' +
-        icon('hours') +
-        '<p>Todavía no hay jornadas en este período.</p><small>Use el botón + para registrar una jornada.</small></div>') +
-    '</section></div>' +
-    statsCard() +
-    chartView()
+    (r.status === 'Presente'
+      ? '<p><b>' + esc(r.place || 'Jornada') + '</b></p>'
+      : '<p><b>' + esc(r.status || (faltan.has(calDia) ? 'Sin registrar' : 'Sin datos')) + '</b></p>') +
+    (r.start
+      ? '<p class="muted">' +
+        esc(r.start) +
+        ' a ' +
+        esc(r.end) +
+        ' · ' +
+        compactHours(c.hours) +
+        (c.extra ? ' · ' + compactHours(c.extra) + ' extra' : '') +
+        '</p>'
+      : '') +
+    (feriado ? '<p class="muted">Feriado: ' + esc(feriado.name) + '</p>' : '') +
+    (r.note ? '<p class="muted">' + esc(r.note) + '</p>' : '') +
+    '<button type="button" class="wide' +
+    (r.status ? '' : ' primary') +
+    '" data-edit="' +
+    calDia +
+    '">' +
+    (r.status ? 'Editar jornada' : 'Registrar este día') +
+    '</button></section>'
   );
 }
-
-let hoursFilter = 'all';
 
 function dayList() {
   const rs = selectedRows().filter(r => hoursFilter === 'all' || r.status === hoursFilter);
@@ -382,8 +292,35 @@ function dayList() {
 }
 
 function hoursView() {
+  const modo =
+    '<div class="modo" role="group" aria-label="Cómo ver los horarios">' +
+    [
+      ['calendario', 'Calendario'],
+      ['lista', 'Lista'],
+    ]
+      .map(
+        ([v, t]) =>
+          '<button type="button" data-modo="' +
+          v +
+          '" aria-pressed="' +
+          (enCalendario() === (v === 'calendario')) +
+          '">' +
+          t +
+          '</button>',
+      )
+      .join('') +
+    '</div>';
+  if (enCalendario())
+    return (
+      modo +
+      calendarioView() +
+      '<button type="button" class="wide" data-action="batch">' +
+      icon('copy') +
+      ' Cargar varios días</button>'
+    );
   const chips = [['all', 'Todos'], ...Core.statuses.map(v => [v, v || 'Sin registrar'])];
   return (
+    modo +
     '<div class="chips" role="group" aria-label="Filtrar por asistencia">' +
     chips
       .map(
@@ -501,6 +438,7 @@ function payView(s) {
     qa('payment', 'plus', 'Registrar cobro', 'primary') +
     (s.balance > 0.004 ? qa('payAll', 'check', 'Cobrar saldo') : '') +
     qa('adjustment', 'adjust', 'Ajuste') +
+    qa('share', 'share', 'Compartir') +
     (part() !== 'all' ? qa('closePeriod', 'lock', locked ? 'Reabrir' : 'Cerrar') : '') +
     '</div>' +
     '<section class="panel liq"><h2>Liquidación</h2>' +
@@ -557,7 +495,9 @@ function payView(s) {
       : '<div class="empty">' +
         icon('pay') +
         '<p>Sin cobros ni ajustes en este período.</p><small>Para cargar un pago, use “Registrar cobro”.</small></div>') +
-    '</section><details><summary>Ver cálculo por jornada</summary>' +
+    '</section>' +
+    listaQuincenas() +
+    '<details><summary>Ver cálculo por jornada</summary>' +
     table(true) +
     '<small>La base mensual y los ajustes están en la liquidación, no en cada fila.</small></details>'
   );
@@ -717,7 +657,9 @@ function settingsView() {
           prefsGet('secure') === '1',
         ),
     ) +
-    '<section class="panel group look"><h2>Pantalla</h2><div class="seg-row" role="group" aria-label="Tema">' +
+    '<section class="panel group look"><h2>Pantalla</h2>' +
+    item('widget', 'Widgets', '4 tamaños para la pantalla principal del teléfono', 'widgets') +
+    '<div class="sub-label">Tema</div><div class="seg-row" role="group" aria-label="Tema">' +
     [
       ['system', 'Auto'],
       ['light', 'Claro'],
@@ -755,11 +697,11 @@ function settingsView() {
     '</div>' +
     feat(
       'placeStats',
-      'Resumen por obra en Quincena',
+      'Resumen por obra en Inicio',
       'Días, horas y extras en cada obra',
       st.placeStats,
       'stats',
-      'Ver por obra',
+      'Ver historial',
     ) +
     pref('reduceTransparency', 'Reducir transparencia', 'Fondos sólidos y más contraste') +
     pref('reduceMotion', 'Sin animaciones', 'Quita las pocas transiciones que quedan') +
@@ -829,9 +771,34 @@ function bind(root = document) {
       $('guideNone').hidden = any;
     };
   on('[data-paydue]', b => paymentForm(null, null, b.dataset.paydue));
-  on('[data-go-missing]', () => {
+  on('[data-ir]', b => {
+    hoursFilter = 'all';
+    irA(b.dataset.ir, 'hours');
+  });
+  on('[data-cal]', b => {
+    const y = scrollY;
+    calDia = b.dataset.cal;
+    render();
+    scrollTo(0, y);
+    document.querySelector('[data-cal="' + calDia + '"]')?.focus({ preventScroll: true });
+  });
+  on('[data-modo]', b => {
+    prefsSet('horas-modo', b.dataset.modo);
+    hoursFilter = 'all';
+    render();
+    document.querySelector('[data-modo="' + b.dataset.modo + '"]')?.focus({ preventScroll: true });
+  });
+  on('[data-ir-faltan]', b => {
+    const k = b.dataset.irFaltan;
+    calDia = Core.missingDays(state, k.slice(0, 7), k.slice(8), today())[0] || '';
     hoursFilter = '';
-    go('hours');
+    irA(b.dataset.irFaltan, 'hours');
+  });
+  on('[data-ver-quincena]', b => irA(b.dataset.verQuincena, 'pay'));
+  on('[data-compartir]', b => {
+    $('month').value = b.dataset.compartir.slice(0, 7);
+    $('part').value = b.dataset.compartir.slice(8);
+    shareSheet();
   });
   on('[data-stats-range]', b => {
     statsRange = b.dataset.statsRange;
@@ -881,7 +848,9 @@ function statsView() {
   return (
     '<button class="link back" data-go="summary">' +
     icon('left') +
-    ' Quincena</button><p class="lead">Misma empresa, distintas obras: días, horas y horas extra registrados en cada obra.</p><div class="chips toc">' +
+    ' Inicio</button>' +
+    historialView() +
+    '<h2 class="seccion">Por obra</h2><div class="chips toc" role="group" aria-label="Período">' +
     [
       ['q', 'Quincena'],
       ['month', 'Mes'],
@@ -936,7 +905,7 @@ function statsView() {
           )
           .join('') +
         '</div>' +
-        '<section class="panel"><h2>Por obra</h2>' +
+        '<section class="panel">' +
         list
           .map(
             e =>
@@ -968,9 +937,9 @@ function statsView() {
   );
 }
 
-function statsCard() {
+function statsCard(k) {
   if (!state.settings.placeStats) return '';
-  const ds = Core.dates(month(), part()),
+  const ds = Core.dates(k.slice(0, 7), k.slice(8)),
     { list } = Core.placeStats(state, ds[0], ds[ds.length - 1]);
   if (!list.length) return '';
   return (

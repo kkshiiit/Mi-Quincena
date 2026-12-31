@@ -231,6 +231,7 @@ function unlock() {
   setInert(false);
   const d = $('lock');
   if (d) d.remove();
+  atajo();
 }
 
 function lockScreen() {

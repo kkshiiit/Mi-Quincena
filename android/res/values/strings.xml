@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_mini">Saldo y botón para registrar</string>
+    <string name="widget_chico">Saldo, horas y próximo cobro</string>
+    <string name="widget_ancho">Saldo, horas y días de la quincena</string>
+    <string name="widget_grande">Toda la quincena, día por día</string>
+</resources>

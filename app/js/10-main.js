@@ -9,6 +9,7 @@ async function action(a) {
   if (a === 'adjustment') adjustmentForm();
   if (a === 'batch') batchForm();
   if (a === 'appearance') go('settings');
+  if (a === 'widgets') go('widgets');
   if (a === 'profile') profileForm();
   if (a === 'specialCfg') specialForm();
   if (a === 'paydayCfg') paydayForm();
@@ -139,6 +140,7 @@ $('month').onchange = render;
 $('today').onclick = () => {
   $('month').value = today().slice(0, 7);
   $('part').value = +today().slice(8) <= 15 ? '1' : '2';
+  calDia = today();
   render();
 };
 
@@ -148,7 +150,7 @@ document.addEventListener('keydown', e => {
 
 window.onhashchange = () => {
   const t = location.hash.slice(1);
-  if (['summary', 'hours', 'pay', 'settings', 'guide', 'stats'].includes(t) && t !== tabName) {
+  if (['summary', 'hours', 'pay', 'settings', 'guide', 'stats', 'widgets'].includes(t) && t !== tabName) {
     tabName = t;
     render();
   }
@@ -161,11 +163,36 @@ $('dialog').addEventListener('close', () => {
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', appearance);
 
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && window.Android?.cloudSync) Android.cloudSync();
+  if (document.hidden) return;
+  if (window.Android?.cloudSync) Android.cloudSync();
+  // Si cambió el día con la app abierta, Inicio y los widgets pasan al día nuevo.
+  if (tabName === 'summary' && !$('dialog').open && !locked) render();
 });
+
+// Botón Atrás de Android: cierra lo que esté abierto o vuelve a la pantalla anterior. false = salir de la app.
+function atras() {
+  const a = $('ask'),
+    d = $('dialog');
+  if (a && a.open) a.dispatchEvent(new Event('cancel'));
+  else if (!$('search').hidden) closeSearch();
+  else if (d.open) d.close();
+  else if (tabName === 'summary') return false;
+  else go(['widgets', 'guide'].includes(tabName) ? 'settings' : 'summary');
+  return true;
+}
+
+// El botón «Registrar» de un widget abre la app directo en la jornada de hoy (después del PIN, si hay).
+function atajo() {
+  if (locked || !window.Android || !Android.launchAction) return;
+  if (Android.launchAction() !== 'new' || loadError) return;
+  if ($('dialog').open) $('dialog').close();
+  editRow(today());
+}
 
 render();
 
 syncNative();
 
 if (shouldLock(true)) lockScreen();
+
+atajo();
