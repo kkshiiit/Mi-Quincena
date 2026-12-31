@@ -1,5 +1,11 @@
 # Cambios
 
+## 3.14.1
+- **Sello Shitakoi en toda la app:** el logo de adentro, la bienvenida, el PDF, la imagen para compartir y la pantalla de arranque usan el mismo sello rojo que el ícono. Antes seguía el dibujo anterior con fondo azul.
+- **Una app de Shitakoi 下恋:** ahora figura en la bienvenida y en _Acerca de_.
+- **Restaurar copia, completo:** nueva opción _Pago especial y avisos_. Antes esos ajustes estaban en la copia pero no se restauraban.
+- **Promedios corregidos:** _Promedio por quincena_ y _Valor promedio de la hora_ ya no cuentan como $ 0 las quincenas sin tarifa cargada.
+
 ## 3.14.0
 - **Firma propia (hay que desinstalar una sola vez):** desde esta versión la app se firma con la clave propia de Mi Quincena y no con la de prueba. Android pide desinstalar la versión anterior, y eso borra los datos. Antes de instalar, exporte una copia en _Ajustes → Datos → Copias de seguridad → Exportar copia completa_; después de instalar, cárguela con _Restaurar archivo_ en esa misma pantalla. Las próximas versiones se instalan encima.
 - **Colores de la familia Shitakoi:** papel, tinta y sello rojo, en claro y oscuro, también en el PDF, la imagen para compartir y la barra de Android. El turquesa sigue disponible en _Color de acento_.

@@ -1,0 +1,3 @@
+- El sello rojo de Shitakoi ahora está en toda la app, el PDF, la imagen y la pantalla de arranque.
+- Al restaurar una copia se puede recuperar también el pago especial, el día de cobro y los avisos.
+- El promedio por quincena y el valor de la hora ya no cuentan las quincenas sin tarifa.

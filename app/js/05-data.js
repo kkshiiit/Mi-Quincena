@@ -116,6 +116,7 @@ function restorePreview(candidate, meta) {
       opt('rules', 'Tarifas', 'Vigencias y aumentos', 1) +
       opt('money', 'Cobros, ajustes y cierres', 'Cobros y descuentos', 1) +
       '<h3>Preferencias</h3><p class="muted">Apagadas: se mantienen las de este teléfono.</p>' +
+      opt('features', 'Pago especial y avisos', 'Pago especial, feriados, día de cobro y revisión', 0) +
       opt('profile', 'Perfil', esc([cs.name, cs.job, cs.employer].filter(Boolean).join(' · ') || 'Sin nombre'), 0) +
       opt(
         'appearance',
@@ -130,7 +131,7 @@ function restorePreview(candidate, meta) {
     read = () => {
       const d = new FormData(f),
         parts = {};
-      for (const k of ['rows', 'rules', 'money', 'profile', 'appearance', 'reminders']) parts[k] = d.has(k);
+      for (const k of ['rows', 'rules', 'money', 'features', 'profile', 'appearance', 'reminders']) parts[k] = d.has(k);
       return { mode: d.get('mode'), parts };
     };
   function pv() {
@@ -156,11 +157,21 @@ function restorePreview(candidate, meta) {
             ? 'Cobros y ajustes: los de la copia (' + st.money[0] + ')'
             : st.money[0] + ' cobros/ajustes nuevos',
         );
-      const pf = ['profile', 'appearance', 'reminders'].filter(k => o.parts[k]);
+      const pf = ['features', 'profile', 'appearance', 'reminders'].filter(k => o.parts[k]);
       L.push(
         pf.length
           ? 'Se restauran: ' +
-              pf.map(k => ({ profile: 'perfil', appearance: 'apariencia', reminders: 'recordatorios' })[k]).join(', ')
+              pf
+                .map(
+                  k =>
+                    ({
+                      features: 'pago especial y avisos',
+                      profile: 'perfil',
+                      appearance: 'apariencia',
+                      reminders: 'recordatorios',
+                    })[k],
+                )
+                .join(', ')
           : 'El tema, el perfil y los recordatorios no cambian',
       );
       $('restorePv').innerHTML = L.map(esc).join('<br>');

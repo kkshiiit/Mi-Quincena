@@ -106,7 +106,7 @@ header button{min-height:44px;box-shadow:none;background:transparent;border-colo
 header #today{min-height:48px;padding:6px 14px;background:var(--tint);color:var(--accent);font-size:14px;font-weight:700}
 .brand{color:var(--ink);text-decoration:none;display:flex;gap:10px;align-items:center;margin-right:auto;padding-left:6px}
 .brand strong{font-size:17px;letter-spacing:-.02em}
-.logo{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;overflow:hidden;background:#152e4d;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 10px -6px rgba(0,0,0,.3)}
+.logo{width:36px;height:36px;display:grid;place-items:center;}
 .logo img{width:100%;height:100%;display:block}
 
 /* Contenido */
@@ -367,13 +367,12 @@ dialog::backdrop{background:var(--backdrop);-webkit-backdrop-filter:blur(6px);ba
 
 /* 8 · PANTALLAS =========================================================== */
 /* Bienvenida */
-.welcome{display:grid;gap:12px;justify-items:center;text-align:center;padding:26px 20px;margin:0 0 16px;border-radius:var(--radius);background:linear-gradient(160deg,#152e4d,#0f2440);color:#fff;border:1px solid var(--line)}
-.welcome img{width:96px;height:96px;border-radius:26px;box-shadow:0 10px 24px -10px #000}
+.welcome{display:grid;gap:12px;justify-items:center;text-align:center;padding:26px 20px;margin:0 0 16px;border-radius:var(--radius);background:var(--hero-bg);color:var(--ink);box-shadow:var(--spec),var(--drop);border:1px solid var(--line)}
+.welcome img{width:96px;height:96px}
 .welcome h2{margin:0;font-size:24px}
-.welcome p{margin:0;color:#d6e1ee}
-.welcome small{color:#b8c6d6}
+.welcome p{margin:0;color:var(--muted)}
+.welcome small{color:var(--muted)}
 .welcome button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
-.welcome button:not(.primary){background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)}
 
 /* Registrar día */
 #dayName{font-weight:650;color:var(--accent);min-height:1em}

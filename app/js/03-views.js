@@ -24,7 +24,7 @@ function warn(s) {
       icon('pay') +
       ' 1. Cargar tarifa</button><button data-action="new">' +
       icon('plus') +
-      ' 2. Registrar la primera jornada</button><small>Los datos se guardan solo en este teléfono.</small></section>'
+      ' 2. Registrar la primera jornada</button><small>Los datos se guardan solo en este teléfono.<br>Una app de Shitakoi 下恋</small></section>'
     );
   if (!state.rules.length)
     return '<div class="warn">Falta cargar la tarifa para calcular los importes.<br><button data-action="rule">Cargar tarifa</button></div>';
@@ -216,8 +216,11 @@ function chartView() {
       );
     })
     .join('');
-  const sumHours = h.reduce((n, x) => n + x.hours, 0),
-    sumTotal = h.reduce((n, x) => n + x.total, 0);
+  // Una quincena sin tarifa o sin días tiene importe 0: no cuenta para los promedios.
+  const paidFor = h.filter(x => x.total > 0),
+    sumHours = h.reduce((n, x) => n + x.hours, 0),
+    avgHours = paidFor.reduce((n, x) => n + x.hours, 0),
+    sumTotal = paidFor.reduce((n, x) => n + x.total, 0);
   return (
     '<section class="panel chart-panel"><h2>Últimas 6 quincenas</h2><div class="legend"><span class="k-gen">Generado</span><span class="k-paid">Cobrado</span></div><svg class="chart" viewBox="0 0 ' +
     W +
@@ -226,11 +229,11 @@ function chartView() {
     '" role="img" aria-label="Generado y cobrado de las últimas 6 quincenas">' +
     bars +
     '</svg><div class="line"><span>Promedio por quincena</span><strong>' +
-    money(Core.round(sumTotal / h.length)) +
+    (paidFor.length ? money(Core.round(sumTotal / paidFor.length)) : '—') +
     '</strong></div><div class="line"><span>Horas en 6 quincenas</span><strong>' +
     compactHours(sumHours) +
     '</strong></div><div class="line"><span>Valor promedio de la hora</span><strong>' +
-    (sumHours ? money(Core.round(sumTotal / sumHours)) : '—') +
+    (avgHours ? money(Core.round(sumTotal / avgHours)) : '—') +
     '</strong></div></section>'
   );
 }
