@@ -1,10 +1,10 @@
 # Política de privacidad de Mi Quincena
 
-Última actualización: 25 de diciembre de 2026.
+Última actualización: 2 de enero de 2027.
 
 Mi Quincena es una app para anotar tus horarios de trabajo y lo que te pagan por quincena. Es de la familia Shitakoi.
 
-Contacto: [CORREO DE CONTACTO]
+Contacto: shitakoi@proton.me
 
 ## En pocas palabras
 
